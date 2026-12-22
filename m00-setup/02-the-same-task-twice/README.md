@@ -109,6 +109,6 @@ Give each person the rounded-down exact share, then hand out the leftover cents 
 
 ## Navigation
 
-Previous: [M00-01 Choosing and setting up an agentic editor](../01-choosing-an-agentic-editor/README.md) · Module: [M00](../README.md) · Next: M00-03 Git as your safety net *(not written yet)*
+Previous: [M00-01 Choosing and setting up an agentic editor](../01-choosing-an-agentic-editor/README.md) · Module: [M00](../README.md) · Next: [M00-03 Git as your safety net](../03-git-as-your-safety-net/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

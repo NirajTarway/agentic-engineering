@@ -6,4 +6,4 @@ A working agentic editor, a feel for what an agent does, and git habits that mak
 |---|---|
 | [M00-01 Choosing and setting up an agentic editor](01-choosing-an-agentic-editor/README.md) | done (awaiting review) |
 | [M00-02 The same task twice](02-the-same-task-twice/README.md) | done (awaiting review) |
-| M00-03 Git as your safety net | not written |
+| [M00-03 Git as your safety net](03-git-as-your-safety-net/README.md) | done (awaiting review) |
