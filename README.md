@@ -1,0 +1,16 @@
+# Agentic Engineering
+
+A free, self-paced, hands-on course: build software **with** AI agents, in a disciplined way. The agent does scoped work; you own the spec, the checks, the review and what ships.
+
+Planning, decisions and generation prompts live in the sibling `Agentic_Engineering` workspace.
+
+## Modules
+
+| Module | Status |
+|---|---|
+| [M00 Setup and your first agentic task](m00-setup/README.md) | in progress (1 of 3 lessons) |
+
+## Using a lesson
+Read the lesson `README.md`, do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
+
+Licence: code MIT, written content CC BY 4.0 (files to be added).
