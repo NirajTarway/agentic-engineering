@@ -114,6 +114,6 @@ The agent only knows what is in its context: your prompt, and the files it reads
 
 ## Navigation
 
-Previous: (start) · Module: [M00 Setup and your first agentic task](../README.md) · Next: M00-02 The same task twice *(not written yet)*
+Previous: (start) · Module: [M00 Setup and your first agentic task](../README.md) · Next: [M00-02 The same task twice](../02-the-same-task-twice/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
