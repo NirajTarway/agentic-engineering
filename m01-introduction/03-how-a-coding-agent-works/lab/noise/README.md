@@ -1,0 +1,1 @@
+`legacy_report.txt` is fictional filler text about office facilities. It has nothing to do with Tally. You paste it into an agent session in the "overloaded" run to see what extra, unrelated context does.

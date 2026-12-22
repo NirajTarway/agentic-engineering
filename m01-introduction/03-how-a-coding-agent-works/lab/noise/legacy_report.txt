@@ -1,0 +1,241 @@
+LEGACY FACILITIES REPORT (fictional filler text; unrelated to Tally)
+
+Section 1: Fleet Maintenance
+  The fleet maintenance review for period 1 found no urgent issues. Item count was 17, up from 13 last period.
+  Owner: facilities team 2. Next review is scheduled for week 2. Notes are kept in the shared binder.
+  Recommendation 1: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1013. Status: open.
+
+Section 2: Office Recycling
+  The office recycling review for period 2 found no urgent issues. Item count was 24, up from 18 last period.
+  Owner: facilities team 3. Next review is scheduled for week 3. Notes are kept in the shared binder.
+  Recommendation 2: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1026. Status: open.
+
+Section 3: Visitor Badges
+  The visitor badges review for period 3 found no urgent issues. Item count was 31, up from 23 last period.
+  Owner: facilities team 4. Next review is scheduled for week 4. Notes are kept in the shared binder.
+  Recommendation 3: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1039. Status: closed.
+
+Section 4: Printer Contracts
+  The printer contracts review for period 4 found no urgent issues. Item count was 38, up from 28 last period.
+  Owner: facilities team 1. Next review is scheduled for week 5. Notes are kept in the shared binder.
+  Recommendation 4: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1052. Status: open.
+
+Section 5: Canteen Menu
+  The canteen menu review for period 5 found no urgent issues. Item count was 45, up from 33 last period.
+  Owner: facilities team 2. Next review is scheduled for week 6. Notes are kept in the shared binder.
+  Recommendation 5: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1065. Status: open.
+
+Section 6: Parking Permits
+  The parking permits review for period 6 found no urgent issues. Item count was 52, up from 38 last period.
+  Owner: facilities team 3. Next review is scheduled for week 7. Notes are kept in the shared binder.
+  Recommendation 6: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1078. Status: closed.
+
+Section 7: Fire Drills
+  The fire drills review for period 7 found no urgent issues. Item count was 59, up from 43 last period.
+  Owner: facilities team 4. Next review is scheduled for week 8. Notes are kept in the shared binder.
+  Recommendation 7: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1091. Status: open.
+
+Section 8: Laptop Refresh
+  The laptop refresh review for period 8 found no urgent issues. Item count was 13, up from 48 last period.
+  Owner: facilities team 1. Next review is scheduled for week 9. Notes are kept in the shared binder.
+  Recommendation 8: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1104. Status: open.
+
+Section 9: Conference Rooms
+  The conference rooms review for period 9 found no urgent issues. Item count was 20, up from 53 last period.
+  Owner: facilities team 2. Next review is scheduled for week 10. Notes are kept in the shared binder.
+  Recommendation 9: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1117. Status: closed.
+
+Section 10: Warehouse Shelving
+  The warehouse shelving review for period 10 found no urgent issues. Item count was 27, up from 11 last period.
+  Owner: facilities team 3. Next review is scheduled for week 11. Notes are kept in the shared binder.
+  Recommendation 10: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1130. Status: open.
+
+Section 11: Fleet Maintenance
+  The fleet maintenance review for period 11 found no urgent issues. Item count was 34, up from 16 last period.
+  Owner: facilities team 4. Next review is scheduled for week 12. Notes are kept in the shared binder.
+  Recommendation 11: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1143. Status: open.
+
+Section 12: Office Recycling
+  The office recycling review for period 12 found no urgent issues. Item count was 41, up from 21 last period.
+  Owner: facilities team 1. Next review is scheduled for week 13. Notes are kept in the shared binder.
+  Recommendation 12: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1156. Status: closed.
+
+Section 13: Visitor Badges
+  The visitor badges review for period 13 found no urgent issues. Item count was 48, up from 26 last period.
+  Owner: facilities team 2. Next review is scheduled for week 14. Notes are kept in the shared binder.
+  Recommendation 13: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1169. Status: open.
+
+Section 14: Printer Contracts
+  The printer contracts review for period 14 found no urgent issues. Item count was 55, up from 31 last period.
+  Owner: facilities team 3. Next review is scheduled for week 15. Notes are kept in the shared binder.
+  Recommendation 14: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1182. Status: open.
+
+Section 15: Canteen Menu
+  The canteen menu review for period 15 found no urgent issues. Item count was 62, up from 36 last period.
+  Owner: facilities team 4. Next review is scheduled for week 16. Notes are kept in the shared binder.
+  Recommendation 15: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1195. Status: closed.
+
+Section 16: Parking Permits
+  The parking permits review for period 16 found no urgent issues. Item count was 16, up from 41 last period.
+  Owner: facilities team 1. Next review is scheduled for week 17. Notes are kept in the shared binder.
+  Recommendation 16: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1208. Status: open.
+
+Section 17: Fire Drills
+  The fire drills review for period 17 found no urgent issues. Item count was 23, up from 46 last period.
+  Owner: facilities team 2. Next review is scheduled for week 18. Notes are kept in the shared binder.
+  Recommendation 17: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1221. Status: open.
+
+Section 18: Laptop Refresh
+  The laptop refresh review for period 18 found no urgent issues. Item count was 30, up from 51 last period.
+  Owner: facilities team 3. Next review is scheduled for week 19. Notes are kept in the shared binder.
+  Recommendation 18: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1234. Status: closed.
+
+Section 19: Conference Rooms
+  The conference rooms review for period 19 found no urgent issues. Item count was 37, up from 9 last period.
+  Owner: facilities team 4. Next review is scheduled for week 20. Notes are kept in the shared binder.
+  Recommendation 19: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1247. Status: open.
+
+Section 20: Warehouse Shelving
+  The warehouse shelving review for period 20 found no urgent issues. Item count was 44, up from 14 last period.
+  Owner: facilities team 1. Next review is scheduled for week 21. Notes are kept in the shared binder.
+  Recommendation 20: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1260. Status: open.
+
+Section 21: Fleet Maintenance
+  The fleet maintenance review for period 21 found no urgent issues. Item count was 51, up from 19 last period.
+  Owner: facilities team 2. Next review is scheduled for week 22. Notes are kept in the shared binder.
+  Recommendation 21: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1273. Status: closed.
+
+Section 22: Office Recycling
+  The office recycling review for period 22 found no urgent issues. Item count was 58, up from 24 last period.
+  Owner: facilities team 3. Next review is scheduled for week 23. Notes are kept in the shared binder.
+  Recommendation 22: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1286. Status: open.
+
+Section 23: Visitor Badges
+  The visitor badges review for period 23 found no urgent issues. Item count was 12, up from 29 last period.
+  Owner: facilities team 4. Next review is scheduled for week 24. Notes are kept in the shared binder.
+  Recommendation 23: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1299. Status: open.
+
+Section 24: Printer Contracts
+  The printer contracts review for period 24 found no urgent issues. Item count was 19, up from 34 last period.
+  Owner: facilities team 1. Next review is scheduled for week 25. Notes are kept in the shared binder.
+  Recommendation 24: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1312. Status: closed.
+
+Section 25: Canteen Menu
+  The canteen menu review for period 25 found no urgent issues. Item count was 26, up from 39 last period.
+  Owner: facilities team 2. Next review is scheduled for week 26. Notes are kept in the shared binder.
+  Recommendation 25: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1325. Status: open.
+
+Section 26: Parking Permits
+  The parking permits review for period 26 found no urgent issues. Item count was 33, up from 44 last period.
+  Owner: facilities team 3. Next review is scheduled for week 27. Notes are kept in the shared binder.
+  Recommendation 26: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1338. Status: open.
+
+Section 27: Fire Drills
+  The fire drills review for period 27 found no urgent issues. Item count was 40, up from 49 last period.
+  Owner: facilities team 4. Next review is scheduled for week 28. Notes are kept in the shared binder.
+  Recommendation 27: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1351. Status: closed.
+
+Section 28: Laptop Refresh
+  The laptop refresh review for period 28 found no urgent issues. Item count was 47, up from 54 last period.
+  Owner: facilities team 1. Next review is scheduled for week 29. Notes are kept in the shared binder.
+  Recommendation 28: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1364. Status: open.
+
+Section 29: Conference Rooms
+  The conference rooms review for period 29 found no urgent issues. Item count was 54, up from 12 last period.
+  Owner: facilities team 2. Next review is scheduled for week 30. Notes are kept in the shared binder.
+  Recommendation 29: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1377. Status: open.
+
+Section 30: Warehouse Shelving
+  The warehouse shelving review for period 30 found no urgent issues. Item count was 61, up from 17 last period.
+  Owner: facilities team 3. Next review is scheduled for week 31. Notes are kept in the shared binder.
+  Recommendation 30: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1390. Status: closed.
+
+Section 31: Fleet Maintenance
+  The fleet maintenance review for period 31 found no urgent issues. Item count was 15, up from 22 last period.
+  Owner: facilities team 4. Next review is scheduled for week 32. Notes are kept in the shared binder.
+  Recommendation 31: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1403. Status: open.
+
+Section 32: Office Recycling
+  The office recycling review for period 32 found no urgent issues. Item count was 22, up from 27 last period.
+  Owner: facilities team 1. Next review is scheduled for week 33. Notes are kept in the shared binder.
+  Recommendation 32: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1416. Status: open.
+
+Section 33: Visitor Badges
+  The visitor badges review for period 33 found no urgent issues. Item count was 29, up from 32 last period.
+  Owner: facilities team 2. Next review is scheduled for week 34. Notes are kept in the shared binder.
+  Recommendation 33: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1429. Status: closed.
+
+Section 34: Printer Contracts
+  The printer contracts review for period 34 found no urgent issues. Item count was 36, up from 37 last period.
+  Owner: facilities team 3. Next review is scheduled for week 35. Notes are kept in the shared binder.
+  Recommendation 34: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1442. Status: open.
+
+Section 35: Canteen Menu
+  The canteen menu review for period 35 found no urgent issues. Item count was 43, up from 42 last period.
+  Owner: facilities team 4. Next review is scheduled for week 36. Notes are kept in the shared binder.
+  Recommendation 35: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1455. Status: open.
+
+Section 36: Parking Permits
+  The parking permits review for period 36 found no urgent issues. Item count was 50, up from 47 last period.
+  Owner: facilities team 1. Next review is scheduled for week 37. Notes are kept in the shared binder.
+  Recommendation 36: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1468. Status: closed.
+
+Section 37: Fire Drills
+  The fire drills review for period 37 found no urgent issues. Item count was 57, up from 52 last period.
+  Owner: facilities team 2. Next review is scheduled for week 38. Notes are kept in the shared binder.
+  Recommendation 37: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1481. Status: open.
+
+Section 38: Laptop Refresh
+  The laptop refresh review for period 38 found no urgent issues. Item count was 11, up from 10 last period.
+  Owner: facilities team 3. Next review is scheduled for week 39. Notes are kept in the shared binder.
+  Recommendation 38: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1494. Status: open.
+
+Section 39: Conference Rooms
+  The conference rooms review for period 39 found no urgent issues. Item count was 18, up from 15 last period.
+  Owner: facilities team 4. Next review is scheduled for week 40. Notes are kept in the shared binder.
+  Recommendation 39: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1507. Status: closed.
+
+Section 40: Warehouse Shelving
+  The warehouse shelving review for period 40 found no urgent issues. Item count was 25, up from 20 last period.
+  Owner: facilities team 1. Next review is scheduled for week 41. Notes are kept in the shared binder.
+  Recommendation 40: continue the current approach, revisit the budget line in the next planning cycle.
+  Reference code FR-1520. Status: open.
