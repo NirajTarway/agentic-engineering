@@ -8,7 +8,8 @@ Planning, decisions and generation prompts live in the sibling `Agentic_Engineer
 
 | Module | Status |
 |---|---|
-| [M00 Setup and your first agentic task](m00-setup/README.md) | in progress (1 of 3 lessons) |
+| [M00 Setup and your first agentic task](m00-setup/README.md) | done, awaiting review (3 lessons) |
+| [M01 Introduction to Agentic Engineering](m01-introduction/README.md) | done, awaiting review (4 lessons) |
 
 ## Using a lesson
 Read the lesson `README.md`, do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
