@@ -71,6 +71,6 @@ They know nothing about your intent: a function that returns the wrong `int` is 
 
 ## Navigation
 
-Previous: [M03-02 Agentic manual testing](../02-agentic-manual-testing/README.md) · Module: [M03](../README.md) · Next: M03-04 Sandboxes and permissions *(not written yet)*
+Previous: [M03-02 Agentic manual testing](../02-agentic-manual-testing/README.md) · Module: [M03](../README.md) · Next: [M03-04 Sandboxes, permissions and secrets](../04-sandboxes-and-permissions/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
