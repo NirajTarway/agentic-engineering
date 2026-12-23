@@ -88,6 +88,6 @@ A leader agent can write briefs and launch workers for you, which saves typing b
 
 ## Navigation
 
-Previous: [M04-01 When one agent isn't enough](../01-when-one-agent-isnt-enough/README.md) · Module: [M04](../README.md) · Next: M04-03 Shared state *(not written yet)*
+Previous: [M04-01 When one agent isn't enough](../01-when-one-agent-isnt-enough/README.md) · Module: [M04](../README.md) · Next: [M04-03 Shared state](../03-shared-state/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

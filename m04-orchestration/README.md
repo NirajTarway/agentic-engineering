@@ -6,5 +6,6 @@ Coordinate several agents (or several sessions of one) on bigger work, with shar
 |---|---|
 | [M04-01 When one agent isn't enough](01-when-one-agent-isnt-enough/README.md) | done (awaiting review) |
 | [M04-02 Sub-agents and leader/worker patterns](02-sub-agents-and-leader-worker/README.md) | done (awaiting review) |
+| [M04-03 Shared state](03-shared-state/README.md) | done (awaiting review) |
 
 Previous module: [M03](../m03-harnesses-loops/README.md).
