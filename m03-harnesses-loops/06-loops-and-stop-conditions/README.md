@@ -83,6 +83,6 @@ A strong evaluator is hard to game: tests the agent never saw (held-out), proper
 
 ## Navigation
 
-Previous: [M03-05 CI gates](../05-ci-gates/README.md) · Module: [M03](../README.md) · Next: M03-07 Reviewing an agent's work *(not written yet)*
+Previous: [M03-05 CI gates](../05-ci-gates/README.md) · Module: [M03](../README.md) · Next: [M03-07 Reviewing an agent's work](../07-reviewing-agent-work/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
