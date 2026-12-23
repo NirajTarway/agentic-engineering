@@ -116,6 +116,6 @@ An instruction file is loaded **every** session, so it must stay small. Know-how
 
 ## Navigation
 
-Previous: [M02-02 Breaking work into small, scoped tasks](../02-small-scoped-tasks/README.md) · Module: [M02](../README.md) · Next: M02-04 Context engineering *(not written yet)*
+Previous: [M02-02 Breaking work into small, scoped tasks](../02-small-scoped-tasks/README.md) · Module: [M02](../README.md) · Next: [M02-04 Context engineering](../04-context-engineering/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
