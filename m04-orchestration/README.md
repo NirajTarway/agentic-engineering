@@ -1,0 +1,9 @@
+# M04 Orchestration and Multi-Agent Patterns
+
+Coordinate several agents (or several sessions of one) on bigger work, with shared state, tools and human approval at the right points, without losing control.
+
+| Lesson | Status |
+|---|---|
+| [M04-01 When one agent isn't enough](01-when-one-agent-isnt-enough/README.md) | done (awaiting review) |
+
+Previous module: [M03](../m03-harnesses-loops/README.md).
