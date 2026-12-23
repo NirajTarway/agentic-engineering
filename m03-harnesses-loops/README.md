@@ -9,5 +9,6 @@ Give the agent a harness: tests, checks, sandboxes and gates that tell it, and y
 | [M03-03 Static checks](03-static-checks/README.md) | done (awaiting review) |
 | [M03-04 Sandboxes, permissions and secrets](04-sandboxes-and-permissions/README.md) | done (awaiting review) |
 | [M03-05 CI gates](05-ci-gates/README.md) | done (awaiting review) |
+| [M03-06 Loops and stop conditions](06-loops-and-stop-conditions/README.md) | done (awaiting review) |
 
 Previous module: [M02](../m02-spec-context/README.md).
