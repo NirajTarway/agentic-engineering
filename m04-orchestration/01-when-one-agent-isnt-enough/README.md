@@ -80,6 +80,6 @@ Splitting by *role* (write, then review) is cheap and often worthwhile because t
 
 ## Navigation
 
-Previous: [M03-08 Evaluating your agent setup](../../m03-harnesses-loops/08-evaluating-your-agent-setup/README.md) · Module: [M04](../README.md) · Next: M04-02 Sub-agents and leader/worker patterns *(not written yet)*
+Previous: [M03-08 Evaluating your agent setup](../../m03-harnesses-loops/08-evaluating-your-agent-setup/README.md) · Module: [M04](../README.md) · Next: [M04-02 Sub-agents and leader/worker patterns](../02-sub-agents-and-leader-worker/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

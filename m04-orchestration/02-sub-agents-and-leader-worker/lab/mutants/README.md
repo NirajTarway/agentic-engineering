@@ -1,0 +1,1 @@
+Three buggy versions of `build_report`. `check.py` runs YOUR tests against each one in a temporary copy. Good tests, written from the spec alone, fail on all three. Do not give this folder to the agent that writes your tests.
