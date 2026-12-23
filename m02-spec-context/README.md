@@ -1,0 +1,14 @@
+# M02 Spec-First and Context Engineering
+
+Define boundaries, instructions and constraints **before** the agent writes code, so every later check has a clear anchor.
+
+| Lesson | Status |
+|---|---|
+| [M02-01 Writing specs and acceptance criteria](01-writing-specs-and-acceptance-criteria/README.md) | done (awaiting review) |
+| M02-02 Breaking work into small, scoped tasks | not written |
+| M02-03 Repo instruction files | not written |
+| M02-04 Context engineering | not written |
+| M02-05 Plan before you build | not written |
+| M02-06 Reusable know-how | not written |
+
+Previous module: [M01](../m01-introduction/README.md).
