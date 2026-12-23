@@ -80,6 +80,6 @@ When agents produce more code than you can read line by line, you move up a leve
 
 ## Navigation
 
-Previous: [M03-06 Loops and stop conditions](../06-loops-and-stop-conditions/README.md) · Module: [M03](../README.md) · Next: M03-08 Evaluating your agent setup *(not written yet)*
+Previous: [M03-06 Loops and stop conditions](../06-loops-and-stop-conditions/README.md) · Module: [M03](../README.md) · Next: [M03-08 Evaluating your agent setup](../08-evaluating-your-agent-setup/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
