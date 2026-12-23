@@ -1,0 +1,9 @@
+# M03 Harnesses and Loops
+
+Give the agent a harness: tests, checks, sandboxes and gates that tell it, and you, when work is really done.
+
+| Lesson | Status |
+|---|---|
+| [M03-01 Tests as the definition of done](01-tests-as-definition-of-done/README.md) | done (awaiting review) |
+
+Previous module: [M02](../m02-spec-context/README.md).

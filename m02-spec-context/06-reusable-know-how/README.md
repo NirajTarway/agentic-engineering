@@ -120,6 +120,6 @@ Hooks run on every matching event, so they suit cheap, deterministic checks. For
 
 ## Navigation
 
-Previous: [M02-05 Plan before you build](../05-plan-before-you-build/README.md) · Module: [M02](../README.md) · Next: M03-01 Tests as the definition of done *(not written yet)*
+Previous: [M02-05 Plan before you build](../05-plan-before-you-build/README.md) · Module: [M02](../README.md) · Next: [M03-01 Tests as the definition of done](../../m03-harnesses-loops/01-tests-as-definition-of-done/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
