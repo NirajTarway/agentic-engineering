@@ -124,6 +124,6 @@ Finding the fewest payments is a hard problem in general (it is related to split
 
 ## Navigation
 
-Previous: [M01-04 The engineer's job](../../m01-introduction/04-the-engineers-job/README.md) · Module: [M02](../README.md) · Next: M02-02 Breaking work into small, scoped tasks *(not written yet)*
+Previous: [M01-04 The engineer's job](../../m01-introduction/04-the-engineers-job/README.md) · Module: [M02](../README.md) · Next: [M02-02 Breaking work into small, scoped tasks](../02-small-scoped-tasks/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
