@@ -77,6 +77,6 @@ Models usually refuse obviously bad requests, but "usually" is not a design. Inj
 
 ## Navigation
 
-Previous: [M03-03 Static checks](../03-static-checks/README.md) · Module: [M03](../README.md) · Next: M03-05 CI gates *(not written yet)*
+Previous: [M03-03 Static checks](../03-static-checks/README.md) · Module: [M03](../README.md) · Next: [M03-05 CI gates](../05-ci-gates/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
