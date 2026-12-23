@@ -82,6 +82,6 @@ A merge keeps the true shape of parallel work (two lines joining); a rebase repl
 
 ## Navigation
 
-Previous: [M04-04 Tools and MCP in practice](../04-tools-and-mcp-in-practice/README.md) · Module: [M04](../README.md) · Next: M04-06 Agents in automation *(not written yet)*
+Previous: [M04-04 Tools and MCP in practice](../04-tools-and-mcp-in-practice/README.md) · Module: [M04](../README.md) · Next: [M04-06 Agents in automation](../06-agents-in-automation/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
