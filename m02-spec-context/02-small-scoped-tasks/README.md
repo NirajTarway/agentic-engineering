@@ -102,6 +102,6 @@ Slicing has overhead: writing cards, fresh sessions, separate reviews. For a thr
 
 ## Navigation
 
-Previous: [M02-01 Writing specs and acceptance criteria](../01-writing-specs-and-acceptance-criteria/README.md) · Module: [M02](../README.md) · Next: M02-03 Repo instruction files *(not written yet)*
+Previous: [M02-01 Writing specs and acceptance criteria](../01-writing-specs-and-acceptance-criteria/README.md) · Module: [M02](../README.md) · Next: [M02-03 Repo instruction files](../03-repo-instruction-files/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

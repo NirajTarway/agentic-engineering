@@ -6,7 +6,7 @@ Define boundaries, instructions and constraints **before** the agent writes code
 |---|---|
 | [M02-01 Writing specs and acceptance criteria](01-writing-specs-and-acceptance-criteria/README.md) | done (awaiting review) |
 | [M02-02 Breaking work into small, scoped tasks](02-small-scoped-tasks/README.md) | done (awaiting review) |
-| M02-03 Repo instruction files | not written |
+| [M02-03 Repo instruction files](03-repo-instruction-files/README.md) | done (awaiting review) |
 | M02-04 Context engineering | not written |
 | M02-05 Plan before you build | not written |
 | M02-06 Reusable know-how | not written |
