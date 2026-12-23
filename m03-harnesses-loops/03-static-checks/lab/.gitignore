@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+tally.json
+.mypy_cache/
+.ruff_cache/
