@@ -122,6 +122,6 @@ For a one-line fix in code the agent can see in full, with a failing test, a pla
 
 ## Navigation
 
-Previous: [M02-04 Context engineering](../04-context-engineering/README.md) · Module: [M02](../README.md) · Next: M02-06 Reusable know-how *(not written yet)*
+Previous: [M02-04 Context engineering](../04-context-engineering/README.md) · Module: [M02](../README.md) · Next: [M02-06 Reusable know-how](../06-reusable-know-how/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

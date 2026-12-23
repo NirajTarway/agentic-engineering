@@ -9,6 +9,6 @@ Define boundaries, instructions and constraints **before** the agent writes code
 | [M02-03 Repo instruction files](03-repo-instruction-files/README.md) | done (awaiting review) |
 | [M02-04 Context engineering](04-context-engineering/README.md) | done (awaiting review) |
 | [M02-05 Plan before you build](05-plan-before-you-build/README.md) | done (awaiting review) |
-| M02-06 Reusable know-how | not written |
+| [M02-06 Reusable know-how](06-reusable-know-how/README.md) | done (awaiting review) |
 
 Previous module: [M01](../m01-introduction/README.md).
