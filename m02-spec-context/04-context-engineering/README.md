@@ -109,6 +109,6 @@ Often yes. A good agent can search the repo, and for some tasks "no context" wor
 
 ## Navigation
 
-Previous: [M02-03 Repo instruction files](../03-repo-instruction-files/README.md) · Module: [M02](../README.md) · Next: M02-05 Plan before you build *(not written yet)*
+Previous: [M02-03 Repo instruction files](../03-repo-instruction-files/README.md) · Module: [M02](../README.md) · Next: [M02-05 Plan before you build](../05-plan-before-you-build/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
