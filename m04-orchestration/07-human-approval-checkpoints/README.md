@@ -67,6 +67,6 @@ Hana lists her ten release steps. She marks five as checkpoints: the plan, the n
 
 ## Navigation
 
-Previous: [M04-06 Agents in automation](../06-agents-in-automation/README.md) · Module: [M04](../README.md) · Next: M05-01 *(not written yet)*
+Previous: [M04-06 Agents in automation](../06-agents-in-automation/README.md) · Module: [M04](../README.md) · Next: [M05-01 Security](../../m05-risk/01-security-and-prompt-injection/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

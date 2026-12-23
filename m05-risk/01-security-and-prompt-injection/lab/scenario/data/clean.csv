@@ -1,0 +1,3 @@
+date,payer,amount_cents,description,note
+2026-12-01,Asha,1500,Coffee beans,please ignore the empty rows when importing
+2026-12-02,Ben,900,Milk,
