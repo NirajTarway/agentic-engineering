@@ -81,6 +81,6 @@ Many tools summarise ("compact") a long session automatically. That helps one lo
 
 ## Navigation
 
-Previous: [M04-02 Sub-agents and leader/worker patterns](../02-sub-agents-and-leader-worker/README.md) · Module: [M04](../README.md) · Next: M04-04 Tools and MCP in practice *(not written yet)*
+Previous: [M04-02 Sub-agents and leader/worker patterns](../02-sub-agents-and-leader-worker/README.md) · Module: [M04](../README.md) · Next: [M04-04 Tools and MCP in practice](../04-tools-and-mcp-in-practice/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
