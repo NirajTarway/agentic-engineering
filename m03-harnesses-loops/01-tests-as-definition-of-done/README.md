@@ -80,6 +80,6 @@ Test-first needs a spec you can state precisely. For fuzzy work (a UI, an explor
 
 ## Navigation
 
-Previous: [M02-06 Reusable know-how](../../m02-spec-context/06-reusable-know-how/README.md) · Module: [M03](../README.md) · Next: M03-02 Agentic manual testing *(not written yet)*
+Previous: [M02-06 Reusable know-how](../../m02-spec-context/06-reusable-know-how/README.md) · Module: [M03](../README.md) · Next: [M03-02 Agentic manual testing](../02-agentic-manual-testing/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

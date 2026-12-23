@@ -5,5 +5,6 @@ Give the agent a harness: tests, checks, sandboxes and gates that tell it, and y
 | Lesson | Status |
 |---|---|
 | [M03-01 Tests as the definition of done](01-tests-as-definition-of-done/README.md) | done (awaiting review) |
+| [M03-02 Agentic manual testing](02-agentic-manual-testing/README.md) | done (awaiting review) |
 
 Previous module: [M02](../m02-spec-context/README.md).
