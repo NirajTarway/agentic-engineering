@@ -81,6 +81,6 @@ Some jobs do write: fixing lint, bumping a version. Keep them safe by letting th
 
 ## Navigation
 
-Previous: [M04-05 Parallel agents](../05-parallel-agents-worktrees/README.md) · Module: [M04](../README.md) · Next: M04-07 Human approval checkpoints *(not written yet)*
+Previous: [M04-05 Parallel agents](../05-parallel-agents-worktrees/README.md) · Module: [M04](../README.md) · Next: [M04-07 Human approval checkpoints](../07-human-approval-checkpoints/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
