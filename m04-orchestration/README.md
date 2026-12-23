@@ -8,5 +8,6 @@ Coordinate several agents (or several sessions of one) on bigger work, with shar
 | [M04-02 Sub-agents and leader/worker patterns](02-sub-agents-and-leader-worker/README.md) | done (awaiting review) |
 | [M04-03 Shared state](03-shared-state/README.md) | done (awaiting review) |
 | [M04-04 Tools and MCP in practice](04-tools-and-mcp-in-practice/README.md) | done (awaiting review) |
+| [M04-05 Parallel agents](05-parallel-agents-worktrees/README.md) | done (awaiting review) |
 
 Previous module: [M03](../m03-harnesses-loops/README.md).

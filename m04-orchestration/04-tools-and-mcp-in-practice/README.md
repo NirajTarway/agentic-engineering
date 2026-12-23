@@ -94,6 +94,6 @@ Older MCP versions open with `initialize`, where client and server agree on a pr
 
 ## Navigation
 
-Previous: [M04-03 Shared state](../03-shared-state/README.md) · Module: [M04](../README.md) · Next: M04-05 Parallel agents *(not written yet)*
+Previous: [M04-03 Shared state](../03-shared-state/README.md) · Module: [M04](../README.md) · Next: [M04-05 Parallel agents](../05-parallel-agents-worktrees/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
