@@ -1,0 +1,10 @@
+date,desc,amount,cat,status
+2026-03-01,Salary,3000.00,Income,ok
+2026-03-02,Groceries,-82.35,Food,ok
+05/03/2026,Bus pass,-45.00,transport,ok
+2026-03-07,Dinner out,-61.20,food,ok
+2026-03-09,Old gym fee,-30.00,Fitness,void
+2026-03-15,Refund: shoes,"$1,200.00",,ok
+2026-04-01,Salary,3000.00,Income,ok
+03/04/26,Coffee beans,-14.95,Food,ok
+2026-04-10,Tax filing,-120.00,,ok

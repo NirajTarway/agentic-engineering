@@ -63,6 +63,6 @@ Nothing is tool-specific except CI. The lab's reference workflow uses GitHub Act
 
 ## Navigation
 
-Previous: [M06-01 Case study: AI Odyssey](../01-case-study-ai-odyssey/README.md) · Module: [M06](../README.md) · Next: M06-03 Brownfield *(not written yet)*
+Previous: [M06-01 Case study: AI Odyssey](../01-case-study-ai-odyssey/README.md) · Module: [M06](../README.md) · Next: [M06-03 Brownfield](../03-brownfield-change/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
