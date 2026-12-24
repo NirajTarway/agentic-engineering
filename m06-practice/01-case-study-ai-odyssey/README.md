@@ -63,6 +63,6 @@ Nothing is tool-specific. Do the lab with your editor; an agent can help you fin
 
 ## Navigation
 
-Previous: [M05-06 Teams and governance](../../m05-risk/06-teams-and-governance/README.md) · Module: [M06](../README.md) · Next: M06-02 Greenfield *(not written yet)*
+Previous: [M05-06 Teams and governance](../../m05-risk/06-teams-and-governance/README.md) · Module: [M06](../README.md) · Next: [M06-02 Greenfield](../02-greenfield-service/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
