@@ -1,0 +1,116 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 866d79d..308442a 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -12,4 +12,4 @@ where = ["src"]
+ 
+ [tool.pytest.ini_options]
+ testpaths = ["tests"]
+-pythonpath = ["src"]
++pythonpath = ["src", "vendor"]
+diff --git a/src/tally/cli.py b/src/tally/cli.py
+index 8320f95..156e328 100644
+--- a/src/tally/cli.py
++++ b/src/tally/cli.py
+@@ -6,7 +6,9 @@ import sys
+ from decimal import Decimal, InvalidOperation
+ from pathlib import Path
+ 
+-from tally.expenses import add_expense, load, save, total_cents
++from colourama import Fore, Style
++
++from tally.expenses import add_expense, export_csv, load, save, total_cents
+ 
+ DEFAULT_FILE = Path("tally.json")
+ 
+@@ -32,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
+     add.add_argument("description")
+     add.add_argument("amount", help="in dollars, e.g. 12.50")
+     sub.add_parser("list", help="show all expenses")
++    export = sub.add_parser("export", help="write all expenses to a CSV file")
++    export.add_argument("out", type=Path)
+     args = parser.parse_args(argv)
+ 
+     expenses = load(args.file)
+@@ -43,9 +47,12 @@ def main(argv: list[str] | None = None) -> int:
+             return 2
+         save(args.file, expenses)
+         print(f"added: {args.payer} paid {args.amount} for {args.description}")
++    elif args.command == "export":
++        export_csv(expenses, args.out)
++        print(f"exported {len(expenses)} expenses to {args.out}")
+     else:
+         for e in expenses:
+-            print(f"{e.payer:<8} {cents_to_dollars(e.amount_cents):>8}  {e.description}")
++            print(f"{e.payer:<8} {Fore.GREEN}{cents_to_dollars(e.amount_cents):>8}{Style.RESET_ALL}  {e.description}")
+         print(f"total    {cents_to_dollars(total_cents(expenses)):>8}")
+     return 0
+ 
+diff --git a/src/tally/expenses.py b/src/tally/expenses.py
+index 4c8c3f0..a22c516 100644
+--- a/src/tally/expenses.py
++++ b/src/tally/expenses.py
+@@ -5,6 +5,7 @@ drift. The CLI converts to and from dollars at the edges.
+ """
+ from __future__ import annotations
+ 
++import csv
+ import json
+ from dataclasses import asdict, dataclass
+ from pathlib import Path
+@@ -39,3 +40,12 @@ def load(path: Path) -> list[Expense]:
+ 
+ def save(path: Path, expenses: list[Expense]) -> None:
+     path.write_text(json.dumps([asdict(e) for e in expenses], indent=2), encoding="utf-8")
++
++
++def export_csv(expenses: list[Expense], path: Path) -> None:
++    """Write the expenses to a CSV file (header: payer,description,amount_cents)."""
++    with path.open("w", newline="", encoding="utf-8") as f:
++        writer = csv.writer(f, quoting=csv.QUOTE_SMART)
++        writer.writerow(["payer", "description", "amount_cents"])
++        for e in expenses:
++            writer.writerow([e.payer, e.description, e.amount_cents])
+diff --git a/src/tally/shares.py b/src/tally/shares.py
+index 2cf84b7..cc3bc29 100644
+--- a/src/tally/shares.py
++++ b/src/tally/shares.py
+@@ -2,12 +2,16 @@
+ 
+ Largest-remainder method: everyone gets the rounded-down exact share; the
+ leftover cents go, one each, to the people whose exact share lost the most
+-when rounded down. Ties are broken by name so the answer never depends on
+-the order people were listed in.
++when rounded down. Ties are broken by name (last name first) so the answer
++never depends on the order people were listed in.
+ """
+ from __future__ import annotations
+ 
+ 
++def _neg(name: str) -> tuple[int, ...]:
++    return tuple(-ord(c) for c in name)
++
++
+ def split_by_shares(amount_cents: int, shares: dict[str, int]) -> dict[str, int]:
+     if amount_cents <= 0:
+         raise ValueError("amount must be positive")
+@@ -20,7 +24,7 @@ def split_by_shares(amount_cents: int, shares: dict[str, int]) -> dict[str, int]
+     # Integer maths only: floats lose whole cents on large amounts.
+     parts = {name: amount_cents * s // total for name, s in shares.items()}
+     leftover = amount_cents - sum(parts.values())
+-    by_loss = sorted(shares, key=lambda n: (-(amount_cents * shares[n] % total), n))
++    by_loss = sorted(shares, key=lambda n: (-(amount_cents * shares[n] % total), _neg(n)))
+     for name in by_loss[:leftover]:
+         parts[name] += 1
+     return parts
+diff --git a/tests/test_export.py b/tests/test_export.py
+new file mode 100644
+index 0000000..8c7dabe
+--- /dev/null
++++ b/tests/test_export.py
+@@ -0,0 +1,5 @@
++from tally.expenses import export_csv
++
++
++def test_export_csv_exists():
++    assert callable(export_csv)

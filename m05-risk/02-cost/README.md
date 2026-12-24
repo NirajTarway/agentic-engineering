@@ -66,6 +66,6 @@ Hana adds a small `stats` command three ways. Her prediction: the long session c
 
 ## Navigation
 
-Previous: [M05-01 Security](../01-security-and-prompt-injection/README.md) · Module: [M05](../README.md) · Next: M05-03 Quality risks *(not written yet)*
+Previous: [M05-01 Security](../01-security-and-prompt-injection/README.md) · Module: [M05](../README.md) · Next: [M05-03 Quality risks](../03-quality-risks/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

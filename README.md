@@ -13,7 +13,7 @@ Planning, decisions and generation prompts live in the sibling `Agentic_Engineer
 | [M02 Spec-First and Context Engineering](m02-spec-context/README.md) | done, awaiting review (6 lessons) |
 | [M03 Harnesses and Loops](m03-harnesses-loops/README.md) | done, awaiting review (8 lessons) |
 | [M04 Orchestration](m04-orchestration/README.md) | done, awaiting review (7 lessons) |
-| [M05 Risk Management](m05-risk/README.md) | in progress (2 of 6 lessons) |
+| [M05 Risk Management](m05-risk/README.md) | in progress (3 of 6 lessons) |
 
 ## Using a lesson
 Read the lesson `README.md`, do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
