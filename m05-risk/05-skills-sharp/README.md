@@ -64,6 +64,6 @@ Nothing is tool-specific. Some tools offer "explain" or "learning" modes that gu
 
 ## Navigation
 
-Previous: [M05-04 Understanding code you didn't write](../04-understanding-code/README.md) · Module: [M05](../README.md) · Next: M05-06 Teams and governance *(not written yet)*
+Previous: [M05-04 Understanding code you didn't write](../04-understanding-code/README.md) · Module: [M05](../README.md) · Next: [M05-06 Teams and governance](../06-teams-and-governance/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
