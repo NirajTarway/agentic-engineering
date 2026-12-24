@@ -61,6 +61,6 @@ Nothing tool-specific is needed: this lesson is about reading and running code. 
 
 ## Navigation
 
-Previous: [M05-02 Cost](../02-cost/README.md) · Module: [M05](../README.md) · Next: M05-04 Understanding code you didn't write *(not written yet)*
+Previous: [M05-02 Cost](../02-cost/README.md) · Module: [M05](../README.md) · Next: [M05-04 Understanding code you didn't write](../04-understanding-code/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
