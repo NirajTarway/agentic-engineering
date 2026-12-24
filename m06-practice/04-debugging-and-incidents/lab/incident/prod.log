@@ -1,0 +1,7 @@
+2026-12-18T08:02:11Z INFO  settle id=4388 currency=USD lines=3 total_minor=2500 ok
+2026-12-18T11:40:52Z INFO  settle id=4391 currency=JPY lines=2 total_minor=1700 ok
+2026-12-19T09:14:03Z WARN  settle id=4402 currency=USD lines=1 line[0]=19.99 parsed_minor=1998 customer_paid_minor=1999 MISMATCH
+2026-12-19T15:22:47Z INFO  settle id=4407 currency=EUR lines=2 total_minor=3025 ok
+2026-12-20T09:03:19Z WARN  settle id=4412 currency=USD lines=2 line[0]=1.15 line[1]=2.00 parsed_total_minor=314 customer_paid_minor=315 MISMATCH
+2026-12-20T10:31:00Z WARN  settle id=4415 currency=KWD lines=1 line[0]=1.005 parsed_minor=1004 customer_paid_minor=1005 MISMATCH
+2026-12-20T13:55:08Z INFO  settle id=4419 currency=USD lines=1 line[0]=12.50 parsed_minor=1250 ok

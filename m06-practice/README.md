@@ -7,4 +7,4 @@ Put every practice together on realistic work: a real case study, a greenfield p
 | [M06-01 Case study: AI Odyssey](01-case-study-ai-odyssey/README.md) | done (awaiting review) |
 | [M06-02 Greenfield: a small service from spec to release](02-greenfield-service/README.md) | done (awaiting review) |
 | [M06-03 Brownfield: a change in an unfamiliar, messy codebase](03-brownfield-change/README.md) | done (awaiting review) |
-| M06-04 Debugging and incidents with an agent | not written yet |
+| [M06-04 Debugging and incidents with an agent](04-debugging-and-incidents/README.md) | done (awaiting review) |

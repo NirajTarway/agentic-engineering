@@ -61,6 +61,6 @@ Nothing tool-specific. Use whatever your agent offers for reading a repository, 
 
 ## Navigation
 
-Previous: [M06-02 Greenfield](../02-greenfield-service/README.md) · Module: [M06](../README.md) · Next: M06-04 Debugging and incidents *(not written yet)*
+Previous: [M06-02 Greenfield](../02-greenfield-service/README.md) · Module: [M06](../README.md) · Next: [M06-04 Debugging and incidents](../04-debugging-and-incidents/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
