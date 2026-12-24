@@ -67,6 +67,6 @@ Nothing here is tool-specific. Whether your tool exports session transcripts, an
 
 ## Navigation
 
-Previous: [M05-05 Keeping your own skills sharp](../05-skills-sharp/README.md) · Module: [M05](../README.md) · Next: M06-01 *(not written yet)*
+Previous: [M05-05 Keeping your own skills sharp](../05-skills-sharp/README.md) · Module: [M05](../README.md) · Next: [M06-01 Case study: AI Odyssey](../../m06-practice/01-case-study-ai-odyssey/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
