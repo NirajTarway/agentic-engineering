@@ -62,6 +62,6 @@ Nothing is tool-specific: ask whichever agent you use for a walkthrough, and ver
 
 ## Navigation
 
-Previous: [M05-03 Quality risks](../03-quality-risks/README.md) · Module: [M05](../README.md) · Next: M05-05 Keeping your own skills sharp *(not written yet)*
+Previous: [M05-03 Quality risks](../03-quality-risks/README.md) · Module: [M05](../README.md) · Next: [M05-05 Keeping your own skills sharp](../05-skills-sharp/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
