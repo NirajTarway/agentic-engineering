@@ -15,6 +15,7 @@ Planning, decisions and generation prompts live in the sibling `Agentic_Engineer
 | [M04 Orchestration](m04-orchestration/README.md) | done, awaiting review (7 lessons) |
 | [M05 Risk Management](m05-risk/README.md) | done, awaiting review (6 lessons) |
 | [M06 Practice and Case Studies](m06-practice/README.md) | done, awaiting review (4 lessons) |
+| [Capstone: ship a feature, agentic-style](capstone/README.md) | done, awaiting review |
 
 ## Using a lesson
 Read the lesson `README.md`, do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
