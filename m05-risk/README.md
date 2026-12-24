@@ -5,7 +5,7 @@ Recognise and reduce the risks of agentic engineering: security, cost, quality, 
 | Lesson | Status |
 |---|---|
 | [M05-01 Security: least privilege, secrets and prompt injection](01-security-and-prompt-injection/README.md) | done (awaiting review) |
-| M05-02 Cost | not written yet |
+| [M05-02 Cost](02-cost/README.md) | done (awaiting review) |
 | M05-03 Quality risks | not written yet |
 | M05-04 Understanding code you didn't write | not written yet |
 | M05-05 Keeping your own skills sharp | not written yet |
