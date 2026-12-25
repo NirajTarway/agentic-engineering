@@ -1,0 +1,2 @@
+# fallback for pip users: one line per direct dependency (uv users: pyproject.toml is the source of truth)
+pytest>=8

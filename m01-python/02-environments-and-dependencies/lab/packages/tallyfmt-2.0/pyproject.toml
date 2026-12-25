@@ -1,0 +1,12 @@
+[project]
+name = "tallyfmt"
+version = "2.0.0"
+description = "Tiny money formatting helpers (lab package, version 2.0)"
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["tallyfmt"]
