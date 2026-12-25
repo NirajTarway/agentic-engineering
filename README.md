@@ -4,6 +4,8 @@ A free, self-paced, hands-on course: build software **with** AI agents, in a dis
 
 Planning, decisions and generation prompts live in the sibling `Agentic_Engineering` workspace.
 
+Sister courses: [AI Odyssey](https://github.com/NirajTarway/ai-odyssey) (how the techniques work) and **AI Engineering: Building AI Products** (building, evaluating and operating products on foundation models; written, not yet published).
+
 ## Modules
 
 | Module | Status |
