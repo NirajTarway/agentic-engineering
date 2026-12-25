@@ -54,6 +54,7 @@ class Lab:
             if name and lang != "diff":
                 self.files.setdefault(name, body)
         self.env = dict(os.environ, PYTHONPATH=str(self.dir / "src"), PYTHONIOENCODING="utf-8",
+                        PYTHONDONTWRITEBYTECODE="1",  # edits within one second can leave a stale .pyc in use
                         GIT_AUTHOR_NAME="Lab", GIT_AUTHOR_EMAIL="lab@example.invalid", GIT_COMMITTER_NAME="Lab",
                         GIT_COMMITTER_EMAIL="lab@example.invalid", GIT_CONFIG_COUNT="1",
                         GIT_CONFIG_KEY_0="core.autocrlf", GIT_CONFIG_VALUE_0="false")
@@ -132,7 +133,7 @@ def m0101(lab):
 
 def venv_python(lab, folder="."):
     lab.run(PY, "-m", "venv", ".venv", cwd=folder)
-    return (lab.dir / folder / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")).resolve()
+    return (lab.dir / folder / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")).absolute()  # not resolve(): on Linux that leaves the environment
 
 
 def m0102(lab):  # the pip route described under the uv one
@@ -582,6 +583,9 @@ def main():
         extra = [pool.submit(capstone)] if whole else []
         for rel, ok, detail in itertools.chain(pool.map(check, lessons), (f.result() for f in extra)):
             print(("ok   " if ok else "FAIL ") + rel + "  " + detail, flush=True)
+            if not ok and os.environ.get("GITHUB_ACTIONS"):  # shown on the run's summary page
+                bad = "\n".join(x for x in detail.splitlines() if "✔" not in x)[-1500:]
+                print(f"::error title={rel}::" + bad.replace("%", "%25").replace("\n", "%0A"), flush=True)
             failed += not ok
     total = len(lessons) + whole
     print(f"\n{total} published solutions run; {failed} problem(s)")
