@@ -8,20 +8,33 @@ Planning, decisions and generation prompts live in the sibling `Agentic_Engineer
 
 | Module | Status |
 |---|---|
-| [M00 Setup and your first agentic task](m00-setup/README.md) | done, awaiting review (3 lessons) |
-| [M01 Introduction to Agentic Engineering](m01-introduction/README.md) | done, awaiting review (4 lessons) |
-| [M02 Spec-First and Context Engineering](m02-spec-context/README.md) | done, awaiting review (6 lessons) |
-| [M03 Harnesses and Loops](m03-harnesses-loops/README.md) | done, awaiting review (8 lessons) |
-| [M04 Orchestration](m04-orchestration/README.md) | done, awaiting review (7 lessons) |
-| [M05 Risk Management](m05-risk/README.md) | done, awaiting review (6 lessons) |
-| [M06 Practice and Case Studies](m06-practice/README.md) | done, awaiting review (4 lessons) |
+| M01 Modern Python for Agentic Engineers | planned (9 lessons) |
+| M02 Concept Handbook (a reference, 13 chapters) | planned |
+| [M03 Setup and your first agentic task](m03-setup/README.md) | done, awaiting review (3 lessons) |
+| [M04 Introduction to Agentic Engineering](m04-introduction/README.md) | done, awaiting review (4 lessons) |
+| [M05 Spec-First and Context Engineering](m05-spec-context/README.md) | done, awaiting review (6 lessons) |
+| [M06 Harnesses and Loops](m06-harnesses-loops/README.md) | done, awaiting review (8 lessons) |
+| [M07 Orchestration](m07-orchestration/README.md) | done, awaiting review (7 lessons) |
+| [M08 Risk Management](m08-risk/README.md) | done, awaiting review (6 lessons) |
+| [M09 Practice and Case Studies](m09-practice/README.md) | done, awaiting review (4 lessons) |
 | [Capstone: ship a feature, agentic-style](capstone/README.md) | done, awaiting review |
+
+**Numbering changed on 2026-12-26.** Two new modules were planned for the front of the course (M01 Python and M02 Concept Handbook), so the modules built earlier moved up by three. Until M01 and M02 are written, **start at M03**; you need to be able to read and write small Python programs. Old references map like this (the rule is old module number + 3):
+
+| Old | New | Old | New |
+|---|---|---|---|
+| M00-01..03 | M03-01..03 | M04-01..07 | M07-01..07 |
+| M01-01..04 | M04-01..04 | M05-01..06 | M08-01..06 |
+| M02-01..06 | M05-01..06 | M06-01..04 | M09-01..04 |
+| M03-01..08 | M06-01..08 | Capstone | Capstone |
+
+Commit messages in the history keep the old IDs.
 
 ## Before you start
 
-- **You need:** Python 3.11 or newer, git, a terminal, and one agentic editor or command-line agent (M00-01 helps you choose; no lab depends on a particular one).
+- **You need:** Python 3.11 or newer, git, a terminal, and one agentic editor or command-line agent (M03-01 helps you choose; no lab depends on a particular one).
 - **Time:** about 40 to 50 hours in all. Lessons are roughly 1 to 2 hours each (an estimate, not measured with learners); the capstone is 6 to 10.
-- **Order:** do the modules in order, M00 to M06, then the capstone. Within a module, do the lessons in order.
+- **Order:** do the modules in order (M03 to M09 for now; M01 and M02 are planned), then the capstone. Within a module, do the lessons in order.
 - **Every lab** is checked by `python check.py` (standard library only) and starts failing on purpose. Run `pip install -r requirements.txt` in the lab first.
 - **Extras:** [Glossary](GLOSSARY.md) · [maintainer tools](tools/README.md)
 

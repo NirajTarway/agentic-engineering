@@ -13,4 +13,4 @@ made changes.
 ## What is not covered
 
 - **Code** (labs, `check.py` scripts, `src/`, `tests/`, workflows) is under the [MIT licence](LICENSE).
-- Quotations from third-party sources (for example the commit messages in M06-01 and the study figures in M05-05) keep their own terms; they are short, attributed excerpts.
+- Quotations from third-party sources (for example the commit messages in M09-01 and the study figures in M08-05) keep their own terms; they are short, attributed excerpts.

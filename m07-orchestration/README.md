@@ -1,0 +1,15 @@
+# M07 Orchestration and Multi-Agent Patterns
+
+Coordinate several agents (or several sessions of one) on bigger work, with shared state, tools and human approval at the right points, without losing control.
+
+| Lesson | Status |
+|---|---|
+| [M07-01 When one agent isn't enough](01-when-one-agent-isnt-enough/README.md) | done (awaiting review) |
+| [M07-02 Sub-agents and leader/worker patterns](02-sub-agents-and-leader-worker/README.md) | done (awaiting review) |
+| [M07-03 Shared state](03-shared-state/README.md) | done (awaiting review) |
+| [M07-04 Tools and MCP in practice](04-tools-and-mcp-in-practice/README.md) | done (awaiting review) |
+| [M07-05 Parallel agents](05-parallel-agents-worktrees/README.md) | done (awaiting review) |
+| [M07-06 Agents in automation](06-agents-in-automation/README.md) | done (awaiting review) |
+| [M07-07 Human approval checkpoints](07-human-approval-checkpoints/README.md) | done (awaiting review) |
+
+Previous module: [M06](../m06-harnesses-loops/README.md).

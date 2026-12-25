@@ -28,7 +28,7 @@ Illustrative figures: about 40 minutes on the spec and tasks, 35 on the harness 
 
 ## What I would do differently
 
-I would write the "all or nothing" criterion earlier, because it shaped the design and I only made it explicit after the first draft. I would add a property test comparing the parser with a Decimal reference before asking the agent for any code, because the float problem is a class of bug, not a one-off. I would also ask the agent for the cause of every failure before accepting a patch, as in M06-04, instead of reading the first suggestion.
+I would write the "all or nothing" criterion earlier, because it shaped the design and I only made it explicit after the first draft. I would add a property test comparing the parser with a Decimal reference before asking the agent for any code, because the float problem is a class of bug, not a one-off. I would also ask the agent for the cause of every failure before accepting a patch, as in M09-04, instead of reading the first suggestion.
 
 ## Self-assessment
 

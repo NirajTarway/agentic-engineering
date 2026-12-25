@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Time** | about 6 to 10 hours, spread over several sittings |
-| **Prerequisites** | M00 to M06 |
+| **Prerequisites** | M03 to M09 |
 | **Tools** | Python 3.11+, git, an agent tool, optionally a GitHub repository for a real pull request |
 
 ## Choose your project
@@ -33,7 +33,7 @@ python check.py
 
 1. **Spec and acceptance criteria.** Copy `SPEC.template.md` to `SPEC.md`. *Done when:* a stranger could build what you mean from it; every acceptance criterion `AC1`... can be checked by a test or a command; there are non-goals and open questions; you have read it against this checklist: *testable? ambiguous words? what is out of scope? who decides the open questions?*
 2. **Task breakdown and instruction file.** `TASKS.md` (copy the template; tasks `T1`..., each with a **Done when**) and `AGENTS.md` (commands, conventions, boundaries that protect the starter's tests). *Done when:* each task is small enough to finish, test and commit on its own.
-3. **Harness.** Tests first (new test files, each naming the acceptance criteria it covers, such as `test_ac3_...`), static checks of your choice, the CI workflow from the starter (read-only permissions, a timeout, no secrets), and the permission settings for your agent (M03-04, M05-01). *Done when:* your tests fail for the right reason before any implementation.
+3. **Harness.** Tests first (new test files, each naming the acceptance criteria it covers, such as `test_ac3_...`), static checks of your choice, the CI workflow from the starter (read-only permissions, a timeout, no secrets), and the permission settings for your agent (M06-04, M08-01). *Done when:* your tests fail for the right reason before any implementation.
 4. **Implementation with the agent**, one task per commit, with **your review note per task** in `REVIEW.md`. *Done when:* each task's tests pass and you have read the whole diff.
 5. **Final review and pull request.** Complete the *Final review* in `REVIEW.md` (six items you really checked) and write `PULL_REQUEST.md` (copy the template). If you use GitHub, open a real pull request with that text and let CI run. *Done when:* the suite and the CI command pass and you can explain the change without the agent.
 6. **Engineering report.** `REPORT.md` from `report_template.md`: what you delegated and what you did yourself, the evidence it works, what went wrong, the cost (time and the agent usage your tool reports, or attempts and sessions), what you would do differently, and your self-assessment. *Done when:* a reader who was not there could judge your work from it.
@@ -68,4 +68,4 @@ It verifies that the artifacts exist with their required sections and lengths, t
 
 ## Navigation
 
-Previous: [M06-04 Debugging and incidents](../m06-practice/04-debugging-and-incidents/README.md) · Course home: [README](../README.md)
+Previous: [M09-04 Debugging and incidents](../m09-practice/04-debugging-and-incidents/README.md) · Course home: [README](../README.md)
