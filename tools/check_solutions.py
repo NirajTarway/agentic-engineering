@@ -522,9 +522,9 @@ def m0904(lab):
     first = lab.git("rev-list", "--max-parents=0", "HEAD", cwd=w).strip()
     lab.git("bisect", "start", "HEAD", first, cwd=w)
     out = lab.run("git", "bisect", "run", PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_repro_cent.py", cwd=w, env=env)
-    found = re.search(r"([0-9a-f]{40}) is the first bad commit", out)[1]
+    found = lab.git("rev-parse", "refs/bisect/bad", cwd=w).strip()  # not the printed sentence: its wording depends on the git version
     lab.git("bisect", "reset", cwd=w)
-    assert "Speed up parsing: avoid Decimal" in lab.git("show", "-s", "--format=%s", found, cwd=w)
+    assert "Speed up parsing: avoid Decimal" in lab.git("show", "-s", "--format=%s", found, cwd=w), out[-1200:]
     lab.commit("Add a failing test for bug 4412", cwd=w)
     lab.edit(w + "/src/tallypay/money.py", ("    return int(float(text) * 10**exp)  # faster: no Decimal", "    return int((Decimal(text) * 10**exp).to_integral_value())"),
              ('never floats."""\n', 'never floats."""\nfrom decimal import Decimal\n'))
