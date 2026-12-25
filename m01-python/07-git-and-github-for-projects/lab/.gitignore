@@ -1,0 +1,5 @@
+playground/
+.venv/
+__pycache__/
+.pytest_cache/
+SECRET_NOTE.md
