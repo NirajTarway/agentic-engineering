@@ -112,6 +112,8 @@ Even after a `reset --hard`, git usually remembers where the branch used to be: 
 
 ## Navigation
 
+**See also:** [M01-07 Git and GitHub for projects](../../m01-python/07-git-and-github-for-projects/README.md) covers `.gitignore`, small commits and leaked secrets in more depth.
+
 Previous: [M03-02 The same task twice](../02-the-same-task-twice/README.md) · Module: [M03](../README.md) · Next: [M04-01 What agentic engineering is](../../m04-introduction/01-what-agentic-engineering-is/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

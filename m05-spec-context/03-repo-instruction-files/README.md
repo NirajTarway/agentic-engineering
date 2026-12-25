@@ -116,6 +116,8 @@ An instruction file is loaded **every** session, so it must stay small. Know-how
 
 ## Navigation
 
+**See also:** [M01-09 Start a project the agentic way](../../m01-python/09-start-a-project-the-agentic-way/README.md) shows a first `AGENTS.md` inside a health-checked project.
+
 Previous: [M05-02 Breaking work into small, scoped tasks](../02-small-scoped-tasks/README.md) · Module: [M05](../README.md) · Next: [M05-04 Context engineering](../04-context-engineering/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

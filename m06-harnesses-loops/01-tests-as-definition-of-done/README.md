@@ -80,6 +80,8 @@ Test-first needs a spec you can state precisely. For fuzzy work (a UI, an explor
 
 ## Navigation
 
+**See also:** [M01-05 Testing with pytest](../../m01-python/05-testing-with-pytest/README.md) teaches the pytest mechanics (fixtures, `parametrize`, mutants) this lesson builds on.
+
 Previous: [M05-06 Reusable know-how](../../m05-spec-context/06-reusable-know-how/README.md) · Module: [M06](../README.md) · Next: [M06-02 Agentic manual testing](../02-agentic-manual-testing/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

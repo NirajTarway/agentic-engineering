@@ -38,7 +38,7 @@ Commit messages in the history keep the old IDs.
 - **Order:** do the modules in order (M01 to M09; M02 is a reference you can read alongside), then the capstone. Within a module, do the lessons in order.
 - **Every lab** is checked by `python check.py` (standard library only) and starts failing on purpose. Run `pip install -r requirements.txt` in the lab first.
 - **Check your setup first:** `python facilitator/readiness.py` (standard library only; installs nothing).
-- **Extras:** [Glossary](GLOSSARY.md) · [Facilitator Guide](facilitator/README.md) (if you will teach it) · [maintainer tools](tools/README.md)
+- **Extras:** [Books and references](REFERENCES.md) · [Coverage and overlap audit](COVERAGE.md) (what overlaps with AI Odyssey, what neither course covers) · [Glossary](GLOSSARY.md) · [Facilitator Guide](facilitator/README.md) (if you will teach it) · [maintainer tools](tools/README.md)
 
 ## Using a lesson
 Read the lesson `README.md`, do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.

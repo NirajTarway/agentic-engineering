@@ -110,4 +110,6 @@ An editable install does not copy your code into `site-packages`. It adds a smal
 - [Entry points specification](https://packaging.python.org/en/latest/specifications/entry-points/) (Python Packaging User Guide).
 - [uv: working on projects](https://docs.astral.sh/uv/guides/projects/) (uv documentation; not re-read for this lesson).
 
+**See also:** AI Odyssey [From notebook to project](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/01-notebook-to-project) approaches project layout from a data-science notebook.
+
 Previous: [M01-02 Environments and dependencies](../02-environments-and-dependencies/README.md) · Module: [M01](../README.md) · Next: [M01-04 Typed, readable Python](../04-typed-readable-python/README.md)

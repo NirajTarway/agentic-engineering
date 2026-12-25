@@ -66,6 +66,8 @@ Hana adds a small `stats` command three ways. Her prediction: the long session c
 
 ## Navigation
 
+**See also:** AI Odyssey [Using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) explains tokens and API usage if you want the inside view of what you are paying for.
+
 Previous: [M08-01 Security](../01-security-and-prompt-injection/README.md) · Module: [M08](../README.md) · Next: [M08-03 Quality risks](../03-quality-risks/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

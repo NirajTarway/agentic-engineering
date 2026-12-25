@@ -77,6 +77,8 @@ Models usually refuse obviously bad requests, but "usually" is not a design. Inj
 
 ## Navigation
 
+**See also:** [M08-01 Security](../../m08-risk/01-security-and-prompt-injection/README.md) goes deeper on prompt injection and the three-part leak.
+
 Previous: [M06-03 Static checks](../03-static-checks/README.md) · Module: [M06](../README.md) · Next: [M06-05 CI gates](../05-ci-gates/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

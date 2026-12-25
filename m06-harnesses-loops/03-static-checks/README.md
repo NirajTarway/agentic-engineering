@@ -71,6 +71,8 @@ They know nothing about your intent: a function that returns the wrong `int` is 
 
 ## Navigation
 
+**See also:** [M01-06 Code quality: ruff and mypy](../../m01-python/06-code-quality-ruff-and-mypy/README.md) teaches configuring the two tools; this lesson is about running them as a gate for agent work.
+
 Previous: [M06-02 Agentic manual testing](../02-agentic-manual-testing/README.md) · Module: [M06](../README.md) · Next: [M06-04 Sandboxes, permissions and secrets](../04-sandboxes-and-permissions/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

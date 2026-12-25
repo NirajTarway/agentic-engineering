@@ -105,4 +105,6 @@ If a secret was pushed, first rotate it. Cleaning afterwards is possible with a 
 - [`git filter-repo`](https://github.com/newren/git-filter-repo) (the recommended tool for rewriting pushed history).
 - AI Odyssey's lesson M00-07 *Git and GitHub for learners*, in the [AI Odyssey repository](https://github.com/NirajTarway/ai-odyssey), if you need the very first steps.
 
+**See also:** [M03-03 Git as your safety net](../../m03-setup/03-git-as-your-safety-net/README.md) uses Git to undo agent changes; AI Odyssey [M00-07 Git and GitHub for learners](https://github.com/NirajTarway/ai-odyssey/tree/main/00-foundations/00-python/07-git-github) covers the very first steps.
+
 Previous: [M01-06 Code quality: ruff and mypy](../06-code-quality-ruff-and-mypy/README.md) · Module: [M01](../README.md) · Next: [M01-08 Packaging and distribution](../08-packaging-and-distribution/README.md)

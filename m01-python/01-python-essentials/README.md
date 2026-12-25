@@ -127,4 +127,6 @@ Agents trained on old code still write these. Recognise them and ask for the mod
 - [Errors and exceptions](https://docs.python.org/3/tutorial/errors.html) (official), including chained exceptions.
 - [Understanding the Python Traceback](https://realpython.com/python-traceback/) (Real Python): a longer walk through reading tracebacks.
 
+**See also:** If you are new to programming, AI Odyssey [Python basics](https://github.com/NirajTarway/ai-odyssey/tree/main/00-foundations/00-python/02-python-basics) and [functions, modules, errors and files](https://github.com/NirajTarway/ai-odyssey/tree/main/00-foundations/00-python/03-functions-modules-errors-files) cover the first steps more gently.
+
 Previous: [M01 Modern Python](../README.md) · Next: [M01-02 Environments and dependencies](../02-environments-and-dependencies/README.md)
