@@ -13,3 +13,5 @@ Coordinate several agents (or several sessions of one) on bigger work, with shar
 | [M07-07 Human approval checkpoints](07-human-approval-checkpoints/README.md) | done (awaiting review) |
 
 Previous module: [M06](../m06-harnesses-loops/README.md).
+
+**Concept summary:** Chapter 11 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidates this module (read them before, after or alongside).

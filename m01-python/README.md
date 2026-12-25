@@ -22,4 +22,4 @@ The Python you need to **read, run, check and start** projects that agents write
 
 **What the module does not teach:** the whole of Python (see the official tutorial), web frameworks, data science libraries, async, or how agents work inside (see M04-03).
 
-Previous: [course map](../README.md) · Next: M02 Concept Handbook (planned), then [M03 Setup](../m03-setup/README.md)
+Previous: [course map](../README.md) · Next: [M02 Concept Handbook](../m02-handbook/README.md), then [M03 Setup](../m03-setup/README.md)

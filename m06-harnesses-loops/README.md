@@ -14,3 +14,5 @@ Give the agent a harness: tests, checks, sandboxes and gates that tell it, and y
 | [M06-08 Evaluating your agent setup](08-evaluating-your-agent-setup/README.md) | done (awaiting review) |
 
 Previous module: [M05](../m05-spec-context/README.md).
+
+**Concept summary:** Chapters 9 and 10 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidate this module (read them before, after or alongside).

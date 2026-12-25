@@ -10,6 +10,7 @@ import os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # starter score per lesson, as quoted in the lab READMEs (measured with the lab's own src on PYTHONPATH, and with pytest, ruff and mypy installed)
 EXPECTED = {
+ "m02-handbook": (0, 8),
  "m01-python/01-python-essentials": (4, 16), "m01-python/02-environments-and-dependencies": (3, 14),
  "m01-python/03-a-modern-project": (1, 17), "m01-python/04-typed-readable-python": (1, 17),
  "m01-python/05-testing-with-pytest": (2, 16), "m01-python/06-code-quality-ruff-and-mypy": (4, 14),
@@ -41,13 +42,14 @@ bad = []
 
 def fail(msg): bad.append(msg); print("FAIL", msg)
 
+HANDBOOK = "m02-handbook"
 lessons = sorted(p.parent for p in ROOT.glob("m0*/*/lab/check.py"))
-lessons = [p.parent for p in lessons]
+lessons = [p.parent for p in lessons] + [ROOT / HANDBOOK]  # the handbook has one shared lab, at m02-handbook/lab
 if {str(p.relative_to(ROOT)).replace("\\", "/") for p in lessons} != set(EXPECTED):
     fail("lesson list differs from EXPECTED table: update tools/validate_course.py")
 for les in lessons:
     rel = str(les.relative_to(ROOT)).replace("\\", "/")
-    for f in REQUIRED:
+    for f in (["README.md", "lab/README.md", "lab/check.py", "lab/solutions.md"] if rel == HANDBOOK else REQUIRED):
         if not (les / f).exists(): fail(f"{rel}: missing {f}")
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="vc_")); d = tmp / "lab"
     shutil.copytree(les / "lab", d, ignore=IGN)

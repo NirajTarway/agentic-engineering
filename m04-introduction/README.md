@@ -10,3 +10,5 @@ A clear mental model: what agentic engineering is, the agentic SDLC, what agents
 | [M04-04 The engineer's job: quality, the ship/block verdict and answerability](04-the-engineers-job/README.md) | done (awaiting review) |
 
 Previous module: [M03](../m03-setup/README.md).
+
+**Concept summary:** Chapters 1 to 4 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidate this module (read them before, after or alongside).

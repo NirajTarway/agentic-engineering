@@ -88,4 +88,4 @@ Mechanical checks are cheap, so it is tempting to keep adding them: a CI file, a
 - [ruff documentation](https://docs.astral.sh/ruff/) and [mypy documentation](https://mypy.readthedocs.io/) (official).
 - [AGENTS.md](https://agents.md/) (the convention's own site; read it to see what it suggests).
 
-Previous: [M01-08 Packaging and distribution](../08-packaging-and-distribution/README.md) · Module: [M01](../README.md) · Next: the [course map](../../README.md) (M02 Concept Handbook comes next)
+Previous: [M01-08 Packaging and distribution](../08-packaging-and-distribution/README.md) · Module: [M01](../README.md) · Next: [M02 Concept Handbook](../../m02-handbook/README.md)

@@ -10,3 +10,5 @@ Recognise and reduce the risks of agentic engineering: security, cost, quality, 
 | [M08-04 Understanding code you didn't write](04-understanding-code/README.md) | done (awaiting review) |
 | [M08-05 Keeping your own skills sharp](05-skills-sharp/README.md) | done (awaiting review) |
 | [M08-06 Teams and governance](06-teams-and-governance/README.md) | done (awaiting review) |
+
+**Concept summary:** Chapter 12 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidates this module (read them before, after or alongside).

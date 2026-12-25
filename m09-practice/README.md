@@ -8,3 +8,5 @@ Put every practice together on realistic work: a real case study, a greenfield p
 | [M09-02 Greenfield: a small service from spec to release](02-greenfield-service/README.md) | done (awaiting review) |
 | [M09-03 Brownfield: a change in an unfamiliar, messy codebase](03-brownfield-change/README.md) | done (awaiting review) |
 | [M09-04 Debugging and incidents with an agent](04-debugging-and-incidents/README.md) | done (awaiting review) |
+
+**Concept summary:** Chapter 13 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidates this module (read them before, after or alongside).

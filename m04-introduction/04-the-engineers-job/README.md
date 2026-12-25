@@ -108,6 +108,6 @@ Checked on **2026-12-23** (pages read for this lesson).
 
 ## Navigation
 
-Previous: [M04-03 How a coding agent works](../03-how-a-coding-agent-works/README.md) · Module: [M04](../README.md) · Next: M05-01 Writing specs and acceptance criteria *(not written yet)*
+Previous: [M04-03 How a coding agent works](../03-how-a-coding-agent-works/README.md) · Module: [M04](../README.md) · Next: [M05-01 Writing specs and acceptance criteria](../../m05-spec-context/01-writing-specs-and-acceptance-criteria/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

@@ -9,7 +9,7 @@ Planning, decisions and generation prompts live in the sibling `Agentic_Engineer
 | Module | Status |
 |---|---|
 | [M01 Modern Python for Agentic Engineers](m01-python/README.md) | done, awaiting review (9 lessons) |
-| M02 Concept Handbook (a reference, 13 chapters) | planned |
+| [M02 Concept Handbook](m02-handbook/README.md) (a reference, 13 chapters, one shared lab) | done, awaiting review |
 | [M03 Setup and your first agentic task](m03-setup/README.md) | done, awaiting review (3 lessons) |
 | [M04 Introduction to Agentic Engineering](m04-introduction/README.md) | done, awaiting review (4 lessons) |
 | [M05 Spec-First and Context Engineering](m05-spec-context/README.md) | done, awaiting review (6 lessons) |
@@ -19,7 +19,7 @@ Planning, decisions and generation prompts live in the sibling `Agentic_Engineer
 | [M09 Practice and Case Studies](m09-practice/README.md) | done, awaiting review (4 lessons) |
 | [Capstone: ship a feature, agentic-style](capstone/README.md) | done, awaiting review |
 
-**Numbering changed on 2026-12-26.** Two new modules were planned for the front of the course (M01 Python and M02 Concept Handbook), so the modules built earlier moved up by three. M01 (Python) is written; M02 (Concept Handbook) is still planned. If you already read and write small Python programs, you can start at M03 (M01-01 has a 12-question skip-test). Old references map like this (the rule is old module number + 3):
+**Numbering changed on 2026-12-26.** Two new modules were planned for the front of the course (M01 Python and M02 Concept Handbook), so the modules built earlier moved up by three. M01 (Python) and M02 (Concept Handbook) are written. If you already read and write small Python programs, you can start at M03 (M01-01 has a 12-question skip-test). Old references map like this (the rule is old module number + 3):
 
 | Old | New | Old | New |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Commit messages in the history keep the old IDs.
 
 - **You need:** Python 3.11 or newer, git, a terminal, and one agentic editor or command-line agent (M03-01 helps you choose; no lab depends on a particular one).
 - **Time:** about 40 to 50 hours in all. Lessons are roughly 1 to 2 hours each (an estimate, not measured with learners); the capstone is 6 to 10.
-- **Order:** do the modules in order (M01, then M03 to M09 for now; M02 is planned), then the capstone. Within a module, do the lessons in order.
+- **Order:** do the modules in order (M01 to M09; M02 is a reference you can read alongside), then the capstone. Within a module, do the lessons in order.
 - **Every lab** is checked by `python check.py` (standard library only) and starts failing on purpose. Run `pip install -r requirements.txt` in the lab first.
 - **Extras:** [Glossary](GLOSSARY.md) · [maintainer tools](tools/README.md)
 

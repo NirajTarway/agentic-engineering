@@ -77,6 +77,6 @@ To trust a difference you need either a large effect or many runs. Run each task
 
 ## Navigation
 
-Previous: [M06-07 Reviewing an agent's work](../07-reviewing-agent-work/README.md) · Module: [M06](../README.md) · Next: M07 Orchestration and Multi-Agent Patterns *(not written yet)*
+Previous: [M06-07 Reviewing an agent's work](../07-reviewing-agent-work/README.md) · Module: [M06](../README.md) · Next: [M07 Orchestration](../../m07-orchestration/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

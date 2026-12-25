@@ -125,6 +125,6 @@ The model produces text one piece at a time, choosing among likely next pieces. 
 
 ## Navigation
 
-Previous: [M04-02 The agentic SDLC](../02-the-agentic-sdlc/README.md) · Module: [M04](../README.md) · Next: M04-04 The engineer's job *(not written yet)*
+Previous: [M04-02 The agentic SDLC](../02-the-agentic-sdlc/README.md) · Module: [M04](../README.md) · Next: [M04-04 The engineer's job](../04-the-engineers-job/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

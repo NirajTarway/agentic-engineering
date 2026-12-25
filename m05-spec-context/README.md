@@ -12,3 +12,5 @@ Define boundaries, instructions and constraints **before** the agent writes code
 | [M05-06 Reusable know-how](06-reusable-know-how/README.md) | done (awaiting review) |
 
 Previous module: [M04](../m04-introduction/README.md).
+
+**Concept summary:** Chapters 5 to 8 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidate this module (read them before, after or alongside).
