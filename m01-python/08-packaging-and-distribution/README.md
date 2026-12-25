@@ -61,7 +61,7 @@ Packaging is plain commands, the same in every editor.
 | Install into a clean env | `uv venv /tmp/t && uv pip install -p /tmp/t dist/<name>.whl` (or `python -m venv` and `pip install`) |
 | Tag a release | `git tag v0.2.0` |
 
-Checked on 2026-12-26 by running uv 0.14.0, `build` 1.6.1 and setuptools 77 or newer on Windows. PyPI, TestPyPI, trusted publishing and `uv publish` are described from general knowledge and the packaging guide's description; **no upload was made and those services were not exercised**. Read the [Python Packaging User Guide](https://packaging.python.org/en/latest/) before your first real release.
+Checked on 2026-12-25 by running uv 0.14.0, `build` 1.6.1 and setuptools 77 or newer on Windows. PyPI, TestPyPI, trusted publishing and `uv publish` are described from general knowledge and the packaging guide's description; **no upload was made and those services were not exercised**. Read the [Python Packaging User Guide](https://packaging.python.org/en/latest/) before your first real release.
 
 ## Spot the legacy
 

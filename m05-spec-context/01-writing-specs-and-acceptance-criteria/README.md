@@ -15,6 +15,16 @@ In M04-03 you saw one prompt produce three different programs, because the promp
 
 You ask a builder for "a door that's easy to open". One builder fits a lever handle, another a sensor. Both are reasonable, and neither is what you pictured (a door a wheelchair user can open alone). The word "easy" held your whole requirement and told the builder nothing. A spec is you writing down the wheelchair user.
 
+### The picture
+
+One rule, followed from the request to a check that can fail.
+
+```mermaid
+flowchart LR
+  R["Vague request"] --> Q["Questions and decisions"] --> S["Spec: what, not how"] --> A["Criterion: Given, When, Then"] --> T["A test that can fail"] --> C["Code"]
+  C -.->|"a case nobody decided"| Q
+```
+
 ## Concepts
 
 **A spec says what the code should do, not how.** A useful one has seven parts:

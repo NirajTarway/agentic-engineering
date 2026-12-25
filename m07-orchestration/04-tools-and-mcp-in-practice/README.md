@@ -17,6 +17,26 @@ For how MCP works inside agents, see the AI Odyssey lesson on agent frameworks a
 
 Giving an assistant a key to the filing cabinet makes them faster. Before you hand it over, you check what is in the cabinet, whether the key also opens the safe, and whether anything in the files could be a forged note telling the assistant what to do.
 
+### The picture
+
+What happens when an agent uses an MCP tool, with the places where you can add a limit.
+
+```mermaid
+sequenceDiagram
+  participant A as Agent (client)
+  participant S as MCP server
+  participant D as Your data
+  A->>S: Which tools do you have?
+  S-->>A: Names, descriptions, input schemas
+  Note over A,S: Limit 1: allow only the tools you audited
+  A->>S: Call a tool with arguments
+  Note over S,D: Limit 2: a read-only account
+  S->>D: Query
+  D-->>S: Rows
+  S-->>A: Result
+  Note over A: The result is data, not an instruction
+```
+
 ## Concepts
 
 **Client, server, tool.** The **client** (your editor or agent) starts or connects to a **server**. The server lists its **tools** (each with a name, a description and an input schema). The model decides when to call one; the client runs it and returns the result into the model's context.

@@ -64,7 +64,7 @@ pytest is a plain command, so this is the same in every editor. Ask the agent to
 | Stop at first failure | `python -m pytest -x` |
 | Show prints | `python -m pytest -s` |
 
-Checked on 2026-12-26 by running pytest 9.2.0 with Python 3.14 (the lab needs `pytest>=8`). Official pytest documentation links are under Further reading (not re-read for this lesson).
+Checked on 2026-12-25 by running pytest 9.2.0 with Python 3.14 (the lab needs `pytest>=8`). Official pytest documentation links are under Further reading (not re-read for this lesson).
 
 ## Spot the legacy
 

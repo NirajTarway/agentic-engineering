@@ -15,6 +15,22 @@ When you split work (M07-01), the split only helps if each piece can be done **w
 
 A site manager hands a plumber a drawing, a room number and a deadline. They do not recite the history of the building. And the electrician who will inspect the plumber's work is not the plumber.
 
+### The picture
+
+Leader and workers. The tester sees the spec and not the code.
+
+```mermaid
+flowchart LR
+  Y["You: goal and spec"] --> L["Leader: plans, writes briefs, integrates"]
+  L -->|"brief: spec and files"| C["Coder"]
+  L -->|"brief: spec only"| T["Tester"]
+  C -->|diff| L
+  T -->|tests| L
+  L -->|"diff and spec"| R["Reviewer"]
+  R -->|"second opinion"| Y2["You: verdict"]
+  L --> Y2
+```
+
 ## Concepts
 
 **Leader and workers.** The **leader** (you, or an agent acting for you) plans, delegates and integrates. **Workers** do narrow tasks and return results. Workers do not share memory with each other unless you give them a place to (M07-03).

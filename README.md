@@ -22,7 +22,7 @@ Sister courses: [AI Odyssey](https://github.com/NirajTarway/ai-odyssey) (how the
 | [Capstone: ship a feature, agentic-style](capstone/README.md) | done, awaiting review |
 | [Facilitator Guide](facilitator/README.md) (for people who teach the course; **not tried with a real group**) | done, awaiting review |
 
-**Numbering changed on 2026-12-26.** Two new modules were planned for the front of the course (M01 Python and M02 Concept Handbook), so the modules built earlier moved up by three. M01 (Python) and M02 (Concept Handbook) are written. If you already read and write small Python programs, you can start at M03 (M01-01 has a 12-question skip-test). Old references map like this (the rule is old module number + 3):
+**Numbering changed on 2026-12-25.** Two new modules were planned for the front of the course (M01 Python and M02 Concept Handbook), so the modules built earlier moved up by three. M01 (Python) and M02 (Concept Handbook) are written. If you already read and write small Python programs, you can start at M03 (M01-01 has a 12-question skip-test). Old references map like this (the rule is old module number + 3):
 
 | Old | New | Old | New |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Commit messages in the history keep the old IDs.
 - **Extras:** [Books and references](REFERENCES.md) · [Coverage and overlap audit](COVERAGE.md) (what overlaps with AI Odyssey, what neither course covers) · [Glossary](GLOSSARY.md) · [Facilitator Guide](facilitator/README.md) (if you will teach it) · [maintainer tools](tools/README.md)
 
 ## Using a lesson
-Read the lesson `README.md`, do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
+Read the lesson `README.md` (the key lessons of M04 to M09 have a diagram), do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
 
 Licence: code [MIT](LICENSE), written content [CC BY 4.0](LICENSE-CONTENT.md).
 

@@ -17,6 +17,21 @@ Agents seem to behave oddly: brilliant at 10 a.m., confused at 4 p.m.; a differe
 
 Imagine a very capable contractor who works from a whiteboard of limited size. Everything they know about your job is on that whiteboard: your instructions, the files they have looked at, their own notes. When the board is full, something is erased to make room. Each time, they re-read the board and decide what to do next, with some chance in how they phrase and choose. They have also read a great deal in the past, so they often sound sure, even about things that are not on the board.
 
+### The picture
+
+The loop. Every turn adds to the context window, which has a limit.
+
+```mermaid
+flowchart LR
+  T["Your task"] --> W[("Context window")]
+  W --> P["Plan the next step"] --> A["Act with a tool: read, edit, run"]
+  A --> O["Observe the output"] --> W
+  P -->|"it believes it is done"| F["Final answer"]
+  F --> Y{"Your checks"}
+  Y -->|"fail: give it the output"| W
+  Y -->|pass| M["You review"]
+```
+
 ## Concepts
 
 **The loop.** A coding agent repeats a cycle until it decides it is done:

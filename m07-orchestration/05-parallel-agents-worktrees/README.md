@@ -15,6 +15,21 @@ M07-01 said: parallel agents pay off only when the parts are independent and lon
 
 Two editors working on one manuscript on the same sheet of paper tear it. Give each their own photocopy of the chapter (a worktree), let them mark it up, and have an editor-in-chief fold the changes together, then read the result as a whole, because two correct edits can still contradict each other.
 
+### The picture
+
+One branch and one folder per agent. A clean merge still needs a test of the combination.
+
+```mermaid
+flowchart LR
+  M["main"] --> W1["Worktree A on branch A"] --> R1["Review A"]
+  M --> W2["Worktree B on branch B"] --> R2["Review B"]
+  R1 --> G["Merge one at a time"]
+  R2 --> G
+  G --> T{"Do integration tests pass on the combination?"}
+  T -->|yes| D["Done: remove the worktrees"]
+  T -->|no| F["Semantic conflict: read both sides and fix"] --> T
+```
+
 ## Concepts
 
 **Branch per agent.** Each agent's work lives on its own branch (`feature-a`), so its commits are separate, reviewable, and droppable.

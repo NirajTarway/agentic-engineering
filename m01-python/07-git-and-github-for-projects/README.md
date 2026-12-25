@@ -59,7 +59,7 @@ Git is a plain command-line tool, so this is the same in every editor; editors a
 | Undo (pushed) | `git revert <commit>` |
 | Find a string in history | `git log --all -S "text" --oneline` |
 
-Checked on 2026-12-26 by running git 2.50.1 on Windows (commands are stable across versions; `git switch` needs 2.23+, the lab's `git init -b` needs 2.28+). GitHub's website features (pull requests, secret scanning, push protection) are mentioned from general knowledge and were not re-checked for this lesson.
+Checked on 2026-12-25 by running git 2.50.1 on Windows (commands are stable across versions; `git switch` needs 2.23+, the lab's `git init -b` needs 2.28+). GitHub's website features (pull requests, secret scanning, push protection) are mentioned from general knowledge and were not re-checked for this lesson.
 
 ## Spot the legacy
 

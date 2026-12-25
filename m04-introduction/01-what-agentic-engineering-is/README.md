@@ -15,6 +15,19 @@ In M03-02 you did one task two ways. This lesson answers the question that follo
 
 A carpenter makes a quick cardboard model of a chair to see if the shape works. The same carpenter does not build a chair for a customer out of cardboard, and does not spend a week making the model out of oak. Both are good carpentry: the **material and care match the stakes**.
 
+### The picture
+
+Match the care to the stakes. Any "yes" moves the task to the right.
+
+```mermaid
+flowchart LR
+  Q1{"Will anyone else use it?"} -->|no| Q2{"Could a mistake cost money, data or trust, or will a decision rest on it?"}
+  Q1 -->|yes| E["Agentic engineering: spec, checks, review"]
+  Q2 -->|yes| E
+  Q2 -->|no| V["Vibe coding is fine: throw it away after"]
+  V -->|"it starts to matter"| E
+```
+
 ## Concepts
 
 **Vibe coding.** Prompting an AI, accepting what comes back, and judging by whether it seems to work, without reviewing the code. Osmani describes it as going with the vibes and not reviewing the code. It suits prototypes, personal scripts, learning and brainstorming.

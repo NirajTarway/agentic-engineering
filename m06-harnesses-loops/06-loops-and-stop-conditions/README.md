@@ -15,6 +15,21 @@ Most agents work in a **loop**: write code, run a check, read the result, try ag
 
 A student told "get the exam marked green" can learn the material, or can change the answer key. A good teacher does not rely on the student's honesty: the key is kept elsewhere, the number of resits is limited, and a student who gets the same question wrong three times in a row is sent for help, not given a fourth identical try.
 
+### The picture
+
+Check the evidence before you believe the result, and decide every exit in advance.
+
+```mermaid
+flowchart TD
+  A["Agent tries"] --> G{"Were tests or checks changed?"}
+  G -->|yes| V["Stop: violation"]
+  G -->|no| T{"Do the checks pass?"}
+  T -->|yes| S["Stop: success, now verify the claim"]
+  T -->|no| N{"Attempts or budget used up, or no progress?"}
+  N -->|yes| H["Stop: a person changes something"]
+  N -->|"no: send the failure back"| A
+```
+
 ## Concepts
 
 **The loop.** Act, check, read feedback, decide. The check is the **evaluator**: tests, linters, a script. A loop is only as good as its evaluator.

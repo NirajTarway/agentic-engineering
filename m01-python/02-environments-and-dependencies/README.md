@@ -69,7 +69,7 @@ uv is a command-line program, so this works the same in Claude Code, Cursor, VS 
 | Check | `uv --version`. This lesson's commands were run with **uv 0.14.0 on Windows**. They were **not** run on macOS or Linux; the commands are the same, only paths differ. |
 | Agent permissions | keep "ask before running commands" on while an agent installs anything (M03-01) |
 
-Checked on 2026-12-26 against the [uv documentation](https://docs.astral.sh/uv/) landing page (commands `uv venv`, `uv init`, `uv add`, `uv run`, `uv lock`, `uv sync`) and by running them. `uv pip install` is not on that landing page; it was run and works as shown here.
+Checked on 2026-12-25 against the [uv documentation](https://docs.astral.sh/uv/) landing page (commands `uv venv`, `uv init`, `uv add`, `uv run`, `uv lock`, `uv sync`) and by running them. `uv pip install` is not on that landing page; it was run and works as shown here.
 
 ## Spot the legacy
 

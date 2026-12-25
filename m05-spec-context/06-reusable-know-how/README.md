@@ -15,6 +15,22 @@ By now you have repeated yourself: the same review checklist, the same "money is
 
 A good workshop has jigs, templates and a pegboard with the right tool outlined on it. You do not re-measure the same cut each time, and you do not rely on remembering to wear goggles: there is a sign at the saw. The jigs are examples, the pegboard is your library, and the sign is a hook.
 
+### The picture
+
+Which form should a piece of know-how take?
+
+```mermaid
+flowchart TD
+  A{"Must it happen every time, automatically?"} -->|yes| H["Hook"]
+  A -->|no| B{"Short and always true for this project?"}
+  B -->|yes| I["Instruction file"]
+  B -->|no| C{"Easier to show than to say?"}
+  C -->|yes| E["Working example"]
+  C -->|no| D{"Do you want to start it yourself?"}
+  D -->|yes| M["Command or saved prompt"]
+  D -->|no| S["Skill, loaded when needed"]
+```
+
 ## Concepts
 
 Four reusable things, each for a different job:

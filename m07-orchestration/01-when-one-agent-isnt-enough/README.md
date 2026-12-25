@@ -15,6 +15,22 @@ After M06 you can get reliable work from one agent. The next temptation is more:
 
 A kitchen with one cook and a clear recipe is fast. Add a second cook to the same pan and they collide. Two cooks on separate dishes help, but only if the dishes are big enough to be worth explaining, and only if someone tastes everything before it goes out. The head chef's palate is the limit, not the number of stoves.
 
+### The picture
+
+Start with one agent. Each step to the right has to pay for itself.
+
+```mermaid
+flowchart TD
+  A{"Does the task fit one focused session?"} -->|yes| S["Single agent"]
+  A -->|no| B{"Are the parts independent, in different files?"}
+  B -->|no| Q["Sequential: one after another, with hand-off notes"]
+  B -->|yes| C{"Is each part long enough to pay for briefing, merging and review?"}
+  C -->|no| Q
+  C -->|yes| D{"Can you review them all with care?"}
+  D -->|no| Q
+  D -->|yes| P["Parallel agents"]
+```
+
 ## Concepts
 
 **Three shapes of work.**

@@ -43,7 +43,7 @@ The agent scaffolded. Tomás wrote the spec, ran the checklist, wrote the rules,
 
 Every agentic editor or CLI can run the doctor like any other command; ask it to run `python doctor.py my_project` and paste the output, then fix one item at a time and read each diff. Instruction files differ by tool: some read `AGENTS.md`, some a tool-specific name (for example `CLAUDE.md`), and some need it added in settings. Keeping the real content in `AGENTS.md` and pointing the tool-specific file at it is a common pattern. This lesson does not depend on any one tool.
 
-Checked on 2026-12-26 by running the lab (doctor.py, check.py) with Python 3.14, pytest 9.2, ruff 0.17.8 and mypy 2.5 on Windows. The `AGENTS.md` convention and which tools read it are stated from general knowledge and were **not** re-checked against current tool documentation for this lesson; M03 does that for each tool.
+Checked on 2026-12-25 by running the lab (doctor.py, check.py) with Python 3.14, pytest 9.2, ruff 0.17.8 and mypy 2.5 on Windows. The `AGENTS.md` convention and which tools read it are stated from general knowledge and were **not** re-checked against current tool documentation for this lesson; M03 does that for each tool.
 
 ## Spot the legacy
 

@@ -15,6 +15,17 @@ When an agent writes the code, one thing does not move: **you own what you merge
 
 A pilot uses autopilot for most of a flight. The pilot is still the one who answers for the flight. They watch the instruments, set the limits before take-off, and decide to land or divert. Nobody asks the autopilot for the incident report.
 
+### The picture
+
+From "it is done" to a verdict you can defend.
+
+```mermaid
+flowchart LR
+  C["Agent says: done"] --> D["Read the diff"] --> T["Do the tests check behaviour?"] --> X["Try an input the tests do not use"] --> E{"Is there evidence for every claim?"}
+  E -->|yes| S["Ship, and be able to say why"]
+  E -->|no| B["Block, and say what is missing"]
+```
+
 ## Concepts
 
 Addy Osmani, writing about engineers who "own the outer loop", names three duties. They make a good frame for the job:

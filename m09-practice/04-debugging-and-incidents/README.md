@@ -17,6 +17,17 @@ An agent can read a stack trace and propose a patch in seconds. That speed is a 
 
 A doctor does not treat a cough with the first drug that sounds right. They reproduce the symptom, narrow down the cause, treat it, and check that the symptom is gone and nothing new has appeared. The note in the file is what the next doctor reads.
 
+### The picture
+
+Four steps, in order. Skipping the first is how shotgun fixes begin.
+
+```mermaid
+flowchart LR
+  R["Reproduce: a failing test"] --> I["Isolate: bisect, one hypothesis at a time"] --> F["Fix the cause"] --> P{"Prove: the test passes, and a wider probe"}
+  P -->|no| I
+  P -->|yes| W["Blameless report and prevention"]
+```
+
 ## Concepts
 
 1. **Reproduce first.** Write a test that fails because of the bug, using the data from the report. It proves the bug is real, it tells you what "fixed" means, and it stays as a regression test. A failing test for the *right reason* (an assertion about the wrong value, not an import error) is the aim.

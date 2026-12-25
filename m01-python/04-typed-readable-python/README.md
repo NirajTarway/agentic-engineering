@@ -63,7 +63,7 @@ The checker caught the wrong hint. Only Priya could catch the loose one. That is
 | Run | `python -m mypy -p ledgerlab` (the lab sets `mypy_path = "src"`) |
 | Agent tip | put the command in your instruction file (M05-03) and tell the agent: "run the type checker after every change and never use `Any` or `type: ignore` to pass" |
 
-Checked on 2026-12-26 against the [mypy configuration file](https://mypy.readthedocs.io/en/stable/config_file.html) and [command line](https://mypy.readthedocs.io/en/stable/command_line.html) documentation pages (the `[tool.mypy]` table in `pyproject.toml`, the `strict` option), and by running mypy 2.5.0 on Windows.
+Checked on 2026-12-25 against the [mypy configuration file](https://mypy.readthedocs.io/en/stable/config_file.html) and [command line](https://mypy.readthedocs.io/en/stable/command_line.html) documentation pages (the `[tool.mypy]` table in `pyproject.toml`, the `strict` option), and by running mypy 2.5.0 on Windows.
 
 ## Spot the legacy
 

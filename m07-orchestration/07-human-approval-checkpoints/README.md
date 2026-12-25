@@ -15,6 +15,19 @@ Agents can do many things quickly. Some of those things are cheap to undo and so
 
 A bank does not ask you to confirm every keystroke, but it does ask before a large transfer and shows you the amount and the recipient. The question is rare, the evidence is concrete, and the answer is recorded.
 
+### The picture
+
+Ask only where a wrong "go" is costly, and fail closed.
+
+```mermaid
+flowchart LR
+  A["Agent wants to act"] --> B{"Costly or hard to undo?"}
+  B -->|no| G["Go on; the checks still run"]
+  B -->|yes| E["Show the evidence to a person"] --> D{"Decision"}
+  D -->|approve| R["Record who, when, evidence, policy"] --> G2["Act"]
+  D -->|"deny or no answer"| S["Record it and stop"]
+```
+
 ## Concepts
 
 **Match the checkpoint to the stakes.** Ask of each step: how bad is a wrong "go"? Can it be undone? How far does it reach (my machine, my team, the public)? Typical checkpoints:

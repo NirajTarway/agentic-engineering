@@ -15,6 +15,20 @@ Anthropic's Claude Code best-practice guide describes the context window as the 
 
 Briefing a surgeon before an operation: the patient's relevant history, the scan, the one thing to be careful about. Not their entire life story, and not last year's notes that are now wrong. The briefing is short, current and chosen.
 
+### The picture
+
+The window is a budget: decide what goes in, what stays a pointer and what stays out.
+
+```mermaid
+flowchart LR
+  I{"Does this task need it?"} -->|"yes, and it is short"| G["Give it: failing output, relevant file, the one rule"]
+  I -->|"yes, but it is long"| P["Point to it: file and section"]
+  I -->|"no, stale or conflicting"| L["Leave it out"]
+  G --> W[("Context window")]
+  P --> W
+  W -->|"session gets long"| H["Hand-off note"] --> N["Fresh session"]
+```
+
 ## Concepts
 
 **The window as a budget.** The agent can attend to a limited amount of text (M04-03). Everything competes for it: your instructions, files, tool output, the conversation so far. Spend it on what matters for *this* task.

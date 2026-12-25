@@ -18,7 +18,7 @@ The Python you need to **read, run, check and start** projects that agents write
 | [M01-08 Packaging and distribution](08-packaging-and-distribution/README.md) | done (awaiting review) |
 | [M01-09 Start a project the agentic way](09-start-a-project-the-agentic-way/README.md) | done (awaiting review) |
 
-**Tested with** (on Windows, 2026-12-26): Python 3.14.3, uv 0.14.0, pytest 9.2.0, ruff 0.17.8, mypy 2.5.0, build 1.6.1, git 2.50.1. The labs need Python 3.11 or newer. Commands were not run on macOS or Linux; the course workflow that checks every lab on Linux has not run yet.
+**Tested with** (on Windows, 2026-12-25): Python 3.14.3, uv 0.14.0, pytest 9.2.0, ruff 0.17.8, mypy 2.5.0, build 1.6.1, git 2.50.1. The labs need Python 3.11 or newer. The commands in the lessons were run on Windows; the course workflow also checks that every lab's starter behaves as documented on Linux. Nothing was run on macOS.
 
 **What the module does not teach:** the whole of Python (see the official tutorial), web frameworks, data science libraries, async, or how agents work inside (see M04-03).
 

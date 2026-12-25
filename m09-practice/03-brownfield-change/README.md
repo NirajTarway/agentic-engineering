@@ -17,6 +17,18 @@ Most real work is not on a new codebase. It is on code that exists, that works i
 
 You inherit a house and want to add a window. Before you cut the wall, you find out where the pipes and wires run, and photograph the rooms as they are. You cut the smallest hole that works, and afterwards you compare the photographs.
 
+### The picture
+
+Working in code you do not know.
+
+```mermaid
+flowchart LR
+  M["Map the code with the agent"] --> C["Check the map against the code"] --> P["Pin today's behaviour with tests"] --> S["Smallest safe change"] --> V{"Do only the intended tests change?"}
+  V -->|yes| R["Review and merge"]
+  V -->|no| S
+  P --> N["Note oddities; do not fix them uninvited"]
+```
+
 ## Concepts
 
 **Map first, then check the map.** Ask an agent for entry points, data flow and global state. Its map is a hypothesis: confirm each claim by reading the line it cites or running the code (M08-04). Claims with specifics (rules, orders, "always") are the ones that fail.

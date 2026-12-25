@@ -15,6 +15,21 @@ An agent told to "make it work" will stop when *something* says it works. If tha
 
 An exam is set before the lesson, not written afterwards by the student. If the student writes both the answers and the questions, a perfect score tells you nothing. Your tests are the exam paper; the agent is the student.
 
+### The picture
+
+Test-first with an agent. The red run is what gives the green run its meaning.
+
+```mermaid
+flowchart LR
+  T["Write the test from the spec"] --> R{"Red?"}
+  R -->|"no: proves nothing"| T
+  R -->|"yes: lock it"| A["Agent writes code"] --> G{"Green?"}
+  G -->|no| A
+  G -->|yes| M{"Do planted bugs turn it red?"}
+  M -->|"no: weak test"| T
+  M -->|yes| V["You review"]
+```
+
 ## Concepts
 
 **Red, then green.** *Red*: the test fails, and fails for the reason you expect (here, the function does not exist). *Green*: it passes after the implementation. A test never seen red might pass on anything.

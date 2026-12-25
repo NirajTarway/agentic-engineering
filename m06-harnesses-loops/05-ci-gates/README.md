@@ -15,6 +15,18 @@ Local checks depend on someone running them. An agent that says "done" might not
 
 The airport metal detector does not ask passengers whether they are carrying anything. Everyone goes through, on every trip, the same way. CI is that for code.
 
+### The picture
+
+The same checks on a clean machine, for every change.
+
+```mermaid
+flowchart LR
+  P["Pull request"] --> C["Clean machine"] --> L["Lint"] & Y["Types"] & T["Tests"]
+  L & Y & T --> G{"All required checks pass?"}
+  G -->|no| F["Merge is blocked"] --> P
+  G -->|yes| R["A person reviews"] --> M["Merge"]
+```
+
 ## Concepts
 
 **Workflow.** A YAML file in `.github/workflows/` describing: **when** to run (`on:`), **where** (`runs-on:`, a runner such as `ubuntu-latest`) and **what** (`jobs:` made of `steps:`). A step either **uses** a ready-made action (`uses: actions/checkout@vN`) or **runs** a shell command (`run: pytest`).

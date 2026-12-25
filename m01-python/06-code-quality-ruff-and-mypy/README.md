@@ -75,7 +75,7 @@ These are command-line tools, so they are the same in every editor. Many editors
 | Type check | `python -m mypy src` (settings from `[tool.mypy]`) |
 | All at once | `python checks.py`, the script you write in the lab |
 
-Checked on 2026-12-26 against the [ruff configuration](https://docs.astral.sh/ruff/configuration/), [ruff formatter](https://docs.astral.sh/ruff/formatter/) and [mypy configuration](https://mypy.readthedocs.io/en/stable/config_file.html) documentation (the `[tool.ruff]`, `[tool.ruff.lint]` `select`/`ignore`/`extend-select` and `[tool.mypy]` `strict` settings; the commands `ruff check`, `ruff format`, `ruff format --check`), and by running ruff 0.17.8 and mypy 2.5.0 on Windows. The rule list was not re-read in full; look codes up on the [ruff rules page](https://docs.astral.sh/ruff/rules/).
+Checked on 2026-12-25 against the [ruff configuration](https://docs.astral.sh/ruff/configuration/), [ruff formatter](https://docs.astral.sh/ruff/formatter/) and [mypy configuration](https://mypy.readthedocs.io/en/stable/config_file.html) documentation (the `[tool.ruff]`, `[tool.ruff.lint]` `select`/`ignore`/`extend-select` and `[tool.mypy]` `strict` settings; the commands `ruff check`, `ruff format`, `ruff format --check`), and by running ruff 0.17.8 and mypy 2.5.0 on Windows. The rule list was not re-read in full; look codes up on the [ruff rules page](https://docs.astral.sh/ruff/rules/).
 
 ## Spot the legacy
 

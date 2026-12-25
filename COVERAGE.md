@@ -1,6 +1,6 @@
 # Coverage and overlap audit
 
-Audit date: **2026-12-26**. Method: I compared this course's 47 lessons and 13 Handbook chapters with the lesson titles and module structure of the local AI Odyssey repository (M00 foundations to M20 MLOps), and checked which lessons point to each other. I read lesson **titles and structure**, not every AI Odyssey lesson line by line, so "overlap" below means topic overlap judged from titles and the course's own knowledge of them.
+Audit date: **2026-12-25**. Method: I compared this course's 47 lessons and 13 Handbook chapters with the lesson titles and module structure of the local AI Odyssey repository (M00 foundations to M20 MLOps), and checked which lessons point to each other. I read lesson **titles and structure**, not every AI Odyssey lesson line by line, so "overlap" below means topic overlap judged from titles and the course's own knowledge of them.
 
 **Rule applied:** never skip a topic that AI Odyssey already teaches; link to it and teach only the new angle.
 
@@ -34,7 +34,7 @@ Audit date: **2026-12-26**. Method: I compared this course's 47 lessons and 13 H
 
 ## 3. What neither course covers
 
-If "AI engineering" means building *products* on foundation models (the subject of Chip Huyen's *AI Engineering*; see [REFERENCES.md](REFERENCES.md)), these topics are thin or absent in both courses. This list is from the book's author-page description and my general knowledge of its contents, **not** from reading its table of contents:
+If "AI engineering" means building *products* on foundation models (the subject of Chip Huyen's *AI Engineering*; see [REFERENCES.md](REFERENCES.md)), these topics are thin or absent in both courses. This list was first made from the book's author-page description; its [public table of contents](https://github.com/chiphuyen/aie-book/blob/main/ToC.md), read later on 2026-12-25, has chapters on all of these topics:
 
 - **Dataset engineering** for LLM applications (curation, synthetic data, annotation): AI Odyssey covers data science and classical ML data work, not this angle.
 - **Inference optimisation** (latency, throughput, quantisation, batching, caching) beyond running a model locally.
@@ -42,7 +42,7 @@ If "AI engineering" means building *products* on foundation models (the subject 
 - **Architecture of AI applications and user-feedback loops** at the system level (gateways, routing, caching, guardrails around products).
 - **Agent *application* design** (planning, memory and tool design for products): AI Odyssey M19 covers the basics; this course deliberately does not.
 
-**Decision (2026-12-25, user):** these topics became a separate, third course, **[AI Engineering: Building AI Products](https://github.com/NirajTarway/AI-Engineering)** (8 modules, 34 lessons and a capstone; same topic areas as the book, original lessons, offline labs). This course and AI Odyssey keep their scope.
+**Decision (2026-12-25, user):** these topics became a separate, third course, **[AI Engineering: Building AI Products](https://github.com/NirajTarway/AI-Engineering)** (8 modules, 37 lessons and a capstone; same topic areas as the book, original lessons, offline labs). This course and AI Odyssey keep their scope.
 
 ## 4. Follow-ups from this audit
 

@@ -15,6 +15,22 @@
 
 A building project has an architect (decides), builders (do), inspectors (check) and paperwork at each stage. Adding a very fast builder does not remove the architect or the inspector. It makes them *more* important, because the builder can now make mistakes at ten times the speed.
 
+### The picture
+
+The seven phases. Blue phases are decided by you; the agent works mostly in the orange ones. Dotted arrows are the way back.
+
+```mermaid
+flowchart LR
+  S["1 Spec"] --> C["2 Context"] --> D["3 Design"] --> I["4 Implementation"] --> V["5 Verification"] --> R["6 Review"] --> O["7 Release and operation"]
+  V -.->|"checks fail"| I
+  V -.->|"the criteria were wrong"| S
+  R -.->|"block"| D
+  classDef you fill:#d1e9ff,stroke:#0b4a6f,color:#101828
+  classDef agent fill:#fedf89,stroke:#b54708,color:#101828
+  class S,C,D,R,O you
+  class I,V agent
+```
+
 ## Concepts
 
 The agentic SDLC (software development life cycle) is the usual sequence with a clear split of ownership. **Artifact** means the written thing each phase leaves behind.

@@ -27,7 +27,7 @@ A kitchen with labelled drawers (cutlery here, pans there) lets a stranger cook 
 | `[tool.NAME]` | settings for one tool (`[tool.pytest.ini_options]`, later `[tool.ruff]`, `[tool.mypy]`) |
 | `[dependency-groups]` | dependencies for development only (such as `pytest`), not needed by users |
 
-**The `src` layout.** The importable package lives in `src/tally/`, not next to `pyproject.toml`. Python puts the current folder first in its search path, so in a *flat* layout, `import tally` run from the project folder finds your loose files, whether or not the project is installed. Your tests then pass against the working copy, and you find out only later that the installed package is broken or missing files. With `src`, nothing is importable until you install the project (an editable install is one command), so tests always exercise what users will get. The Python Packaging User Guide gives this reason first (checked 2026-12-26).
+**The `src` layout.** The importable package lives in `src/tally/`, not next to `pyproject.toml`. Python puts the current folder first in its search path, so in a *flat* layout, `import tally` run from the project folder finds your loose files, whether or not the project is installed. Your tests then pass against the working copy, and you find out only later that the installed package is broken or missing files. With `src`, nothing is importable until you install the project (an editable install is one command), so tests always exercise what users will get. The Python Packaging User Guide gives this reason first (checked 2026-12-25).
 
 **Package and module.** A folder with an `__init__.py` is a *package*. A `.py` file is a *module*. `src/tally/cli.py` is the module `tally.cli`.
 
@@ -66,7 +66,7 @@ None of these shows up as a test failure. They show up when you **read the file*
 | Run | `uv run tally ...`, `uv run python -m tally ...`, or the venv's `tally` command |
 | Agent tip | give the agent an `AGENTS.md` that states the layout and the commands (M05-03 teaches this), so it does not recreate flat files |
 
-Checked on 2026-12-26 against the Python Packaging User Guide pages [Writing your pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) and [src layout vs flat layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/), and by running `uv init --package` with uv 0.14.0 on Windows.
+Checked on 2026-12-25 against the Python Packaging User Guide pages [Writing your pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) and [src layout vs flat layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/), and by running `uv init --package` with uv 0.14.0 on Windows.
 
 ## Spot the legacy
 

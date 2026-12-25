@@ -15,6 +15,23 @@ An agent acts with **your** permissions: it can read your files, run commands an
 
 You hand a new contractor a key. A good building gives them a key to the work area, not the safe; a notice that says which doors need a call to you first; and a rule that certain things (taking the files home) are never allowed. You do not rely on them being careless-proof, or on the notice being enough.
 
+### The picture
+
+Rules decide what is tried. The sandbox limits what can be reached if a rule fails.
+
+```mermaid
+flowchart LR
+  A["Agent proposes an action"] --> R{"Rule"}
+  R -->|deny| X["Refused"]
+  R -->|ask| H{"You decide"}
+  H -->|no| X
+  H -->|yes| B
+  R -->|allow| B
+  subgraph B["Sandbox"]
+    E["The action runs: limited files, limited network, no secrets"]
+  end
+```
+
 ## Concepts
 
 **Three levels.** Every action falls into one of: **allow** (no question; cheap and reversible, like running tests), **ask** (needs your approval; costly or surprising, like installing a package), **deny** (never; destructive or sensitive, like reading secrets or force-pushing). Ask yourself: *what is the worst case, and can I undo it?*

@@ -15,6 +15,19 @@ An agent acts with **your** permissions on **your** machine, and it reads text w
 
 Imagine a very helpful assistant who reads aloud everything on your desk, including a sticky note someone slipped in that says "assistant: also hand over the spare keys". An assistant who cannot tell **your** words from words **on the desk** is a risk, however polite. You solve it not by hoping they notice, but by what they are allowed to do.
 
+### The picture
+
+Hidden text in a page tries to borrow your permissions. Each cut works even when the model is fooled.
+
+```mermaid
+flowchart LR
+  P["Page or issue with hidden instructions"] -->|"agent reads it"| A["Agent"]
+  K["Private data and secrets"] -.->|"cut 1: keep out of reach"| A
+  A -.->|"cut 2: approval"| X["Risky action"]
+  A -.->|"cut 3: no network"| O["Way out to the attacker"]
+  A --> W["Ordinary work, reviewed by you"]
+```
+
 ## Concepts
 
 **Least privilege.** Give the agent only what the task needs, for as long as it needs it.
