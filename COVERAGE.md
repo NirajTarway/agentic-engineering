@@ -42,7 +42,7 @@ If "AI engineering" means building *products* on foundation models (the subject 
 - **Architecture of AI applications and user-feedback loops** at the system level (gateways, routing, caching, guardrails around products).
 - **Agent *application* design** (planning, memory and tool design for products): AI Odyssey M19 covers the basics; this course deliberately does not.
 
-**Decision (2026-12-25, user):** these topics became a separate, third course, **AI Engineering: Building AI Products** (sibling repository `ai-engineering`, 8 modules, 34 lessons and a capstone; same topic areas as the book, original lessons, offline labs). It is not published yet, so there is no link here. This course and AI Odyssey keep their scope.
+**Decision (2026-12-25, user):** these topics became a separate, third course, **[AI Engineering: Building AI Products](https://github.com/NirajTarway/AI-Engineering)** (8 modules, 34 lessons and a capstone; same topic areas as the book, original lessons, offline labs). This course and AI Odyssey keep their scope.
 
 ## 4. Follow-ups from this audit
 
