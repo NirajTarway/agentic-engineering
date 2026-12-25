@@ -18,6 +18,7 @@ Planning, decisions and generation prompts live in the sibling `Agentic_Engineer
 | [M08 Risk Management](m08-risk/README.md) | done, awaiting review (6 lessons) |
 | [M09 Practice and Case Studies](m09-practice/README.md) | done, awaiting review (4 lessons) |
 | [Capstone: ship a feature, agentic-style](capstone/README.md) | done, awaiting review |
+| [Facilitator Guide](facilitator/README.md) (for people who teach the course; **not tried with a real group**) | done, awaiting review |
 
 **Numbering changed on 2026-12-26.** Two new modules were planned for the front of the course (M01 Python and M02 Concept Handbook), so the modules built earlier moved up by three. M01 (Python) and M02 (Concept Handbook) are written. If you already read and write small Python programs, you can start at M03 (M01-01 has a 12-question skip-test). Old references map like this (the rule is old module number + 3):
 
@@ -33,10 +34,11 @@ Commit messages in the history keep the old IDs.
 ## Before you start
 
 - **You need:** Python 3.11 or newer, git, a terminal, and one agentic editor or command-line agent (M03-01 helps you choose; no lab depends on a particular one).
-- **Time:** about 40 to 50 hours in all. Lessons are roughly 1 to 2 hours each (an estimate, not measured with learners); the capstone is 6 to 10.
+- **Time:** about 60 to 70 hours in all (M01 Python is about 17 of them; skip it if you already write modern Python). Lessons are roughly 1 to 2 hours each (an estimate, not measured with learners); the capstone is 6 to 10.
 - **Order:** do the modules in order (M01 to M09; M02 is a reference you can read alongside), then the capstone. Within a module, do the lessons in order.
 - **Every lab** is checked by `python check.py` (standard library only) and starts failing on purpose. Run `pip install -r requirements.txt` in the lab first.
-- **Extras:** [Glossary](GLOSSARY.md) · [maintainer tools](tools/README.md)
+- **Check your setup first:** `python facilitator/readiness.py` (standard library only; installs nothing).
+- **Extras:** [Glossary](GLOSSARY.md) · [Facilitator Guide](facilitator/README.md) (if you will teach it) · [maintainer tools](tools/README.md)
 
 ## Using a lesson
 Read the lesson `README.md`, do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
