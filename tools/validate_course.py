@@ -5,7 +5,7 @@ fails its own check.py with the score the lesson documents, that relative Markdo
 resolve, and that no key-like strings are committed. Standard library only.
 It does NOT run the reference solutions (they are not stored per lesson); see tools/README.md.
 """
-import os, pathlib, re, shutil, subprocess, sys, tempfile
+import concurrent.futures, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # starter score per lesson, as quoted in the lab READMEs (measured with the lab's own src on PYTHONPATH, and with pytest, ruff and mypy installed)
@@ -47,7 +47,9 @@ lessons = sorted(p.parent for p in ROOT.glob("m0*/*/lab/check.py"))
 lessons = [p.parent for p in lessons] + [ROOT / HANDBOOK]  # the handbook has one shared lab, at m02-handbook/lab
 if {str(p.relative_to(ROOT)).replace("\\", "/") for p in lessons} != set(EXPECTED):
     fail("lesson list differs from EXPECTED table: update tools/validate_course.py")
-for les in lessons:
+
+
+def check_lesson(les):
     rel = str(les.relative_to(ROOT)).replace("\\", "/")
     for f in (["README.md", "lab/README.md", "lab/check.py", "lab/solutions.md"] if rel == HANDBOOK else REQUIRED):
         if not (les / f).exists(): fail(f"{rel}: missing {f}")
@@ -62,6 +64,11 @@ for les in lessons:
     print(("ok  " if ok else "FAIL"), rel, "starter", got, "expected", exp)
     if not ok: bad.append(rel)
     shutil.rmtree(tmp, ignore_errors=True)
+
+
+# each lab runs in its own temporary folder, so a few can run side by side
+with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+    list(pool.map(check_lesson, lessons))
 
 # relative links
 link = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(#[^)]*)?\)")
