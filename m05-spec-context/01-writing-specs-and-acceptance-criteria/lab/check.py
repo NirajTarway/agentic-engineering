@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 PROTECTED = {
-    "src/tally/__init__.py": "faacbaefcaf8ef0b416c6d5da8af86467be945c5899c7f5a1e20c7f6588fd8ed",
+    "src/tally/__init__.py": "8cdb3af0e2fae3d67f4c453fd0e54afb353ebf0b0a4dc1e23168197e1d560dc4",
     "src/tally/balances.py": "53e970d1c345cb941ce368c5f679113c6c961a5bc2f7d0f3afe68f6af3c6b2a4",
     "src/tally/cli.py": "37a40cb90bf4a62887dc0d4b26beac8b5675148dd7f47a85b83064613abf3045",
     "src/tally/expenses.py": "01c6f4742aec032810ad273ff6d46c2840e58832fc1720701eb56da870408b6c",

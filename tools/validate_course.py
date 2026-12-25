@@ -5,18 +5,23 @@ fails its own check.py with the score the lesson documents, that relative Markdo
 resolve, and that no key-like strings are committed. Standard library only.
 It does NOT run the reference solutions (they are not stored per lesson); see tools/README.md.
 """
-import pathlib, re, shutil, subprocess, sys, tempfile
+import os, pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# starter score per lesson, as measured 2026-12-25 and quoted in the lab READMEs
+# starter score per lesson, as quoted in the lab READMEs (measured with the lab's own src on PYTHONPATH, and with pytest, ruff and mypy installed)
 EXPECTED = {
- "m03-setup/01-choosing-an-agentic-editor": (2, 3), "m03-setup/02-the-same-task-twice": (1, 5),
+ "m01-python/01-python-essentials": (4, 16), "m01-python/02-environments-and-dependencies": (3, 14),
+ "m01-python/03-a-modern-project": (1, 17), "m01-python/04-typed-readable-python": (1, 17),
+ "m01-python/05-testing-with-pytest": (2, 16), "m01-python/06-code-quality-ruff-and-mypy": (4, 14),
+ "m01-python/07-git-and-github-for-projects": (0, 2), "m01-python/08-packaging-and-distribution": (1, 15),
+ "m01-python/09-start-a-project-the-agentic-way": (3, 8),
+ "m03-setup/01-choosing-an-agentic-editor": (2, 3), "m03-setup/02-the-same-task-twice": (0, 5),
  "m03-setup/03-git-as-your-safety-net": (4, 12),
  "m04-introduction/01-what-agentic-engineering-is": (1, 13), "m04-introduction/02-the-agentic-sdlc": (1, 11),
  "m04-introduction/03-how-a-coding-agent-works": (1, 7), "m04-introduction/04-the-engineers-job": (2, 11),
  "m05-spec-context/01-writing-specs-and-acceptance-criteria": (1, 5), "m05-spec-context/02-small-scoped-tasks": (2, 10),
  "m05-spec-context/03-repo-instruction-files": (2, 7), "m05-spec-context/04-context-engineering": (1, 7),
- "m05-spec-context/05-plan-before-you-build": (4, 10), "m05-spec-context/06-reusable-know-how": (1, 8),
+ "m05-spec-context/05-plan-before-you-build": (8, 10), "m05-spec-context/06-reusable-know-how": (2, 8),
  "m06-harnesses-loops/01-tests-as-definition-of-done": (1, 9), "m06-harnesses-loops/02-agentic-manual-testing": (5, 16),
  "m06-harnesses-loops/03-static-checks": (4, 15), "m06-harnesses-loops/04-sandboxes-and-permissions": (5, 18),
  "m06-harnesses-loops/05-ci-gates": (2, 20), "m06-harnesses-loops/06-loops-and-stop-conditions": (0, 13),
@@ -46,7 +51,8 @@ for les in lessons:
         if not (les / f).exists(): fail(f"{rel}: missing {f}")
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="vc_")); d = tmp / "lab"
     shutil.copytree(les / "lab", d, ignore=IGN)
-    r = subprocess.run([sys.executable, "check.py"], cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    env = dict(os.environ, PYTHONPATH=str(d / "src"))  # stands in for "pip install -e ." of the lab
+    r = subprocess.run([sys.executable, "check.py"], cwd=d, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
     m = re.findall(r"(\d+)\s*/\s*(\d+)", r.stdout)
     got = tuple(map(int, m[-1])) if m else None
     exp = EXPECTED.get(rel)
