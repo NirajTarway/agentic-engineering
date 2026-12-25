@@ -1,0 +1,75 @@
+"""Maintainer check for the whole course (not a lesson): python tools/validate_course.py
+
+For every lesson it verifies that the required files exist, that the *starter* lab
+fails its own check.py with the score the lesson documents, that relative Markdown links
+resolve, and that no key-like strings are committed. Standard library only.
+It does NOT run the reference solutions (they are not stored per lesson); see tools/README.md.
+"""
+import pathlib, re, shutil, subprocess, sys, tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+# starter score per lesson, as measured 2026-12-25 and quoted in the lab READMEs
+EXPECTED = {
+ "m00-setup/01-choosing-an-agentic-editor": (2, 3), "m00-setup/02-the-same-task-twice": (1, 5),
+ "m00-setup/03-git-as-your-safety-net": (4, 12),
+ "m01-introduction/01-what-agentic-engineering-is": (1, 13), "m01-introduction/02-the-agentic-sdlc": (1, 11),
+ "m01-introduction/03-how-a-coding-agent-works": (1, 7), "m01-introduction/04-the-engineers-job": (2, 11),
+ "m02-spec-context/01-writing-specs-and-acceptance-criteria": (1, 5), "m02-spec-context/02-small-scoped-tasks": (2, 10),
+ "m02-spec-context/03-repo-instruction-files": (2, 7), "m02-spec-context/04-context-engineering": (1, 7),
+ "m02-spec-context/05-plan-before-you-build": (4, 10), "m02-spec-context/06-reusable-know-how": (1, 8),
+ "m03-harnesses-loops/01-tests-as-definition-of-done": (1, 9), "m03-harnesses-loops/02-agentic-manual-testing": (5, 16),
+ "m03-harnesses-loops/03-static-checks": (4, 15), "m03-harnesses-loops/04-sandboxes-and-permissions": (5, 18),
+ "m03-harnesses-loops/05-ci-gates": (2, 20), "m03-harnesses-loops/06-loops-and-stop-conditions": (0, 13),
+ "m03-harnesses-loops/07-reviewing-agent-work": (0, 13), "m03-harnesses-loops/08-evaluating-your-agent-setup": (0, 7),
+ "m04-orchestration/01-when-one-agent-isnt-enough": (1, 16), "m04-orchestration/02-sub-agents-and-leader-worker": (1, 23),
+ "m04-orchestration/03-shared-state": (2, 17), "m04-orchestration/04-tools-and-mcp-in-practice": (6, 17),
+ "m04-orchestration/05-parallel-agents-worktrees": (0, 6), "m04-orchestration/06-agents-in-automation": (1, 18),
+ "m04-orchestration/07-human-approval-checkpoints": (0, 22),
+ "m05-risk/01-security-and-prompt-injection": (3, 10), "m05-risk/02-cost": (1, 12), "m05-risk/03-quality-risks": (0, 12),
+ "m05-risk/04-understanding-code": (1, 11), "m05-risk/05-skills-sharp": (2, 12), "m05-risk/06-teams-and-governance": (0, 15),
+ "m06-practice/01-case-study-ai-odyssey": (3, 10), "m06-practice/02-greenfield-service": (1, 21),
+ "m06-practice/03-brownfield-change": (2, 12), "m06-practice/04-debugging-and-incidents": (1, 16),
+}
+REQUIRED = ["README.md", "exercises.md", "solutions.md", "lab/README.md", "lab/check.py"]
+IGN = shutil.ignore_patterns("__pycache__", ".pytest_cache", "*.egg-info", ".venv", "work")
+bad = []
+
+def fail(msg): bad.append(msg); print("FAIL", msg)
+
+lessons = sorted(p.parent for p in ROOT.glob("m0*/*/lab/check.py"))
+lessons = [p.parent for p in lessons]
+if {str(p.relative_to(ROOT)).replace("\\", "/") for p in lessons} != set(EXPECTED):
+    fail("lesson list differs from EXPECTED table: update tools/validate_course.py")
+for les in lessons:
+    rel = str(les.relative_to(ROOT)).replace("\\", "/")
+    for f in REQUIRED:
+        if not (les / f).exists(): fail(f"{rel}: missing {f}")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="vc_")); d = tmp / "lab"
+    shutil.copytree(les / "lab", d, ignore=IGN)
+    r = subprocess.run([sys.executable, "check.py"], cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    m = re.findall(r"(\d+)\s*/\s*(\d+)", r.stdout)
+    got = tuple(map(int, m[-1])) if m else None
+    exp = EXPECTED.get(rel)
+    ok = r.returncode != 0 and got == exp
+    print(("ok  " if ok else "FAIL"), rel, "starter", got, "expected", exp)
+    if not ok: bad.append(rel)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+# relative links
+link = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(#[^)]*)?\)")
+for md in ROOT.rglob("*.md"):
+    if any(p in (".git", "work", ".venv", ".pytest_cache") for p in md.parts): continue
+    for t in link.findall(md.read_text(encoding="utf-8", errors="replace")):
+        t = t[0]
+        if re.match(r"[a-z]+:", t) or t.startswith("mailto"): continue
+        if not (md.parent / t).exists(): fail(f"broken link {md.relative_to(ROOT)} -> {t}")
+
+# secrets
+pat = re.compile(r"(sk-[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{12,}|ghp_[A-Za-z0-9]{20,}|BEGIN (RSA|OPENSSH|PRIVATE))")
+for f in ROOT.rglob("*"):
+    if f.is_dir() or any(p in (".git", "work", ".venv") for p in f.parts) or f.suffix in (".pyc", ".png"): continue
+    for line in f.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if pat.search(line) and "FAKE" not in line.upper(): fail(f"key-like string in {f.relative_to(ROOT)}: {line[:60]}")
+
+print(f"\n{len(lessons)} lessons checked; {len(bad)} problem(s)")
+sys.exit(1 if bad else 0)
