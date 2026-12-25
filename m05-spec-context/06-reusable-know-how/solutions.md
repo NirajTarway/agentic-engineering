@@ -41,7 +41,7 @@ Claude Code (`.claude/settings.json`):
       {
         "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": "python -m ruff check . --fix" }
+          { "type": "command", "command": "python -m ruff check . 1>&2 || exit 2" }
         ]
       }
     ]
@@ -58,6 +58,8 @@ Portable fallback (`.githooks/pre-commit`, enabled with `git config core.hooksPa
 python -m ruff check . || exit 1
 ```
 
+It reports and never edits; exit code 2 is what puts the findings in front of the agent.
+
 (Hook formats were taken from the tools' documentation on 2026-12-23. If your editor's format differs, trust its current docs.)
 
 ## Reference examples
@@ -69,12 +71,17 @@ python -m ruff check . || exit 1
 
 Run it: python EXAMPLES/money_cents.py
 """
+import re
 
 
 def dollars_to_cents(text: str) -> int:
-    """'12.50' -> 1250, using integer maths on the text, not floats."""
-    whole, _, frac = text.strip().partition(".")
-    return int(whole) * 100 + int(frac.ljust(2, "0")[:2] or 0)
+    """'12.50' -> 1250 and '-0.05' -> -5, using integer maths on the text, not floats."""
+    m = re.fullmatch(r"(-?)([0-9]+)(?:\.([0-9]{1,2}))?", text.strip())
+    if m is None:
+        raise ValueError(f"not an amount: {text!r}")
+    sign, whole, frac = m.groups()
+    cents = int(whole) * 100 + int((frac or "").ljust(2, "0"))
+    return -cents if sign else cents  # the sign belongs to the whole amount, not only to the dollars
 
 
 def cents_to_dollars(cents: int) -> str:
@@ -86,6 +93,8 @@ def cents_to_dollars(cents: int) -> str:
 
 if __name__ == "__main__":
     assert dollars_to_cents("12.50") == 1250
+    assert dollars_to_cents("-12.50") == -1250
+    assert dollars_to_cents("-0.05") == -5
     assert cents_to_dollars(-5) == "-0.05"
     assert 0.1 + 0.2 != 0.3  # why we do not use floats
     print("money_cents ok:", dollars_to_cents("12.5"), cents_to_dollars(1250), cents_to_dollars(-5))

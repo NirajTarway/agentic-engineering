@@ -30,7 +30,7 @@ Think of a workshop. If all projects share one toolbox, a tool borrowed for one 
 | I want to... | uv | standard tools (the fallback) |
 |---|---|---|
 | make an environment | `uv venv` | `python -m venv .venv` |
-| install packages into it | `uv pip install NAME` | `.venv/bin/python -m pip install NAME` |
+| install packages into it | `uv pip install NAME` | `.venv/bin/python -m pip install NAME` (this needs an environment made with `python -m venv`: `uv venv` does not put `pip` in it) |
 | add a dependency to the project | `uv add NAME` (installs, edits `pyproject.toml`, updates `uv.lock`) | edit `pyproject.toml` by hand, then `pip install -e .` |
 | rebuild from the files (a "new laptop") | `uv sync` | `python -m venv .venv`, then `pip install -r requirements.txt` |
 | run a command in the environment | `uv run pytest` | activate the venv, then `pytest` |
@@ -75,7 +75,7 @@ Checked on 2026-12-25 against the [uv documentation](https://docs.astral.sh/uv/)
 
 | Legacy | Why it is a problem | Modern |
 |---|---|---|
-| `pip install x` into the global Python | pollutes a shared environment; nobody can reproduce it | `uv add x` (or `.venv/bin/python -m pip install x`) |
+| `pip install x` into the global Python | pollutes a shared environment; nobody can reproduce it | `uv add x` (without uv: `.venv/bin/python -m pip install x` in an environment made with `python -m venv`) |
 | `pip freeze > requirements.txt` as the only record | mixes direct and transitive packages, so nobody knows what you *chose* | declare direct dependencies in `pyproject.toml`; let a lock file hold the exact versions |
 | `sudo pip install` | installs system-wide with admin rights: worse, and can break the operating system's own tools | never |
 | `virtualenv`, `pipenv`, `conda` mixed in one project | several tools, several state files | one tool per project |
@@ -91,7 +91,7 @@ Checked on 2026-12-25 against the [uv documentation](https://docs.astral.sh/uv/)
 <details>
 <summary>Optional deep dive: what is inside a .venv?</summary>
 
-Open `.venv` after creating one. `pyvenv.cfg` says which Python it came from. `Scripts/` (Windows) or `bin/` (macOS, Linux) holds `python` and `pip`. `Lib/site-packages` (or `lib/python3.x/site-packages`) holds installed packages. When you run `.venv/bin/python`, Python sees the `pyvenv.cfg` next to it and adds that `site-packages` to its search path instead of the global one. That is the whole trick.
+Open `.venv` after creating one. `pyvenv.cfg` says which Python it came from. `Scripts/` (Windows) or `bin/` (macOS, Linux) holds `python`, and also `pip` when the environment was made with `python -m venv` (`uv venv` leaves it out, because `uv pip` does that job). `Lib/site-packages` (or `lib/python3.x/site-packages`) holds installed packages. When you run `.venv/bin/python`, Python sees the `pyvenv.cfg` next to it and adds that `site-packages` to its search path instead of the global one. That is the whole trick.
 </details>
 
 ## Summary

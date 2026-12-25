@@ -33,7 +33,7 @@ A car passes every bench test of its parts. You still take it for a drive before
 
 Mei has 19 green tests. She makes a scratch folder and tries Tally. The normal case works. She types `add Asha Pizza 12.345`: it says "added", and `list` shows `12.34`. Half a cent is gone, silently. She creates an empty file and runs `list`: a traceback ending in `JSONDecodeError`. `inf`: `OverflowError`. A folder that does not exist: `FileNotFoundError`. She has four findings in ten minutes.
 
-She writes four failing tests, one per finding, and sees them red. The agent fixes the code (reject extra decimals, treat an empty file as no data, report file errors as one-line messages). She reads the diff, repeats her four scenarios by hand, and runs the checks. The tests were never wrong; they were incomplete, and now there are five more of them.
+She writes five failing tests that pin the findings down, and sees them red. The agent fixes the code (reject extra decimals, treat an empty file as no data, report file errors as one-line messages). She reads the diff, repeats her four scenarios by hand, and runs the checks. The tests were never wrong; they were incomplete, and now there are five more of them.
 
 ## In your tool
 

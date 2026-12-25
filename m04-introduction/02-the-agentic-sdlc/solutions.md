@@ -92,7 +92,7 @@ The line ending must be a plain newline so the tests and spreadsheets agree. A n
 
 ## Prompt I gave the agent
 
-Implement export_balances_csv in src/tally/export.py so that SPEC.md is satisfied and tests/test_export.py passes. Use the csv module and integer maths only. Do not edit any existing file or test. Plan first, then wait for my go.
+Implement export_balances_csv in src/tally/export.py so that docs/01-spec.md is satisfied and tests/test_export.py passes. Use the csv module and integer maths only. Do not edit any existing file or test. Plan first, then wait for my go.
 
 ## What the agent changed
 

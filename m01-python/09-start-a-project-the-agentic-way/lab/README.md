@@ -8,6 +8,7 @@
 uv venv
 uv pip install -r requirements.txt      # pytest, ruff, mypy: doctor.py uses them
 # fallback: python -m venv .venv ; activate ; pip install -r requirements.txt
+source .venv/bin/activate              # Windows PowerShell: .venv\Scripts\Activate.ps1
 python check.py                         # at the start: 3/8
 ```
 
@@ -16,7 +17,7 @@ python check.py                         # at the start: 3/8
 1. **You:** run `python doctor.py samples/messy`. It scores `0/20`. Read every ✘ and its hint. Then open the files in `samples/messy/` and find each problem yourself.
 2. **You:** run `python doctor.py samples/good`. It scores `19/20`: only the Git item fails, because the sample is not its own Git repository. Open `samples/good/` and look at how each item is satisfied: `pyproject.toml`, `AGENTS.md`, the tests.
 3. **You: write the spec first** (five lines in your notes): what your tool does (a small command-line tool of your own choice, such as counting lines, converting units, or renaming files), its inputs and outputs, and three examples with expected results. No network, no secrets.
-4. **Agent (optional):** ask an agent to scaffold the project in a new folder `my_project/` (inside the lab folder). Give it your spec **and the rules of the course**: src layout, `pyproject.toml` only, full type hints, pytest, ruff and mypy configured, `.gitignore`, `AGENTS.md`, a `README.md`, an `LICENSE`. Tell it to run the tests and show you the output. **You:** read everything. (No agent? Copy `samples/good` to `my_project/` and replace the code with yours; change every name.)
+4. **Agent (optional):** ask an agent to scaffold the project in a new folder `my_project/` (inside the lab folder). Give it your spec **and the rules of the course**: src layout, `pyproject.toml` only, full type hints, pytest, ruff and mypy configured, `.gitignore`, `AGENTS.md`, a `README.md`, a `LICENSE`. Tell it to run the tests and show you the output. **You:** read everything. (No agent? Copy `samples/good` to `my_project/` and replace the code with yours; change every name.)
 5. **You:** `cd my_project`, `git init -b main`, set a *local* identity (`git config user.name "..."`, `git config user.email "..."`; a throwaway one is fine), check `git status`, and commit in at least two steps with specific messages.
 6. **You:** from the lab folder run `python doctor.py my_project`. Read the ✘ items. Fix them yourself or ask the agent *one item at a time*, then read each diff.
 7. **You:** `uv pip install -e my_project` (or `pip install -e my_project`) and run your command from another folder.

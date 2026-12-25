@@ -213,4 +213,4 @@ if __name__ == "__main__":
         args = [a for a in args if a != variant]
     folder = Path(args[0]) if args else HERE / "repo"
     build(folder, variant)
-    print(f"Built {folder} ({variant}). Try: cd {folder} && git log --oneline && python -m pytest")
+    print(f"Built {folder} ({variant}). Go into {folder}, then run `git log --oneline` and `python -m pytest`")

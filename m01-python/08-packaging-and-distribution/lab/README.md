@@ -8,6 +8,7 @@
 uv venv
 uv pip install -r requirements.txt
 # fallback: python -m venv .venv ; activate ; pip install -r requirements.txt
+source .venv/bin/activate       # Windows PowerShell: .venv\Scripts\Activate.ps1
 cd tally
 uv pip install -e .             # (or: pip install -e .) so you can run the tests
 python -m pytest -q             # 3 passed

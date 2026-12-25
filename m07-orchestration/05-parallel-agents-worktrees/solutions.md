@@ -4,7 +4,7 @@ Try the exercises first. Agent output varies; this is one valid answer.
 
 ## Lab: `MERGE_LOG.md`
 
-
+````markdown
 ## Plan
 The two tasks look independent, but both change the list command in cli.py: A adds an option to its parser and a sorting step, B adds a different option and a limiting step, in the same lines. I expect a conflict in cli.py, and a possible logic problem when both options are used together.
 
@@ -16,6 +16,7 @@ After resolving I ran pytest in work/proj and then the three acceptance files; t
 
 ## Cleanup
 I removed both extra worktrees with git worktree remove, and kept the feature-a and feature-b branches for now; I would delete them with git branch -d once the work is reviewed and released.
+````
 
 ## Lab: the resolved `list` code in `cli.py`
 

@@ -6,7 +6,7 @@ Try the exercises first. Agent output varies; this is one valid answer.
 
 > **Where these numbers come from.** No agent was used. The `plain` label has all six reference patches applied, and the `rules` label has four of the six (tasks t1 to t4), so that the runner and the checks could be tested. The text below shows how to write the sections; your own numbers will come from real agent runs, and may well be less tidy. The scripted "attempts" (2 and 1) were typed in by me.
 
-
+````markdown
 ## What I compared
 Two setups, labelled plain and rules, on the same six tasks. The one difference: rules adds a short AGENTS.md (money is whole cents, put new tests in a new file) and plain has no instruction file at all. Everything else, including the model and the prompts, stayed the same.
 
@@ -18,6 +18,7 @@ I will not adopt or drop the AGENTS.md on this evidence. The instruction file se
 
 ## How sure am I?
 Not very. This is one run per task per setup, six tasks in all, and a difference of two tasks is well within what repeating the same setup could give: agents are not deterministic, so the same setup might pass or fail a task on another day. The tasks are small and also written by me, so they may not represent real work. I changed only the instruction file, but I also did the plain runs first, and I may have got better at prompting by the second batch. I would repeat the runs several times before trusting any difference.
+````
 
 `python bench.py compare plain rules` printed, for this example:
 

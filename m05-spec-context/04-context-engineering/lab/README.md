@@ -8,7 +8,9 @@ Same bug, same agent, three runs that differ **only in what you put in front of 
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 pytest
 python check.py
 ```
@@ -20,7 +22,7 @@ python check.py
 ## Steps
 
 1. **You:** run `pytest` and read the two failures. Open `src/tally/report.py` and `src/tally/cli.py`. Do you understand the bug before the agent does? (Try to say in one sentence what is wrong.)
-2. **Agent, Run A: no context.** Fresh session. Paste **only** the sentence from `BUG_REPORT.md`. Do not mention files or tests. Let it work; approve its steps; note how it finds the code. Save its change: `git diff > runs/a.patch`. Then reset: `git restore .` (and delete any new file by name).
+2. **Agent, Run A: no context.** Fresh session. Paste **only** the sentence from `BUG_REPORT.md`. Do not mention files or tests. Let it work; approve its steps; note how it finds the code. Save its change: `git diff --output=runs/a.patch`. Then reset: `git restore .` (and delete any new file by name).
 3. **Agent, Run B: too much context.** Fresh session. Give it the bug report **and** everything: the whole `src/`, `tests/` and `docs/` folders (paste or attach them all). Note whether it reads `docs/OLD_DESIGN.md` and what it does with it. Save `runs/b.patch`, reset.
 4. **Agent, Run C: focused context.** Fresh session. Give it: the bug report, the **failing test output** (copy it from step 1), the **two files** `report.py` and `cli.py`, and **one line**: *"Money is whole cents (integers); negative amounts print with a leading minus."* Save `runs/c.patch`, reset.
 5. **You:** apply the fix you want to keep (`git apply runs/c.patch`, or whichever run you judge best) and run `pytest`.

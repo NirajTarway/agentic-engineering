@@ -8,7 +8,9 @@ Three things you build once and reuse: a **review prompt**, a **hook** that runs
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 pytest
 python -m ruff check .
 python check.py

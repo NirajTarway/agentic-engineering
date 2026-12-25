@@ -8,14 +8,16 @@ Tally's 19 tests all pass. You will use it like a real person, find what the tes
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 pytest
 python check.py
 ```
 
 **What you should see:** `pytest` shows `19 passed`, and `check.py` ends with `5/16 checks passed` (the normal case and two error cases already work).
 
-> **Risk note.** Run your experiments in a **scratch folder** (for example `mkdir scratch && cd scratch`) with `--file` pointing inside it, so a bug cannot damage anything that matters. If you ask an agent to drive the program, tell it to stay in that folder and not to run anything but `python -m tally.cli`.
+> **Risk note.** Run your experiments in a **scratch folder** (for example `mkdir scratch`, then `cd scratch`) with `--file` pointing inside it, so a bug cannot damage anything that matters. If you ask an agent to drive the program, tell it to stay in that folder and not to run anything but `python -m tally.cli`.
 
 ## Decisions already made (so the fixes are not up for debate here)
 

@@ -8,7 +8,9 @@ Feature: **multi-currency expenses** (read `FEATURE.md`). You will plan it as sm
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 pytest
 python check.py
 ```
@@ -21,10 +23,10 @@ python check.py
 
 1. **You:** read `FEATURE.md`. Sketch the pieces in your own words: what has to change in the data, the logic, the command line? What depends on what?
 2. **You:** copy `TASKS.template.md` to `TASKS.md` and write **4 to 7 task cards** in dependency order. Each card has: a **goal** (one outcome), **depends on**, **files likely touched** (list the files, in backticks, including a test file), **done when** (checkable), **out of scope**. A card should fit in one small diff you can review in a few minutes.
-3. **You:** commit the plan on its own: `git add TASKS.md && git commit -m "Plan: task cards"`.
+3. **You:** commit the plan on its own: `git add TASKS.md`, then `git commit -m "Plan: task cards"`.
 4. **Agent, task 1:** give the agent **only card 1** (paste it; do not give it the other cards). Ask for a plan, then implementation, with a test. Tell it which files it may touch.
    *What you should see:* a small diff. Read it. Is every changed file listed on the card?
-5. **You:** run `pytest`. Then commit: `git add -A && git commit -m "Task 1: <what it did>"`. One card, one commit.
+5. **You:** run `pytest`. Then commit: `git add -A`, then `git commit -m "Task 1: <what it did>"`. One card, one commit.
 6. **Agent, task 2:** a **fresh session** (M04-03), only card 2. Same routine. Commit as `Task 2: ...`.
 7. **You:** if a diff touched a file the card did not list, decide: was the **agent** drifting (revert that part), or was the **card** incomplete (fix the card in a separate commit)? Do not hide it.
 8. **You:** `pytest`, then `python check.py`.

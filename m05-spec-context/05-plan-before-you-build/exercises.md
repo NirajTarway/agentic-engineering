@@ -12,7 +12,7 @@ What should the agent have asked instead of "Questions: none"? Write three quest
 Rerun the planning step with this addition: *"Before planning, ask me up to three questions about anything that could change the plan."* Answer them. **Evidence:** the questions it asked, your answers, and whether its next plan was better than the first one.
 
 ## Exercise 4 (medium): follow the sample plan
-In a throw-away branch, give the agent the sample plan's steps 1 to 5 as instructions (do not merge). Run `pytest` and `python check.py`. **Evidence:** which checks fail, which stay green, and one sentence on why green tests were not enough.
+In a throw-away branch, give the agent the sample plan's steps 1 to 5 as instructions (do not merge). Run `pytest` and `python check.py`. Then repair only what `pytest` complains about, and run both again. **Evidence:** what fails each time, and one sentence on why green tests were not enough.
 
 ## Exercise 5 (hard): write the guard
 Write a small test that fails if `legacy_net` is removed or its signature changes, and add it as **your own new file** (`tests/test_public_api.py`). **Evidence:** the test, a pass on a good tree and a fail on a tree where `legacy_net` is deleted.

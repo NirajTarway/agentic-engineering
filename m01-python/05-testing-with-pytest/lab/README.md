@@ -10,6 +10,7 @@
 uv venv
 uv pip install -r requirements.txt
 # fallback: python -m venv .venv ; activate ; pip install -r requirements.txt
+source .venv/bin/activate       # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pytest -q
 ```
 

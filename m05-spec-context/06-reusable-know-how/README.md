@@ -90,13 +90,13 @@ Checked on **2026-12-23** against the official documentation linked below, partl
 
 The lab's `check.py` accepts either a Claude Code `PostToolUse` hook that runs `ruff`, a VS Code `postToolUse` hook that runs `ruff`, or the portable pre-commit hook. For other editors, use the pre-commit fallback, and add your editor's native hook if it has one.
 
-An example of the Claude Code hook the lab accepts (check the current docs before relying on it):
+An example of the Claude Code hook the lab accepts (check the current docs before relying on it). Two details matter: the hook only *reports* (no `--fix`, so it never edits files behind your back), and it sends ruff's findings to standard error and exits with code **2**, because after an edit that is what shows them to the agent. With exit code 0 the agent never sees standard error, and with any other code the failure does not block. (Checked in the hooks documentation on 2026-12-25; the hook itself was not run in a live session.)
 
 ```json
 {
   "hooks": {
     "PostToolUse": [
-      { "matcher": "Edit|Write", "hooks": [ { "type": "command", "command": "python -m ruff check . --fix" } ] }
+      { "matcher": "Edit|Write", "hooks": [ { "type": "command", "command": "python -m ruff check . 1>&2 || exit 2" } ] }
     ]
   }
 }

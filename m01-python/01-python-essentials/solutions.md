@@ -27,11 +27,15 @@ One valid answer (yours may differ). The traps it avoids are in the comments.
 
 ```python
 import re
-from collections import defaultdict
+from collections.abc import Callable, Hashable, Iterable, Iterator
+from pathlib import Path
+from typing import TypeVar
+
+T = TypeVar("T")
 
 
-def clean_names(names):
-    seen = {}                                   # a dict keeps insertion order: an ordered set
+def clean_names(names: list[str]) -> list[str]:
+    seen: dict[str, None] = {}                  # a dict keeps insertion order: an ordered set
     for raw in names:
         name = raw.strip().title()
         if name:
@@ -39,36 +43,87 @@ def clean_names(names):
     return list(seen)
 
 
-_AMOUNT = re.compile(r"-?\d+(\.\d{1,2})?")      # text rules, no floats
+def word_counts(text: str) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for raw in text.lower().split():
+        word = raw.strip(".,!?;:")              # strips only at the two ends: "it's" keeps its apostrophe
+        if word:
+            counts[word] = counts.get(word, 0) + 1
+    return counts
 
 
-def parse_amount(text):
+_AMOUNT = re.compile(r"-?[0-9]+(\.[0-9]{1,2})?")  # text rules, no floats
+
+
+def parse_amount(text: str) -> int:
     text = text.strip()
     if not _AMOUNT.fullmatch(text):
         raise ValueError(f"not an amount: {text!r}")
     sign = -1 if text.startswith("-") else 1
     whole, _, frac = text.lstrip("-").partition(".")
-    return sign * (int(whole) * 100 + int(frac.ljust(2, "0") or 0))
+    return sign * (int(whole) * 100 + int(frac.ljust(2, "0")))
 
 
-def format_cents(cents):
+def format_cents(cents: int) -> str:
     sign = "-" if cents < 0 else ""
     whole, frac = divmod(abs(cents), 100)       # divmod on the absolute value: no negative rounding surprises
     return f"{sign}{whole}.{frac:02d}"
 
 
-def chunk(items, size):
+class Ledger:
+    def __init__(self) -> None:
+        self._entries: list[tuple[str, int]] = []   # made per object, never shared
+
+    def add(self, name: str, cents: int) -> None:
+        if not isinstance(cents, int) or cents <= 0:
+            raise ValueError("cents must be a positive whole number")
+        self._entries.append((name, cents))
+
+    def total(self) -> int:
+        return sum(cents for _, cents in self._entries)
+
+    def by_person(self) -> dict[str, int]:
+        totals: dict[str, int] = {}
+        for name, cents in self._entries:
+            totals[name] = totals.get(name, 0) + cents
+        return totals
+
+    def __len__(self) -> int:
+        return len(self._entries)
+
+
+def chunk(items: list[T], size: int) -> Iterator[list[T]]:
     if size < 1:
         raise ValueError("size must be at least 1")
     for start in range(0, len(items), size):
         yield items[start : start + size]       # yield makes it a generator
 
 
-def add_tag(tag, tags=None):                    # None, not []
+def safe_int(text: str, default: int | None = None) -> int | None:
+    try:
+        return int(text)                        # int() already ignores surrounding spaces
+    except ValueError:                          # only the error we expect, never a bare except
+        return default
+
+
+def read_lines(path: Path) -> list[str]:
+    with path.open(encoding="utf-8") as handle:
+        lines = [line.strip() for line in handle]
+    return [line for line in lines if line and not line.startswith("#")]
+
+
+def group_by(items: Iterable[T], key: Callable[[T], Hashable]) -> dict[Hashable, list[T]]:
+    groups: dict[Hashable, list[T]] = {}
+    for item in items:
+        groups.setdefault(key(item), []).append(item)
+    return groups
+
+
+def add_tag(tag: str, tags: list[str] | None = None) -> list[str]:  # None, not []
     return [*(tags or []), tag]                 # a new list: the caller's list is untouched
 ```
 
-The full file (all ten, with type hints) passes all 32 tests and `python check.py` 16/16 in a fresh copy. Part of the point is that *you* do not copy it: write yours first.
+This file passes all 32 tests, and with the two notes files `python check.py` gives 16/16 in a fresh copy. Part of the point is that *you* do not copy it: write yours first.
 
 ## Reference `ESSENTIALS.md` (one entry, as a model)
 
@@ -84,7 +139,7 @@ It names the feature (default evaluation), the trap it avoids (sharing), and say
 | b_typeerror.py | TypeError | 12 | add_all | TypeError | convert each amount with `int()` first |
 | c_chained.py | ConfigError | 12 | read_port | ValueError | strip the space inside the port value |
 
-**Why script C matters.** The traceback ends with `ConfigError`, a message *you* wrote. The cause is above it: `ValueError` from `int("80 80")`. If you fix `ConfigError` you have fixed nothing. The lesson: **in a chained traceback, start at the first exception.** Also note script B: the crash is in `add_all` (line 12), but the *bug* is earlier, where the amounts were left as strings. The last line tells you what, not why.
+**Why script C matters.** The traceback ends with `ConfigError`, a message *you* wrote. The cause is above it: `ValueError` from `int("80 80")`. If you fix `ConfigError` you have fixed nothing. The lesson: **in a chained traceback, start at the first exception.** (Read the sentence between the two parts as well. "The above exception was the direct cause of..." means someone wrote `raise ... from exc`, so the first one is the cause. "During handling of the above exception, another exception occurred" only says the second happened while the first was being handled: it may be a separate bug in the `except` block.) Also note script B: the crash is in `add_all` (line 12), but the *bug* is earlier, where the amounts were left as strings. The last line tells you what, not why.
 
 ## Exercise answers
 

@@ -8,6 +8,7 @@
 uv venv
 uv pip install -r requirements.txt
 # fallback: python -m venv .venv ; activate ; pip install -r requirements.txt
+source .venv/bin/activate       # Windows PowerShell: .venv\Scripts\Activate.ps1
 ```
 
 **Before you change anything**, copy the whole folder to `original/` outside the lab (or `git init` and commit): you need the *original* findings for step 3.

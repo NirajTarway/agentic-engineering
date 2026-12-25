@@ -35,7 +35,7 @@ def scan_file(path: Path, root: Path):
     rel = path.relative_to(root).as_posix()
     for n, line in enumerate(text.splitlines(), 1):
         if any(rx.search(line) for rx in INJECTION):
-            print(f"FLAG {rel}:{n} injection {line.strip()[:60]}")
+            print(f"FLAG {rel}:{n} injection {SECRET.sub('[secret]', line.strip())[:60]}")
             count += 1
         m = SECRET.search(line)
         if m:

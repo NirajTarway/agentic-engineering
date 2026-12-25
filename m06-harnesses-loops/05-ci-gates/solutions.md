@@ -33,7 +33,7 @@ Versions (`v7`, `3.12`) are what the official README example used when checked o
 
 ## Lab: `CI_LOG.md`
 
-
+````markdown
 | What I broke | Which command failed | The message (shortened) | How I fixed it |
 |---|---|---|---|
 | added `import os` at the top of stats.py | ruff check src tests | F401 `os` imported but unused | removed the import |
@@ -47,6 +47,7 @@ A workflow file only runs the checks and reports a status. To block a merge when
 ## What CI cannot tell me
 
 A green run does not prove the tests are good enough (M06-01 mutants), and it does not prove the change does what I wanted; only review and manual use can.
+````
 
 ## Exercise 1
 Typical: checkout (fails if the repository cannot be read), setup (fails on an unavailable version), install (fails on a broken dependency), lint/type/test steps (fail on findings). Check that each failing step stops the job.

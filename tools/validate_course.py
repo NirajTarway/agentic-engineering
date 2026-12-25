@@ -3,7 +3,7 @@
 For every lesson it verifies that the required files exist, that the *starter* lab
 fails its own check.py with the score the lesson documents, that relative Markdown links
 resolve, and that no key-like strings are committed. Standard library only.
-It does NOT run the reference solutions (they are not stored per lesson); see tools/README.md.
+It does NOT run the published solutions: tools/check_solutions.py does that.
 """
 import concurrent.futures, os, pathlib, re, shutil, subprocess, sys, tempfile
 

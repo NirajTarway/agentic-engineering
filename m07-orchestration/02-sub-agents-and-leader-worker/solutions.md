@@ -4,7 +4,7 @@ Try the exercises first. Agent output varies; this is one valid answer.
 
 ## Lab: `BRIEFS.md`
 
-
+````markdown
 ## Worker A: code
 
 **Goal:** Write the function build_report in src/tally/report.py exactly as REPORT_SPEC.md describes.
@@ -25,10 +25,11 @@ Try the exercises first. Agent output varies; this is one valid answer.
 **Inputs:** REPORT_SPEC.md, src/tally/report.py, tests/test_report_spec.py. Do not change any file.
 **Done when:** you checked every rule of the spec against the code and the tests.
 **Return:** a list of findings, each with file:line, what is wrong, and a severity (high, medium, low), or the words "no findings" with what you checked.
+````
 
 ## Lab: `VERDICT.md`
 
-
+````markdown
 ## What the reviewer (worker C) found
 Worker C reported no high findings and one low one: the report builds the by-payer sums in a separate loop, which could be merged with the biggest search. I agree it is only a style point and leave it.
 
@@ -40,6 +41,7 @@ The brief for worker A did not say what to do with ties in the biggest expense, 
 
 ## Verdict
 Approve: the tests were written from the spec only, pass on the implementation and fail on three wrong versions, and my own check of the rules found nothing wrong.
+````
 
 The reference code and tests (`src/tally/report.py`, `tests/test_report_spec.py`) are what a good A and B should produce; with them `python check.py` shows `23/23 checks passed`, and the tests fail on all three buggy versions.
 

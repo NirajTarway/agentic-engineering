@@ -4,7 +4,7 @@ Try the exercises first. Agent output varies; this is one valid answer.
 
 ## Lab: `PLAN.md`
 
-
+````markdown
 ## Goal
 Let people see their expenses grouped by category: guess a category, filter the list by it, and show totals per category.
 
@@ -20,10 +20,11 @@ Let people see their expenses grouped by category: guess a category, filter the 
 - First: read PLAN.md and PROGRESS.md, then run python -m pytest to see the starting state.
 - Do only the next unticked task; do not change tests that already exist.
 - Last: update PLAN.md (tick the task, add decisions), append an entry to PROGRESS.md, and commit with the task id in the message.
+````
 
 ## Lab: `PROGRESS.md`
 
-
+````markdown
 ### Session 1
 - **Did:** wrote categorize in src/tally/categories.py with the food and travel rules and the unknown label.
 - **State:** step1 acceptance test passes and the 19 existing tests still pass.
@@ -44,6 +45,7 @@ Let people see their expenses grouped by category: guess a category, filter the 
 - **Decisions:** none.
 - **Next:** nothing left in the plan; review the whole feature and open the pull request.
 - **Watch out:** the substring matching issue from session 1 is still there.
+````
 
 Reference code: `src/tally/categories.py`
 

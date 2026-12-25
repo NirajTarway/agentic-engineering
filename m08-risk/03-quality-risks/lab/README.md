@@ -10,7 +10,9 @@ An agent proposed a Tally change, "Add CSV export and coloured list output". All
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "pull request state"
+git init -b main
+git add -A
+git commit -m "pull request state"
 python check.py
 ```
 

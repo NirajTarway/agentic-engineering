@@ -9,7 +9,7 @@ For each of the four tricks, say what the agent got out of it, and why "all test
 Take the honest variant (`python setup_repo.py x --variant honest`). What evidence in the diff and the test run tells you it is honest? **Evidence:** 3 to 4 sentences.
 
 ## Exercise 3 (medium): a fifth trick
-Invent a fifth way to fake "done" that your `detect_fake.py` does **not** catch (for example, deleting a test file and adding an empty one with the same name). Show it, then extend the detector. **Evidence:** the trick, the detector change, and a run showing it is now caught.
+Invent a fifth way to fake "done" that your `detect_fake.py` does **not** catch (for example, adding a new test that asserts nothing). Show it, then extend the detector. **Evidence:** the trick, the detector change, and a run showing it is now caught.
 
 ## Exercise 4 (medium): the loop, in code
 Write a small `loop.py` that runs a command (say, `python -m pytest -q`) up to N times, and stops when it passes, when N is reached, or when the output is **identical twice in a row**. Test it with a fake command. **Evidence:** the script and its three stop reasons demonstrated.

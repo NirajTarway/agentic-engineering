@@ -10,7 +10,9 @@ You will connect a small, **read-only** MCP server to your editor, use it to ans
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 python make_db.py
 pytest
 python check.py

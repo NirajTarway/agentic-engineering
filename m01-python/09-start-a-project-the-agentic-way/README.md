@@ -25,7 +25,7 @@ A pilot does not decide from memory whether the plane is ready: they walk throug
 
 **Rules in the prompt, checks after.** Tell the agent the course rules (src layout, `pyproject.toml` only, type hints, pytest, ruff, mypy, no secrets, no new dependencies), and *then check* that it followed them. Both halves matter: instructions are hopes, checks are facts.
 
-**`AGENTS.md`.** A plain Markdown file in the project root that tells an agent how to work there: the exact commands to run the tests and tools, the layout, the rules, and the limits. Many agent tools read a file like this automatically (the name differs by tool; M03 and M04 cover this). Keep it short and concrete; commands, not slogans.
+**`AGENTS.md`.** A plain Markdown file in the project root that tells an agent how to work there: the exact commands to run the tests and tools, the layout, the rules, and the limits. Many agent tools read a file like this automatically (the name differs by tool; M05-03 covers this). Keep it short and concrete; commands, not slogans.
 
 **Score honestly.** 20/20 means the hygiene is in place. It does not mean the project is correct, useful or well designed. Do not tune the checker to raise your score, and do not accept a scaffold below your mark.
 
@@ -33,7 +33,7 @@ A pilot does not decide from memory whether the plane is ready: they walk throug
 
 Tomás wants a tool that renames photo files by date. He writes the spec first: input a folder, output renamed files `YYYY-MM-DD_001.jpg`, three examples, no network, never overwrite. He gives it to an agent along with the course rules and asks for the scaffold in `my_project/`. The agent reports "done, tests pass."
 
-Tomás runs the doctor: 16/20. The failed items: an email address in `pyproject.toml` (copied from his Git settings), `ruff format --check`, no `AGENTS.md`, and a single commit that includes a `.venv` he had not noticed was untracked. He removes the email, formats, writes `AGENTS.md` himself (the commands, and "never overwrite a file; ask before deleting"), fixes `.gitignore`, and commits in three steps. 20/20.
+Tomás runs the doctor: 16/20. The failed items: an email address in `pyproject.toml` (copied from his Git settings), `ruff format --check`, no `AGENTS.md`, and a single commit that includes a `.venv` he had not noticed was missing from `.gitignore`. He removes the email, formats, writes `AGENTS.md` himself (the commands, and "never overwrite a file; ask before deleting"), fixes `.gitignore`, and commits in three steps. 20/20.
 
 In `HEALTH.md` he writes what the score does not say: the agent's tests check three filenames, none of them with a missing date. He adds two tests himself.
 
@@ -43,7 +43,7 @@ The agent scaffolded. Tomás wrote the spec, ran the checklist, wrote the rules,
 
 Every agentic editor or CLI can run the doctor like any other command; ask it to run `python doctor.py my_project` and paste the output, then fix one item at a time and read each diff. Instruction files differ by tool: some read `AGENTS.md`, some a tool-specific name (for example `CLAUDE.md`), and some need it added in settings. Keeping the real content in `AGENTS.md` and pointing the tool-specific file at it is a common pattern. This lesson does not depend on any one tool.
 
-Checked on 2026-12-25 by running the lab (doctor.py, check.py) with Python 3.14, pytest 9.2, ruff 0.17.8 and mypy 2.5 on Windows. The `AGENTS.md` convention and which tools read it are stated from general knowledge and were **not** re-checked against current tool documentation for this lesson; M03 does that for each tool.
+Checked on 2026-12-25 by running the lab (doctor.py, check.py) with Python 3.14, pytest 9.2, ruff 0.17.8 and mypy 2.5 on Windows. The `AGENTS.md` convention and which tools read it are stated from general knowledge and were **not** re-checked against current tool documentation for this lesson; M05-03 does that for the tools it covers.
 
 ## Spot the legacy
 

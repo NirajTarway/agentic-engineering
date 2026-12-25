@@ -4,7 +4,7 @@ Try the exercises first. Agent output varies; this is one valid answer.
 
 ## Lab: `ORCHESTRATION.md`
 
-
+````markdown
 | # | Decision (single / sequential / parallel) | Why (at least 10 words) | My time alone (min) | My time with the plan (min, including briefing, merging, reviewing) |
 |---|---|---|---|---|
 | 1 | single | A five line typo fix in one file is quicker to ask for once than to brief, split or coordinate anything at all. | 10 | 10 |
@@ -17,13 +17,14 @@ Try the exercises first. Agent output varies; this is one valid answer.
 agents=2 break_even_minutes=131
 agents=3 break_even_minutes=158
 
-For item 2 the whole job is 120 minutes alone and each feature 60, far below the break-even, so parallel agents would cost me more time than they save.
+For item 2 the whole job is 120 minutes alone, a little below the 131-minute break-even for two agents: in parallel it would take about 125 minutes, so I would do more coordinating and still finish later.
 
 ## How many agents can I supervise?
 For me today, about 2 at once, and only when their tasks touch different files. Each extra agent adds a brief to write, a result to review and a merge to do, and switching between them costs attention I do not get back, so past 2 or 3 my review gets shallow.
 
 ## My rule of thumb
 Default to one agent. Split only when the work is too big for one context (go sequential, with notes) or when parts are independent and each is longer than the break-even; never run two agents on the same lines of code.
+````
 
 Items 2 and 4 could also be defended differently: item 2 as parallel if your briefing and review are very cheap (check with `tax.py`), item 4 as two parallel jobs if the library research is split into three. With this answer, `python check.py` shows `17/17 checks passed`.
 

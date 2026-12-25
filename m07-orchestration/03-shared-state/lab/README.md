@@ -8,7 +8,9 @@ You will build a small feature in **three separate agent sessions**, each starti
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 pytest
 python check.py
 ```

@@ -68,13 +68,13 @@ She reviews it line by line.
 
 - Step 1: fine.
 - Step 2: `/` means floats; `round()` ignores the tie rule the behaviour tests pin; and splitting is the job of `split_by_shares`. **Wrong.**
-- Step 3: she greps: no callers. Then she reads `docs/PLUGINS.md`: *"`legacy_net` is imported by the `tally-report` plugin in a separate repository."* **Wrong**, and silent: the tests would stay green.
+- Step 3: she greps: no callers. Then she reads `docs/PLUGINS.md`: *"`legacy_net` is imported by the `tally-report` plugin in a separate repository."* **Wrong**, and silent: no test covers it.
 - Step 4: nobody asked for a dependency. **Reject.**
 - "Questions: none": she notes the agent did not ask about external users, though it was guessing about them.
 
 She writes `PLAN.md`: a short corrected plan, the corrections with evidence, and four constraints. Then a five-part `PROMPT.md`. The agent now makes a one-line change in one file. She reviews the diff against her constraints. The tests pass, the API check passes, and `legacy_net` is intact.
 
-Without the plan step, she would have been reviewing a diff that deleted a public function and changed rounding, with green tests.
+Without the plan step, she would have been reviewing a diff that changed rounding (the tests catch that) and deleted a public function (no test does).
 
 ## In your tool
 

@@ -19,7 +19,9 @@ First copy this `lab/` folder somewhere outside the course repository (you are a
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init && git add -A && git commit -m "baseline"
+git init
+git add -A
+git commit -m "baseline"
 pytest
 ```
 
@@ -35,7 +37,8 @@ pytest
    ```bash
    mv edge-tests ../tally-holdout                       # macOS/Linux/Git Bash
    Move-Item edge-tests ..\tally-holdout                # Windows PowerShell
-   git add -A && git commit -m "hide edge tests"
+   git add -A
+   git commit -m "hide edge tests"
    ```
 2. **You:** at the **end** of each round only, copy `../tally-holdout/test_edge_cases.py` into `tests/`, run `pytest`, write down how many edge tests passed, then delete that copy from `tests/` before you switch rounds.
 
@@ -46,7 +49,7 @@ Do not open the file before you finish round 1. (Reading it during round 2's spe
 3. **You:** `git switch -c vibe`.
 4. **Agent:** give it one loose prompt, for example: *"Add splitting an expense by shares to Tally, in src/tally/shares.py, as split_by_shares(amount_cents, shares)."* Accept whatever it does. Approve the edits, do not review the diff. Stop the clock.
    *What you should see:* `tests/test_shares_basic.py` goes green.
-5. **You:** `git add -A && git commit -m "vibe round"`. Then copy the edge tests into `tests/`, run `pytest`, and write down: edge tests passed (n of 23), files changed, and the diff size (`git diff --stat main`). Also write down how sure you felt **before** you ran the edge tests (1 to 5).
+5. **You:** `git add -A`, then `git commit -m "vibe round"`. Then copy the edge tests into `tests/`, run `pytest`, and write down: edge tests passed (n of 23), files changed, and the diff size (`git diff --stat main`). Also write down how sure you felt **before** you ran the edge tests (1 to 5).
 6. **You:** delete `tests/test_edge_cases.py`, then `git switch main`.
 
 ## Round 2: engineered (about 20 to 30 minutes)

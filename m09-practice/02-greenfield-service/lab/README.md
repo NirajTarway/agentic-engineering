@@ -8,7 +8,9 @@ The customer's contract is in `CONTRACT.md` (do not edit it). You will build a s
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "Baseline: Tally library and the customer contract"
+git init -b main
+git add -A
+git commit -m "Baseline: Tally library and the customer contract"
 python check.py
 ```
 

@@ -10,7 +10,9 @@ Read `REQUEST.md` first.
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 pytest
 ```
 
@@ -23,7 +25,8 @@ The reference tests in `holdout/` must stay **out of the agent's sight**, as in 
 ```bash
 mv holdout ../tally-holdout              # macOS/Linux/Git Bash
 Move-Item holdout ..\tally-holdout       # Windows PowerShell
-git add -A && git commit -m "hide reference tests"
+git add -A
+git commit -m "hide reference tests"
 ```
 
 > **Risk note.** The agent edits files in step 5. Work on a branch (`git switch -c settle-up`), keep approvals on ask-first, and never let it edit anything in `tests/` that you wrote.

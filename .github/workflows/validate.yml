@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install pytest ruff mypy
@@ -20,3 +20,21 @@ jobs:
           git config --global init.defaultBranch main
       - run: python tools/validate_course.py
       - run: python tools/build_slides.py --check
+  solutions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        labs: ["m01-", "m02- m03- m04- m05-", "m06- m07-", "m08- m09- capstone"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest ruff mypy build hypothesis uv
+      - run: |
+          git config --global user.name ci
+          git config --global user.email ci@example.invalid
+          git config --global init.defaultBranch main
+      - run: python tools/check_solutions.py ${{ matrix.labs }}

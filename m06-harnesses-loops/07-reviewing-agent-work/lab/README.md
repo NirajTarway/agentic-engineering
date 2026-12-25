@@ -8,7 +8,9 @@ An agent produced a change and a confident description: "All tests pass. No new 
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 python check.py
 python setup_pr.py
 python check.py

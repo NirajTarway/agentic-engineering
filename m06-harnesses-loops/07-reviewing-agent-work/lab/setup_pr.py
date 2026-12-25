@@ -230,4 +230,4 @@ def problem_lines() -> dict[str, tuple[str, int]]:
 if __name__ == "__main__":
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "review"
     build(folder)
-    print(f"Built {folder}. Try: cd {folder} && git diff main...agent/report-export")
+    print(f"Built {folder}. Go into {folder}, then run `git diff main...agent/report-export`")

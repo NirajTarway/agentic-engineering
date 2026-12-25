@@ -4,7 +4,7 @@ Try the exercises first. Agent output varies; this is one valid answer.
 
 ## Lab: `TOOLS.md`
 
-
+````markdown
 ## Tools it offers
 | Tool | What it can do | Risk (at least 8 words: data it can reach, what could go wrong) |
 |---|---|---|
@@ -28,6 +28,7 @@ One expense has an amount of only 5 cents with a description containing an accen
 
 ## What could go wrong
 With a real database the query tool could read personal or financial data into the agent's context, from where it might be sent to a model provider or echoed into a file. Text stored in rows, such as descriptions or comments, is untrusted and could contain instructions aimed at the agent, which is prompt injection. I would give the server a read-only account on a copy, limit the tables it can see, and keep a log of every query it runs.
+````
 
 ## Lab: `tests/test_real_data.py`
 
@@ -35,7 +36,7 @@ With a real database the query tool could read personal or financial data into t
 from tally.cli import cents_to_dollars, main
 
 
-def test_one_cent_amounts_format_with_leading_zero():
+def test_small_amounts_format_with_leading_zero():
     assert cents_to_dollars(5) == "0.05"
 
 
@@ -63,7 +64,7 @@ Start with `python mcp_sqlite_server.py data/tally.db` and type or pipe the line
 Logs, if any, go to standard error. Standard output is the channel for protocol messages: anything else there would be parsed by the client as a message and could break the session.
 
 ## Exercise 3
-Typical: `DELETE ...` (stopped by the "only SELECT or WITH" guard), `SELECT 1; DROP TABLE expenses` (stopped by the single-statement rule), `WITH t AS (SELECT 1) INSERT ...` (passes the text guard but is stopped by `query_only` and the read-only connection), `PRAGMA writable_schema=1` (not a SELECT), a comment tricks such as `/* */ DELETE` (not a SELECT at the start). The lesson: two independent layers, text guard and database mode.
+Typical: `DELETE ...` (stopped by the "only SELECT or WITH" guard), `SELECT 1; DROP TABLE expenses` (stopped by the single-statement rule), `WITH t AS (SELECT 1) INSERT ...` (passes the text guard but is stopped by `query_only` and the read-only connection), `PRAGMA writable_schema=1` (not a SELECT), or a comment trick such as `/* */ DELETE` (not a SELECT at the start). The lesson: two independent layers, text guard and database mode.
 
 ## Exercise 4
 The new tool needs an entry in `TOOLS` and a branch in `call_tool`; it must stay read-only, and the risk row says what it reveals.

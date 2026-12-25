@@ -7,14 +7,15 @@
 (write here: the commands you ran and what you saw, for example the tests, and which claims in the description you checked)
 
 ## Checklist
+(tick what you DID, even when it turned up a problem; the problem itself goes under Findings)
 - [ ] I read the whole diff, every file, not just the summary
-- [ ] The change matches what was asked, and nothing extra was added (scope)
+- [ ] I compared the change with what was asked, and looked for extras (scope)
 - [ ] I ran the tests and read what they actually check
-- [ ] Edge cases and boundaries are right (empty, first and last item, dates)
-- [ ] Errors are not swallowed or hidden
-- [ ] Nothing is built from outside input in a shell command or query (security)
-- [ ] No new dependency without a reason
-- [ ] Every claim in the description is true (I checked, not assumed)
+- [ ] I checked edge cases and boundaries (empty, first and last item, dates)
+- [ ] I looked for errors that are swallowed or hidden
+- [ ] I looked for shell commands or queries built from outside input (security)
+- [ ] I looked for new dependencies, and asked what each is for
+- [ ] I checked every claim in the description against the diff
 - [ ] I could explain every changed line to a teammate (answerability)
 
 ## Findings

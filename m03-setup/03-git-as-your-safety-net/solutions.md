@@ -7,19 +7,26 @@ Your wording will differ. What matters is the **evidence** and the **reasoning**
 Commands, in order, on a copy of the lab:
 
 ```bash
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 # write NOTES.md (uncommitted)
 git switch -c tidy-up
 git stash -u
 python scripts/apply_bad_change.py
 pytest                                   # 2 failed, 10 passed
-git add -A && git commit -m "agent: tidy up (raw)"
+git add -A
+git commit -m "agent: tidy up (raw)"
 # edit: amount_cents < 0  ->  <= 0 ;  return 1  ->  return 2
 pytest                                   # 12 passed
-git add -A && git commit -m "keep formatting, revert behaviour changes"
-git stash pop && git add NOTES.md && git commit -m "add my notes"
+git add -A
+git commit -m "keep formatting, revert behaviour changes"
+git stash pop
+git add NOTES.md
+git commit -m "add my notes"
 # write REVIEW.md
-git add -A && git commit -m "add review"
+git add -A
+git commit -m "add review"
 python check.py                          # Score: 16/16
 ```
 

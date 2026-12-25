@@ -10,7 +10,9 @@ Start by reading `REQUEST.md` (what the treasurer wants) and `tests/test_export.
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"   # your safety net (M03-03)
+git init -b main
+git add -A
+git commit -m "baseline"   # your safety net (M03-03)
 pytest
 python check.py
 ```

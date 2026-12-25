@@ -13,7 +13,7 @@ Your plan review will differ. What matters is that each correction cites **evide
 | adding `numpy` is fine | **not asked for** | out of scope; the task was "simpler and faster", not new dependencies |
 | nothing outside this repository imports `balances` | **false** | same document: the CLI, a web front end and a plugin do |
 
-Following that plan would pass *some* tests and silently break the plugin. Even the rounding change might be caught by the behaviour tests, but the deletion would not be.
+Following that plan gives `3 failed, 22 passed` (tested): the behaviour tests catch the rounding change. No test catches the deletion, so once the rounding is repaired the suite is green and the plugin is broken.
 
 ## Reference `PLAN.md`
 
@@ -99,7 +99,7 @@ Examples: "Does anything outside this repo import from `tally.balances`?" "Is ro
 A good rerun asks about external users and rounding; the second plan keeps `legacy_net`. If it still deletes it, the instruction file (M05-03) is the place for a "never remove public names listed in `docs/PLUGINS.md`" rule. *Why:* you can turn a recurring correction into a standing rule.
 
 ## Exercise 4
-Typical: `pytest` still passes (deleted code has no tests here); the API checks in `check.py` fail on `legacy_net`; and the dependency check fails if `numpy` was added. *Why:* green tests only cover what tests cover.
+Tested: `pytest` shows `3 failed, 22 passed`, and all three failures come from step 2 (rounding each share with `round()`). Put `split_by_shares` back and every test is green, yet `legacy_net` is still gone: only the API checks in `check.py` notice that, and the unchanged-files check fails if `numpy` was added to the requirements. *Why:* tests only cover what tests cover.
 
 ## Exercise 5
 ```python

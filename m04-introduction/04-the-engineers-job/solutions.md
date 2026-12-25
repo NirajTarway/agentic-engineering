@@ -35,7 +35,7 @@ Reason: The change is one new small file and one test file, exactly what the tic
 
 Verdict: request changes
 
-Reason: With two people owed 10.00 and two owing 10.00, it returns a payment of zero cents from Dee to Asha before the real ones, because the elif means only one pointer moves when a debtor and a creditor both reach zero at the same time. The description says it handles all cases, but the tests only use at most three people, so this edge case is untested. Please fix it and add a test for the four-person case.
+Reason: With two people owed 10.00 and two owing 10.00, it returns a payment of zero cents from Dee to Asha in between the two real ones, because the elif means only one pointer moves when a debtor and a creditor both reach zero at the same time. The description says it handles all cases, but the tests only use at most three people, so this edge case is untested. Please fix it and add a test for the four-person case.
 
 ## PR 3: --version flag
 

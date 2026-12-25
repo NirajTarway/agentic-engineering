@@ -288,7 +288,7 @@ Do not edit CONTRACT.md or the existing library tests. Do not add dependencies. 
 ````
 
 ## Reference `.github/workflows/ci.yml`
-(The action versions are those that were current when this was written; **look up the current ones**. Earlier in this course's research, newer major versions were seen.)
+(The action versions were the newest major versions on 2026-12-25; **look up the current ones**.)
 ````yaml
 name: ci
 on:
@@ -302,8 +302,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt

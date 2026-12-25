@@ -71,7 +71,7 @@ def main() -> int:
         p = ROOT / "runs" / f"{key}.patch"
         n = patch_files(p.read_text(encoding="utf-8", errors="replace")) if p.exists() else 0
         counts[key] = n
-        add(n >= 1, f"runs/{key}.patch saved ({n} file(s) changed)", f"after {label}: `git diff > runs/{key}.patch`, then reset")
+        add(n >= 1, f"runs/{key}.patch saved ({n} file(s) changed)", f"after {label}: `git diff --output=runs/{key}.patch`, then reset")
 
     ctx = ROOT / "CONTEXT.md"
     if not ctx.exists():

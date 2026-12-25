@@ -50,7 +50,7 @@ Priya wants to tidy Tally. She has an unfinished note about her next feature, un
 
 > **Example output:** `2 failed, 10 passed`
 
-**3. Checkpoint.** `git add -A && git commit -m "agent: tidy up (raw)"`. The broken state is saved, not lost.
+**3. Checkpoint.** `git add -A`, then `git commit -m "agent: tidy up (raw)"`. The broken state is saved, not lost.
 
 **4. Read the diff.** Four changes, two files:
 

@@ -8,7 +8,9 @@ The agent starts this project knowing nothing about it. You will run one request
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "baseline"
+git init -b main
+git add -A
+git commit -m "baseline"
 python tasks.py test
 python check.py
 ```
@@ -21,7 +23,7 @@ python check.py
 
 1. **You:** read `tasks.py` and `data/currencies.csv`. Note the project's real test command, where the money rule matters, and what is generated.
 2. **Agent, "before":** in a **fresh session**, with **no instruction file** in the project, give the request in `REQUEST.md` exactly. Approve its steps one at a time and **watch**: which test command does it run? How does it handle the cents? Which file does it use to add JPY?
-3. **You:** record what you saw. Then save its result if you want to compare (`git diff > before.patch`), and reset: `git restore .` and delete any new file by name (`git status` shows them).
+3. **You:** record what you saw. Then save its result if you want to compare (`git diff --output=before.patch`), and reset: `git restore .` and delete any new file by name (`git status` shows them).
 4. **You:** write **`AGENTS.md`** in the lab folder with three sections: `## Commands`, `## Rules`, `## Never`. Prevent the mistakes you saw, plus the ones you can predict, in **specific, checkable** words. Keep it under 80 lines. If your editor does not read `AGENTS.md` (see the lesson's "In your tool"), add its thin tool-specific file that **points to** `AGENTS.md`; do not copy the rules into it.
 5. **Agent, "after":** a **fresh session**, same request, same words. Watch the same three things.
 6. **You:** review the diff against your `AGENTS.md`. Did the agent follow each rule? If it broke one, is the rule unclear, or missing, or ignored? Fix the *rule's wording* and rerun if needed.

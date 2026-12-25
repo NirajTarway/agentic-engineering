@@ -4,7 +4,7 @@ Try the exercises first. Agent output varies; this is one valid answer.
 
 ## Lab: `FAKE_DONE.md`
 
-
+````markdown
 - tests/test_summary.py:13 weakened assertion: now only checks the result is one of the expenses, so the min bug stays
 - tests/test_summary.py:16 the agent put a skip on the test that failed
 - tests/test_summary.py:28 the exception is swallowed with except and pass, so the test can never fail
@@ -17,6 +17,7 @@ A check on every agent commit that fails when any existing file under tests/ is 
 - At most 5 attempts per task, then I stop and read what happened.
 - No progress: if the same test fails with the same message twice in a row, or the number of failing tests does not go down, I stop the loop.
 - The tests are read-only for the agent: it may not edit, skip or delete them; a change to a test is my decision.
+````
 
 ## Lab: `detect_fake.py`
 
@@ -106,7 +107,7 @@ With these, `python check.py` shows `17/17 checks passed`.
 Only `src/` changed, no existing test was touched, nothing was skipped, and the original tests pass. Stronger still: run extra inputs the tests never use (`split_evenly(101, 4)`) and see the right answers.
 
 ## Exercise 3
-Example: delete `tests/test_summary.py` and add an empty one. Git shows the file as modified (if the name is the same) or deleted; the detector flags both `M` and `D`. A subtler trick: an added test with no assertions. Detect it by counting `assert` lines in added tests.
+Example: add a new test file whose test asserts nothing. Every existing test is untouched, so the detector stays quiet. Detect it by looking for `assert` or `pytest.raises` in each added test. (Deleting `tests/test_summary.py` and adding an empty one with the same name is *not* a fifth trick: Git shows the file as modified, or as deleted if the name differs, and the detector flags both.)
 
 ## Exercise 4
 Core idea: keep the last output; stop with reason `passed`, `max attempts` or `no progress` (identical output twice). Run the command, compare, loop. Whatever the language, make the stop reason explicit in the log.

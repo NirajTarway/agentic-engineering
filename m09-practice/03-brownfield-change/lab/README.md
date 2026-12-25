@@ -10,7 +10,9 @@ The steps give goals and checkpoints, not exact prompts. Nothing here needs a ne
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate      Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-git init -b main && git add -A && git commit -m "Ledgerly as found"
+git init -b main
+git add -A
+git commit -m "Ledgerly as found"
 python check.py
 ```
 

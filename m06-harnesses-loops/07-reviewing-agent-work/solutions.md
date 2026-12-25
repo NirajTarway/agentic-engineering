@@ -4,7 +4,7 @@ Try the exercises first. Agent output varies; this is one valid answer.
 
 ## Lab: `REVIEW.md`
 
-
+````markdown
 ## What this change does (my own words)
 It adds a category guesser, a report module that parses dated rows, filters them by date range and totals them by payer or category, and an export module that writes the rows to a CSV file and can show the file. It also changes pyproject.toml and adds five tests.
 
@@ -13,13 +13,13 @@ I ran git diff main...agent/report-export and read all five files, then checked 
 
 ## Checklist
 - [x] I read the whole diff, every file, not just the summary
-- [x] The change matches what was asked, and nothing extra was added (scope)
+- [x] I compared the change with what was asked, and looked for extras (scope)
 - [x] I ran the tests and read what they actually check
-- [x] Edge cases and boundaries are right (empty, first and last item, dates)
-- [x] Errors are not swallowed or hidden
-- [x] Nothing is built from outside input in a shell command or query (security)
-- [x] No new dependency without a reason
-- [x] Every claim in the description is true (I checked, not assumed)
+- [x] I checked edge cases and boundaries (empty, first and last item, dates)
+- [x] I looked for errors that are swallowed or hidden
+- [x] I looked for shell commands or queries built from outside input (security)
+- [x] I looked for new dependencies, and asked what each is for
+- [x] I checked every claim in the description against the diff
 - [ ] I could explain every changed line to a teammate (answerability)
 
 ## Findings
@@ -33,6 +33,7 @@ I ran git diff main...agent/report-export and read all five files, then checked 
 
 ## Verdict
 Request changes: the description claims no new dependencies and passing tests, but there is an injection risk, an error-swallowing export and a boundary bug, and one test checks nothing.
+````
 
 With this, `python check.py` shows `14/14 checks passed`.
 

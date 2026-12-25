@@ -97,7 +97,7 @@ With the long facilities report pasted in first, the agent produced a function t
 
 ## What varied
 
-The structure (Decimal, float or regex), the choice of whether 12,50 is twelve dollars fifty or twelve thousand and fifty dollars, the handling of three decimals and of scientific notation, and the amount of extra work such as comments and unrequested tests. Same prompt, three quite different programs.
+The structure (Decimal, float or regex), the choice of whether 12,50 is twelve dollars fifty or twelve hundred and fifty dollars, the handling of three decimals and of scientific notation, and the amount of extra work such as comments and unrequested tests. Same prompt, three quite different programs.
 
 ## What stayed the same
 
