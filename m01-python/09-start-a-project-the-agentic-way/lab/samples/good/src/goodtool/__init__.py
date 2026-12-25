@@ -1,0 +1,1 @@
+"""goodtool: count words."""

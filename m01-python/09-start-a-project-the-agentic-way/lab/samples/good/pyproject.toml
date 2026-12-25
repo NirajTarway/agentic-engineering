@@ -1,0 +1,38 @@
+[project]
+name = "goodtool"
+version = "0.1.0"
+description = "Count the words in text, as a small example of a healthy project."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Example contributors" }]
+dependencies = []
+
+[project.scripts]
+goodtool = "goodtool.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "mypy"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
