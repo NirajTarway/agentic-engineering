@@ -46,7 +46,7 @@ Commit messages in the history keep the old IDs.
 ## Using a lesson
 Read the lesson `README.md` (every lesson and handbook chapter has a picture; say it in your own words before you read on), do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
 
-After a module, open the [practice page](practice/README.md): 48 short situations from real working days (what do you do?), with a reason for every answer, and three simulators: the cost of a long session, one agent or several, and the review queue. It is one file, works offline and sends nothing anywhere.
+After a module, open the [practice page](practice/README.md): 48 short situations from real working days (what do you do?), with a reason for every answer, and three simulators: the cost of a long session, one agent or several (both also in 3D, to turn around), and the review queue. It is one file, works offline and sends nothing anywhere.
 
 Licence: code [MIT](LICENSE), written content [CC BY 4.0](LICENSE-CONTENT.md).
 

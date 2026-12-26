@@ -21,6 +21,7 @@ code{background:var(--bg);padding:.05em .3em;border-radius:4px;overflow-wrap:any
 label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:10px 0}label input{grid-column:1/-1;width:100%;accent-color:var(--bar)}label output{font-weight:600}
 svg{width:100%;height:auto;display:block}svg text{fill:var(--ink);font-size:13px}.say{font-weight:600}.small{color:var(--soft);font-size:.9em}
 a{color:var(--main)}main{padding-top:0}header{padding-bottom:0}
+.turn{touch-action:pan-y;cursor:grab;border:1px solid var(--line);border-radius:10px;margin-top:12px}.turn:focus-visible{outline:3px solid var(--bar2)}.turn polygon{stroke:var(--card);stroke-width:.6}.turn text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
 [hidden]{display:none!important}
 </style></head><body>
 <header><h1>Practice</h1>
@@ -66,6 +67,19 @@ function bestAgents(task, brief, merge, review, most = 8) {
     if (elapsedMinutes(task, n, brief, merge, review) < elapsedMinutes(task, best, brief, merge, review)) best = n;
   }
   return best;
+}
+
+// ---- 3D: turn a point of the unit cube and flatten it. turn and tilt in degrees; returns screen x, y and the depth.
+function project([x, y, z], turn, tilt) {
+  const a = (turn * Math.PI) / 180, b = (tilt * Math.PI) / 180, px = x - 0.5, py = y - 0.5, pz = z - 0.5;
+  const u = px * Math.cos(a) - py * Math.sin(a), v = px * Math.sin(a) + py * Math.cos(a);
+  return [u, -(pz * Math.cos(b) + v * Math.sin(b)), v * Math.cos(b) - pz * Math.sin(b)];
+}
+
+// The heights f(x, y) on a grid, and the largest of them.
+function surface(xs, ys, f) {
+  const z = ys.map((y) => xs.map((x) => f(x, y)));
+  return { z, max: Math.max(...z.flat()) };
 }
 
 // M06-07, M08-04: changes waiting for a review at the end of each day.
@@ -163,15 +177,66 @@ function bars(values, labels, opt) {  // one plain bar chart
         (show ? `<text x="${x + w * 0.38}" y="${y - 6}" text-anchor="middle">${nf(v)}</text><text x="${x + w * 0.38}" y="${H - B + 17}" text-anchor="middle">${labels[i]}</text>` : "") + "</g>";
     }).join("") + `<text x="${W / 2}" y="${H - 4}" text-anchor="middle">${opt.x}</text></svg>`;
 }
-function sim(box, controls, draw, formula) {
+const fine = (a, b, n) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
+// A surface that can be turned: plain SVG, far tiles first. d: xs, ys, f, names, here (your point), line (points to mark)
+const view = {};
+function draw3d(id) {
+  const { d, turn, tilt } = view[id], W = 700, H = 500, s = surface(d.xs, d.ys, d.f), top = s.max || 1;
+  const X = (x) => (x - d.xs[0]) / (d.xs[d.xs.length - 1] - d.xs[0]), Y = (y) => (y - d.ys[0]) / (d.ys[d.ys.length - 1] - d.ys[0]);
+  const P = (x, y, z) => { const p = project([x, y, z * 0.75 + 0.1], turn, tilt); return [W / 2 + p[0] * 275, H / 2 + p[1] * 275, p[2]]; };
+  const pt = (p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+  const seg = (a, b, c = "var(--line)", w = 1) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}"/>`;
+  const label = (p, t, bold) => `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="middle"${bold ? ' font-weight="600"' : ""}>${t}</text>`;
+  const tiles = [];
+  for (let j = 0; j + 1 < d.ys.length; j++) for (let i = 0; i + 1 < d.xs.length; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => P(X(d.xs[a]), Y(d.ys[b]), s.z[b][a] / top));
+    const h = (s.z[j][i] + s.z[j + 1][i + 1]) / 2 / top;
+    tiles.push([c.reduce((q, p) => q + p[2], 0), `<polygon points="${c.map(pt).join(" ")}" fill="hsl(212 72% ${(82 - 50 * h).toFixed(0)}%)"/>`]);
+  }
+  tiles.sort((a, b) => b[0] - a[0]);
+  // floor, and the two edges of the floor that are nearest to you carry the numbers
+  const C = [[0, 0], [1, 0], [1, 1], [0, 1]], edge = (q) => C.map(([x, y]) => P(x + (q ? (x - 0.5) * q : 0), y + (q ? (y - 0.5) * q : 0), 0));
+  let g = `<polygon points="${edge(0).map(pt).join(" ")}" fill="none" style="stroke:var(--line)"/>`;
+  const yFront = P(0.5, 0, 0)[2] < P(0.5, 1, 0)[2] ? 0 : 1, xFront = P(0, 0.5, 0)[2] < P(1, 0.5, 0)[2] ? 0 : 1, out = (e, k) => (e ? 1 + k : -k);
+  const ticks = (v) => [v[0], v[v.length - 1]];
+  let names = "";
+  ticks(d.xs).forEach((x) => { names += label(P(X(x), out(yFront, 0.09), 0), nf(x)); });
+  ticks(d.ys).forEach((y) => { names += label(P(out(xFront, 0.09), Y(y), 0), nf(y)); });
+  names += label(P(0.5, out(yFront, 0.17), 0), d.names[0], 1) + label(P(out(xFront, 0.17), 0.5, 0), d.names[1], 1);
+  // the height axis stands at the outermost corner on the left
+  const [cx, cy] = C.reduce((m, c) => (P(...c, 0)[0] < P(...m, 0)[0] ? c : m)), foot = P(cx, cy, 0), head = P(cx, cy, 1);
+  names += seg(foot, head, "var(--soft)") + `<text x="${head[0] - 6}" y="${head[1]}" text-anchor="end">${d.height(top)}</text><text x="${Math.max(8, head[0] - 60)}" y="${head[1] - 18}" font-weight="600">${d.names[2]}</text>`;
+  const way = (d.line || []).map(([x, y]) => P(X(x), Y(y), d.f(x, y) / top + 0.012));
+  const mark = way.length ? `<polyline points="${way.map(pt).join(" ")}" fill="none" stroke="var(--bar2)" stroke-width="4"/>` : "";
+  const [hx, hy] = d.here, dot = P(X(hx), Y(hy), d.f(hx, hy) / top), under = P(X(hx), Y(hy), 0);
+  $(id).innerHTML = g + tiles.map((t) => t[1]).join("") + mark + names + seg(under, dot, "var(--ink)", 1.5) + `<circle cx="${dot[0]}" cy="${dot[1]}" r="7" fill="var(--bar2)" stroke="var(--card)" stroke-width="2"/>` + label([dot[0], dot[1] - 17], "you: " + d.height(d.f(hx, hy)), 1);
+}
+function show3d(id, d) {
+  const el = $(id);
+  if (!view[id]) {
+    view[id] = { turn: d.turn, tilt: 25 };
+    const move = (a, b) => { const v = view[id]; v.turn = (v.turn + a + 360) % 360; v.tilt = Math.min(85, Math.max(5, v.tilt + b)); draw3d(id); };
+    let from = null;
+    el.addEventListener("pointerdown", (e) => { from = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); });
+    el.addEventListener("pointermove", (e) => { if (from) { move((from[0] - e.clientX) * 0.5, (e.clientY - from[1]) * 0.4); from = [e.clientX, e.clientY]; } });
+    ["pointerup", "pointercancel"].forEach((n) => el.addEventListener(n, () => { from = null; }));
+    const keys = { ArrowLeft: [10, 0], ArrowRight: [-10, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] };
+    el.addEventListener("keydown", (e) => { if (keys[e.key]) { e.preventDefault(); move(...keys[e.key]); } });
+    el.nextElementSibling.addEventListener("click", (e) => { const k = e.target.dataset.turn; if (k) move(...keys[k]); });
+  }
+  view[id].d = d;
+  draw3d(id);
+}
+function sim(box, controls, draw, formula, solid) {
   const el = $(box);
-  el.innerHTML = controls.map(([k, name, min, max, step, value]) => `<label><span>${name}</span><output>${nf(value)}</output><input type="range" name="${k}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`).join("") + `<div class="pic"></div><p class="say" aria-live="polite"></p><p class="small">${formula}</p>`;
+  el.innerHTML = controls.map(([k, name, min, max, step, value]) => `<label><span>${name}</span><output>${nf(value)}</output><input type="range" name="${k}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`).join("") + `<div class="pic"></div><p class="say" aria-live="polite"></p><p class="small">${formula}</p>` + (solid ? `<h3>The same in 3D</h3><p>${solid.ask}</p><svg class="turn" id="${solid.id}" viewBox="0 0 700 500" tabindex="0" role="img" aria-label="${solid.aria}"></svg><div class="nav3">${[["ArrowLeft", "turn left"], ["ArrowRight", "turn right"], ["ArrowUp", "from above"], ["ArrowDown", "from the side"]].map(([k, t]) => `<button class="pick" data-turn="${k}">${t}</button>`).join(" ")}</div><p class="small">Drag, use the arrow keys, or the buttons. The orange point is where your sliders are.</p>` : "");
   const run = () => {
     const v = {};
     el.querySelectorAll("input").forEach((i) => { v[i.name] = +i.value; i.previousElementSibling.textContent = (+i.value).toLocaleString("en-US"); });
     const [pic, say] = draw(v);
     el.querySelector(".pic").innerHTML = pic;
     el.querySelector(".say").textContent = say;
+    if (solid) show3d("#" + solid.id, solid.data(v));
   };
   el.addEventListener("input", run);
   run();
@@ -181,13 +246,17 @@ sim("#s1", [["turns", "Turns in all", 5, 100, 5, 30], ["fresh", "Fresh session a
     const one = sessionTokens(v.turns, v.start, v.grow), many = tokensWithFreshStarts(v.turns, v.start, v.grow, v.fresh);
     return [bars([one / 1000, many / 1000], ["one long session", `fresh after ${v.fresh}`], { title: "Tokens read", unit: "thousand tokens", x: "thousand tokens read in all", mark: 1 }),
       many < one ? `Fresh sessions read ${nf(100 * (1 - many / one))}% less.` : many > one ? "Here fresh sessions read more: the start is expensive and the conversation short." : "No difference: the work fits in one session."];
-  }, "One session: turns x start + growth x turns x (turns - 1) / 2. Left out: caching, which makes repeated reading cheaper but not free; the time to write the hand-off note; and that a crowded session also makes more mistakes.");
+  }, "One session: turns x start + growth x turns x (turns - 1) / 2. Left out: caching, which makes repeated reading cheaper but not free; the time to write the hand-off note; and that a crowded session also makes more mistakes.",
+  { id: "d1", aria: "Tokens read, over turns in all and turns per session", ask: "Find the steep corner. Which of the two directions brings you down from it?",
+    data: (v) => ({ xs: fine(5, 100, 20), ys: fine(5, 100, 20), f: (x, y) => tokensWithFreshStarts(x, v.start, v.grow, y), names: ["turns in all", "turns per session", "tokens read"], height: (z) => nf(z / 1000) + "k", here: [v.turns, v.fresh], turn: 25 }) });
 sim("#s2", [["task", "Work for one agent, in minutes", 15, 1200, 15, 600], ["brief", "Minutes to brief each agent", 0, 60, 5, 10], ["review", "Minutes to review each result", 0, 60, 5, 15], ["merge", "Minutes to merge each extra result", 0, 60, 5, 15]],
   (v) => {
     const ns = [1, 2, 3, 4, 5, 6, 7, 8], t = ns.map((n) => elapsedMinutes(v.task, n, v.brief, v.merge, v.review)), best = bestAgents(v.task, v.brief, v.merge, v.review);
     return [bars(t, ns, { title: "Minutes until everything is merged", unit: "minutes", x: "number of agents (bar: minutes until everything is merged)", mark: best - 1 }),
       best === 1 ? "One agent is fastest. The overhead is larger than the gain." : `${best} agents are fastest: ${nf(t[best - 1])} instead of ${nf(v.task)} minutes. ${nf(v.brief * best + v.merge * (best - 1) + v.review * best)} of them are your own work.`];
-  }, "Several agents: briefing x n + work / n + merging x (n - 1) + review x n. Left out: the work must really split into equal, independent parts; conflicts between parts; and your review of a single agent's work, which one agent needs as well.");
+  }, "Several agents: briefing x n + work / n + merging x (n - 1) + review x n. Left out: the work must really split into equal, independent parts; conflicts between parts; and your review of a single agent's work, which one agent needs as well.",
+  { id: "d2", aria: "Minutes until everything is merged, over the size of the work and the number of agents, with the fastest number marked", ask: "The orange line is the fastest number of agents for every size of work. Where does it leave 1?",
+    data: (v) => { const xs = fine(15, 1200, 80); return { xs: fine(15, 1200, 21), ys: [1, 2, 3, 4, 5, 6, 7, 8], f: (x, y) => elapsedMinutes(x, y, v.brief, v.merge, v.review), names: ["minutes of work", "agents", "minutes in all"], height: (z) => nf(z), here: [v.task, bestAgents(v.task, v.brief, v.merge, v.review)], line: xs.map((x) => [x, bestAgents(x, v.brief, v.merge, v.review)]), turn: 330 }; } });
 sim("#s3", [["perDay", "Changes the agents finish per day", 1, 40, 1, 8], ["minutes", "Minutes for one honest review", 5, 90, 5, 30], ["hours", "Hours per day for reviews", 0.5, 8, 0.5, 3]],
   (v) => {
     const q = reviewQueue(v.perDay, v.minutes, v.hours), can = (v.hours * 60) / v.minutes, end = q[q.length - 1];
