@@ -1,0 +1,10 @@
+[
+  {"name": "httpkit", "current": "2.4.1", "new": "2.4.2", "age_days": 20, "tests": "green", "security": false},
+  {"name": "authlib-mini", "current": "1.8.0", "new": "1.8.1", "age_days": 1, "tests": "green", "security": true},
+  {"name": "tablefmt", "current": "3.1.0", "new": "3.2.0", "age_days": 30, "tests": "green", "security": false},
+  {"name": "dateparse", "current": "5.0.3", "new": "5.0.4", "age_days": 15, "tests": "red", "security": false},
+  {"name": "webcore", "current": "4.9.0", "new": "5.0.0", "age_days": 60, "tests": "green", "security": false},
+  {"name": "fastqueue", "current": "0.7.2", "new": "0.8.0", "age_days": 40, "tests": "green", "security": false},
+  {"name": "imgtool", "current": "1.2.3", "new": "1.2.4", "age_days": 2, "tests": "green", "security": false},
+  {"name": "chartkit", "current": "6.1.0", "new": "6.2.0", "age_days": 3, "tests": "green", "security": false}
+]
