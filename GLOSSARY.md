@@ -20,6 +20,8 @@ Short definitions of the terms used across the course, with the lesson that teac
 | **MCP** | A protocol for giving an agent extra tools and data sources | [M07-04](m07-orchestration/04-tools-and-mcp-in-practice/README.md) |
 | **Worktree** | A second checkout of one repository, so parallel agents do not share files | [M07-05](m07-orchestration/05-parallel-agents-worktrees/README.md) |
 | **Approval checkpoint** | A point where work stops until a human decides | [M07-07](m07-orchestration/07-human-approval-checkpoints/README.md) |
+| **Workflow (graph)** | A program that fixes the steps, limits and approvals around an agent; LangGraph is a library for it | [M07-08](m07-orchestration/08-your-own-agent-workflow/README.md) |
+| **Checkpointer** | Saves the state of a workflow after every step, so that it survives a restart | [M07-08](m07-orchestration/08-your-own-agent-workflow/README.md) |
 | **Prompt injection** | Text in data the agent reads that tries to give it instructions | [M08-01](m08-risk/01-security-and-prompt-injection/README.md) |
 | **Comprehension debt** | Code that exists and works but that nobody on the team understands | [M08-04](m08-risk/04-understanding-code/README.md) |
 | **Characterisation test** | A test that records what existing code does now, right or wrong, so changes can be seen | [M09-03](m09-practice/03-brownfield-change/README.md) |

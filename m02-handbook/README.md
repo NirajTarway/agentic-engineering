@@ -23,7 +23,7 @@ The chapters do not repeat the lessons. Each is about 800 to 1,200 words, and th
 | [8. Reusable know-how](08-reusable-know-how/README.md) | M05-06 |
 | [9. Harnesses](09-harnesses/README.md) | M06-01 to M06-05 |
 | [10. Loops, review and evaluation](10-loops-review-and-evaluation/README.md) | M06-06 to M06-08 |
-| [11. Orchestration and automation](11-orchestration-and-automation/README.md) | M07-01 to M07-07 |
+| [11. Orchestration and automation](11-orchestration-and-automation/README.md) | M07-01 to M07-08 |
 | [12. Risk](12-risk/README.md) | M08-01 to M08-06 |
 | [13. Putting it together](13-putting-it-together/README.md) | M09, M10 and the capstone |
 | [Shared lab: the concept-to-practice map](lab/README.md) | your own project |

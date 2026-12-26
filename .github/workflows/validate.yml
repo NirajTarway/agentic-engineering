@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install pytest ruff mypy build hypothesis uv
+      - run: pip install pytest ruff mypy build hypothesis uv -r m07-orchestration/08-your-own-agent-workflow/lab/requirements.txt
       - run: |
           git config --global user.name ci
           git config --global user.email ci@example.invalid

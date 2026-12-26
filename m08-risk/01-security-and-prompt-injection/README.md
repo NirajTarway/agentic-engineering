@@ -82,6 +82,6 @@ Hana's task is to explain a CSV importer. Her agent has read access only and wri
 
 ## Navigation
 
-Previous: [M07-07 Human approval checkpoints](../../m07-orchestration/07-human-approval-checkpoints/README.md) · Module: [M08](../README.md) · Next: [M08-02 Cost](../02-cost/README.md)
+Previous: [M07-08 Your own agent workflow](../../m07-orchestration/08-your-own-agent-workflow/README.md) · Module: [M08](../README.md) · Next: [M08-02 Cost](../02-cost/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

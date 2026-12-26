@@ -1,0 +1,48 @@
+# M07-08 with a real (small) model as the coder. Once a week; it does not judge a push.
+name: live-model
+on:
+  schedule:
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/live-model.yml]
+permissions:
+  contents: read
+jobs:
+  coder:
+    runs-on: ubuntu-latest  # a machine that is thrown away afterwards: the sandbox for the model's code
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["qwen2.5-coder:1.5b", "qwen3:1.7b"]
+    services:
+      ollama:
+        image: ollama/ollama
+        ports: ["11434:11434"]
+    env:
+      LLM_MODEL: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: curl --silent --show-error --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:11434/api/pull -d "{\"model\":\"$LLM_MODEL\",\"stream\":false}"
+      - run: |
+          set -o pipefail
+          python - <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, "tools")
+          from check_solutions import blocks
+          lesson = pathlib.Path("m07-orchestration/08-your-own-agent-workflow")
+          body = next(b for name, _, b in blocks((lesson / "solutions.md").read_text(encoding="utf-8")) if name == "flow.py")
+          (lesson / "lab" / "flow.py").write_text(body, encoding="utf-8")
+          PY
+          cd m07-orchestration/08-your-own-agent-workflow/lab
+          pip install -q -r requirements.txt
+          echo "ci" | timeout 1500 python -u live.py 2>&1 | tee live.txt || echo "::warning::live.py did not finish"
+          python - <<'PY'  # a notice can be read without an account
+          import os
+          text = open("live.txt", encoding="utf-8").read()[-3500:]
+          print(f"::notice title=M07-08 with {os.environ['LLM_MODEL'].replace(':', ' ')}::" + text.replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
+          PY

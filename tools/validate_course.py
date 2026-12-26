@@ -34,7 +34,7 @@ EXPECTED = {
  "m07-orchestration/01-when-one-agent-isnt-enough": (1, 16), "m07-orchestration/02-sub-agents-and-leader-worker": (1, 23),
  "m07-orchestration/03-shared-state": (2, 17), "m07-orchestration/04-tools-and-mcp-in-practice": (6, 17),
  "m07-orchestration/05-parallel-agents-worktrees": (0, 6), "m07-orchestration/06-agents-in-automation": (1, 18),
- "m07-orchestration/07-human-approval-checkpoints": (0, 22),
+ "m07-orchestration/07-human-approval-checkpoints": (0, 22), "m07-orchestration/08-your-own-agent-workflow": (0, 16),
  "m08-risk/01-security-and-prompt-injection": (3, 10), "m08-risk/02-cost": (1, 12), "m08-risk/03-quality-risks": (0, 12),
  "m08-risk/04-understanding-code": (1, 11), "m08-risk/05-skills-sharp": (2, 12), "m08-risk/06-teams-and-governance": (0, 15),
  "m09-practice/01-case-study-ai-odyssey": (3, 10), "m09-practice/02-greenfield-service": (1, 21),

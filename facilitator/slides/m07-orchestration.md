@@ -94,6 +94,15 @@ A facilitator's slide outline (Markdown, Marp-compatible). *Not tried with a rea
 
 ---
 
+## M07-08: Your own agent workflow
+
+- **Idea:** Rules in a prompt are requests; rules in a program are rules.
+- **Watch for:** A list of forbidden files instead of allowed ones; writing before the pause.
+
+<!-- Say: The coder proposes, the tests judge, a person approves. Demonstrate: Stop the program during the pause, start it again, then approve. -->
+
+---
+
 ## Discuss
 
 - What did parallel cost you that a single run would not have?

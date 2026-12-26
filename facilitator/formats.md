@@ -2,7 +2,7 @@
 
 > Not tried with a real group. Every time below is an estimate from the lessons' own time boxes (roughly 1 to 2 hours each), not a measurement. Plan a buffer and adjust after session one.
 
-The course is about **52 lessons, a 13-chapter reference and a capstone**. Learners need roughly **70 to 80 hours** in all if they do every lab (M01 alone is about 17 hours; the capstone is 6 to 10). No format below covers everything in meeting time: the rest is homework or is skipped on purpose. Say that on day one.
+The course is about **53 lessons, a 13-chapter reference and a capstone**. Learners need roughly **70 to 80 hours** in all if they do every lab (M01 alone is about 17 hours; the capstone is 6 to 10). No format below covers everything in meeting time: the rest is homework or is skipped on purpose. Say that on day one.
 
 ## Three formats
 

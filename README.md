@@ -16,7 +16,7 @@ Sister courses: [AI Odyssey](https://github.com/NirajTarway/ai-odyssey) (how the
 | [M04 Introduction to Agentic Engineering](m04-introduction/README.md) | done, awaiting review (4 lessons) |
 | [M05 Spec-First and Context Engineering](m05-spec-context/README.md) | done, awaiting review (6 lessons) |
 | [M06 Harnesses and Loops](m06-harnesses-loops/README.md) | done, awaiting review (8 lessons) |
-| [M07 Orchestration](m07-orchestration/README.md) | done, awaiting review (7 lessons) |
+| [M07 Orchestration](m07-orchestration/README.md) | done, awaiting review (8 lessons) |
 | [M08 Risk Management](m08-risk/README.md) | done, awaiting review (6 lessons) |
 | [M09 Practice and Case Studies](m09-practice/README.md) | done, awaiting review (4 lessons) |
 | [M10 Deployment and Operations](m10-operations/README.md) (deploy, undo, operate, AIOps, maintain) | done, awaiting review (5 lessons) |

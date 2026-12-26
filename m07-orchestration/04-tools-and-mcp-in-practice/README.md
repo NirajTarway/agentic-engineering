@@ -110,6 +110,7 @@ Older MCP versions open with `initialize`, where client and server agree on a pr
 - MCP documentation: [modelcontextprotocol.io](https://modelcontextprotocol.io/)
 - Claude Code docs: [MCP](https://code.claude.com/docs/en/mcp)
 - VS Code docs: [MCP servers](https://code.visualstudio.com/docs/copilot/customization/mcp-servers)
+- AI Engineering, [E10-06 Your own MCP server](https://github.com/NirajTarway/ai-engineering/tree/main/e10-frameworks-and-tools/06-your-own-mcp-server): build a server with the official SDK
 - AI Odyssey, frameworks and MCP background: [05-llms-ai/19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops))
 
 ## Navigation

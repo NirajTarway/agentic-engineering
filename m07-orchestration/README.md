@@ -11,6 +11,7 @@ Coordinate several agents (or several sessions of one) on bigger work, with shar
 | [M07-05 Parallel agents](05-parallel-agents-worktrees/README.md) | done (awaiting review) |
 | [M07-06 Agents in automation](06-agents-in-automation/README.md) | done (awaiting review) |
 | [M07-07 Human approval checkpoints](07-human-approval-checkpoints/README.md) | done (awaiting review) |
+| [M07-08 Your own agent workflow in LangGraph](08-your-own-agent-workflow/README.md) | done (awaiting review) |
 
 Previous module: [M06](../m06-harnesses-loops/README.md).
 

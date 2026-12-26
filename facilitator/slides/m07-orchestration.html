@@ -87,6 +87,17 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
   D --&gt;|approve| R["Record who, when, evidence, policy"] --&gt; G2["Act"]
   D --&gt;|"deny or no answer"| S["Record it and stop"]
 </pre></div><div class="note"><p>Ask only where a wrong "go" is costly, and fail closed.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
+<section class="s "><div class="tag">M07 Orchestration</div><h2>M07-08: Your own agent workflow</h2><div class="b"><ul><li><strong>Idea:</strong> Rules in a prompt are requests; rules in a program are rules.</li><li><strong>Watch for:</strong> A list of forbidden files instead of allowed ones; writing before the pause.</li></ul></div><div class="note"><p>Say: The coder proposes, the tests judge, a person approves. Demonstrate: Stop the program during the pause, start it again, then approve.</p></div></section>
+<section class="s "><div class="tag">M07-08</div><h2>The picture</h2><div class="dia"><pre>flowchart TD
+  S(["Task"]) --&gt; C["code&lt;br/&gt;the coder proposes"]
+  C --&gt; J{"judge&lt;br/&gt;allowed files? tests pass?"}
+  J --&gt;|"no, attempts left"| C
+  J --&gt;|"no, 3 attempts used"| G(["gave_up"])
+  J --&gt;|yes| P["approve&lt;br/&gt;pause: a person reads the diff"]
+  P --&gt;|no| R(["rejected"])
+  P --&gt;|"yes, but the project changed"| T(["stale"])
+  P --&gt;|yes| A(["applied"])
+</pre></div><div class="note"><p>The coder proposes, the tests judge, a person approves.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M07 Orchestration</div><h2>Discuss</h2><div class="b"><ul><li>What did parallel cost you that a single run would not have?</li><li>What carried over between your sessions, and what was lost?</li><li>What would you refuse to connect, and why?</li></ul></div><div class="note"><p>Give two minutes of silent writing first, then pairs, then the group. Listen for: briefing, merging, conflicts, review; decisions, the next step; write access, broad reach</p></div></section>
 <section class="s "><div class="tag">M07 Orchestration</div><h2>Live demo</h2><div class="b"><ul><li>Create two worktrees from the same commit.</li><li>In each, make a change that touches a shared helper in different ways.</li><li>Merge: git reports no conflict (or a trivial one).</li><li>Run the integration test: it fails.</li></ul></div><div class="note"><p>If it goes wrong: If the merge conflicts instead, use the conflict: read both sides aloud and decide together, then run the tests.</p></div></section>
 <section class="s "><div class="tag">M07 Orchestration</div><h2>Your turn: the lab</h2><div class="b"><ul><li>Each learner has a plan for five jobs, three briefs and judgements, a three-session feature using only notes, an audited tool, two merged worktrees, an unattended review script, and a checkpoint policy with a dry run.</li></ul></div><div class="note"><p>Learners work; you walk around and ask 'what does the check say?' rather than answering.</p></div></section>

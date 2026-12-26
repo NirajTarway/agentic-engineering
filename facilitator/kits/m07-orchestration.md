@@ -15,12 +15,14 @@ By the end, each learner can:
 - run agents in separate worktrees and check the merged logic
 - run an agent unattended with safe defaults
 - place human approval where a wrong go is costly
+- turn these patterns into a small workflow program
 
 ## Before the session (your preparation)
 
 - Have `git` 2.5 or newer for worktrees.
 - Decide whether each learner's tool has sub-agents; the lab works with separate sessions if not.
 - MCP support differs by tool and changes quickly: check your tool's current documentation the day before.
+- M07-08 installs LangGraph: have everybody run its `pip install` before the session.
 - Do not run any real release or publish; M07-07 is a dry run.
 
 ## Session plan
@@ -54,6 +56,16 @@ By the end, each learner can:
 | 10 | Demo: the dry-run release stopping at an approval | facilitator |
 | 45 | Labs: M07-06, M07-07 | learners |
 | 15 | Debrief | learners |
+
+### Session D: your own workflow (M07-08) (about 110 minutes)
+
+| Minutes | Activity | Who does the thinking |
+|---|---|---|
+| 10 | Opening: which job comes back every week? | learners |
+| 10 | Talk: job card, judge, approval for one version | facilitator |
+| 10 | Demo: stop the program during the pause, start it again, approve | facilitator |
+| 65 | Lab: M07-08 (decide `WORKFLOW.md` first) | learners |
+| 15 | Debrief: who would *not* build one, and why? | learners |
 
 The row "Who does the thinking" is the point of the plan: if it says *facilitator* for more than a quarter of the time, cut talk and add lab time.
 
@@ -129,6 +141,16 @@ The row "Who does the thinking" is the point of the plan: if it says *facilitato
 - **Where learners usually get stuck:** Too many checkpoints (fatigue) or none.
 - **What a good answer looks like:** A policy that names who, when and what evidence, with denials recorded.
 
+### M07-08 Your own agent workflow in LangGraph
+
+[Lesson](../../m07-orchestration/08-your-own-agent-workflow/README.md)
+
+- **The one idea to land:** Rules in a prompt are requests; rules in a program are rules.
+- **What to say:** The coder proposes, the tests judge, a person approves.
+- **What to demonstrate:** Exercise 3: an empty `pytest.py` makes a forbid-list approve broken code.
+- **Where learners usually get stuck:** Writing above `interrupt()`, and facts kept in variables.
+- **What a good answer looks like:** A run that waits, survives a restart and logs who said yes.
+
 ## Discussion questions
 
 1. **What did parallel cost you that a single run would not have?**
@@ -160,7 +182,7 @@ Goal: show that a clean merge can be wrong. About 10 minutes.
 
 ## Checkpoint
 
-Each learner has a plan for five jobs, three briefs and judgements, a three-session feature using only notes, an audited tool, two merged worktrees, an unattended review script, and a checkpoint policy with a dry run.
+Each learner has a plan for five jobs, three briefs and judgements, a three-session feature using only notes, an audited tool, two merged worktrees, an unattended review script, a checkpoint policy with a dry run, and a small workflow of their own.
 
 | Lab | Starter score | Expected at the checkpoint |
 |---|---|---|
@@ -171,5 +193,6 @@ Each learner has a plan for five jobs, three briefs and judgements, a three-sess
 | M07-05 | 0/6 | 6/6 |
 | M07-06 | 1/18 | 18/18 |
 | M07-07 | 0/22 | 22/22 |
+| M07-08 | 0/16 | 16/16 |
 
 A learner below the expected score is not behind in *character*: ask what the check says (each failed line has a hint) and give them ten minutes before intervening.
