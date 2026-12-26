@@ -5,7 +5,11 @@ fails its own check.py with the score the lesson documents, that relative Markdo
 resolve, and that no key-like strings are committed. Standard library only.
 It does NOT run the published solutions: tools/check_solutions.py does that.
 """
-import concurrent.futures, os, pathlib, re, shutil, subprocess, sys, tempfile
+import concurrent.futures, importlib.util, os, pathlib, re, shutil, subprocess, sys, tempfile
+
+# without these, some starters score lower, which looks like a broken lesson
+missing = [t for t in ("pytest", "ruff", "mypy") if importlib.util.find_spec(t) is None]
+if missing: sys.exit(f"Not checked: first run pip install {' '.join(missing)}")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # starter score per lesson, as quoted in the lab READMEs (measured with the lab's own src on PYTHONPATH, and with pytest, ruff and mypy installed)
