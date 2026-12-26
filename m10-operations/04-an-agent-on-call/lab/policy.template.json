@@ -1,0 +1,4 @@
+{
+  "read_logs": {"mode": "read"},
+  "an_action": {"mode": "auto", "max": 0}
+}
