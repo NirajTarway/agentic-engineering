@@ -88,3 +88,7 @@ Logs are events. Metrics are numbers over time (requests per minute, p95), cheap
 Previous: [M10-02 Releases you can undo](../02-releases-you-can-undo/README.md) · Module: [M10](../README.md) · Next: [M10-04 An agent on call](../04-an-agent-on-call/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M10](../../study/interview/m10.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

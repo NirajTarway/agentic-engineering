@@ -90,3 +90,7 @@ The lab checks a version on a spare port, switches a pointer, and stops there. I
 Previous: [M09-04 Debugging and incidents](../../m09-practice/04-debugging-and-incidents/README.md) · Module: [M10](../README.md) · Next: [M10-02 Releases you can undo](../02-releases-you-can-undo/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M10](../../study/interview/m10.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

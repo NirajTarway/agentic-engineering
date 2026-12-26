@@ -118,3 +118,7 @@ Older MCP versions open with `initialize`, where client and server agree on a pr
 Previous: [M07-03 Shared state](../03-shared-state/README.md) · Module: [M07](../README.md) · Next: [M07-05 Parallel agents](../05-parallel-agents-worktrees/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M07](../../study/interview/m07.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

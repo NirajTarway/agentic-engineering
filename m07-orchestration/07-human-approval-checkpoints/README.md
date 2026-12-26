@@ -83,3 +83,7 @@ Hana lists her ten release steps. She marks five as checkpoints: the plan, the n
 Previous: [M07-06 Agents in automation](../06-agents-in-automation/README.md) · Module: [M07](../README.md) · Next: [M07-08 Your own agent workflow](../08-your-own-agent-workflow/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M07](../../study/interview/m07.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

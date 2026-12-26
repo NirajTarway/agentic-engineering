@@ -123,3 +123,7 @@ pytest keeps a `.pytest_cache` folder with results from the last run (so `--lf` 
 **See also:** [M06-01 Tests as the definition of done](../../m06-harnesses-loops/01-tests-as-definition-of-done/README.md) uses these mechanics to define "done" for an agent.
 
 Previous: [M01-04 Typed, readable Python](../04-typed-readable-python/README.md) · Module: [M01](../README.md) · Next: [M01-06 Code quality: ruff and mypy](../06-code-quality-ruff-and-mypy/README.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M01](../../study/interview/m01.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

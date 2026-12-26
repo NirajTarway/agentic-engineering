@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "M05-01",
+  "question": "Turn \"users should be able to export their data\" into something an agent can build and you can check.",
+  "tests": "Can you write testable criteria?",
+  "strong": [
+   "Who exports what, in which format, and how large may it be?",
+   "Criteria with examples: given this data, the file looks like this.",
+   "Edges: no data, special characters, someone else's data.",
+   "What is explicitly not part of it.",
+   "Open questions go to a person, not to the agent's imagination."
+  ],
+  "weak": "\"It is clear what is meant.\" Then five people should describe the same file. Try it.",
+  "follow": "Which criterion would you check first by hand?"
+ },
+ {
+  "lesson": "M05-02",
+  "question": "You have a feature for about three days. How do you cut it up for an agent?",
+  "tests": "Can you cut tasks so that each can be checked?",
+  "strong": [
+   "Each piece can be tested and reversed on its own.",
+   "About one commit, with a list of the files concerned.",
+   "The riskiest question first.",
+   "Dependencies in order; no two pieces change the same lines.",
+   "After each piece: checks, look, commit."
+  ],
+  "weak": "\"By layers: first the whole database, then all functions, then the page.\" For two days nothing can be tried.",
+  "follow": "A piece turns out twice as large. What do you do?"
+ },
+ {
+  "lesson": "M05-03",
+  "question": "Your agent instruction file has 600 lines, and the agent still breaks the rules. What do you change?",
+  "tests": "Do you know what belongs in such a file?",
+  "strong": [
+   "Short and concrete: commands, limits, things that cannot be seen in the code.",
+   "Remove what the code or the linter already says.",
+   "Important rules belong in a check or a permission, not in prose.",
+   "Each rule comes from a mistake that really happened.",
+   "Test it: does a fresh session follow it?"
+  ],
+  "weak": "\"I write the rules in capital letters.\" It is still a wish.",
+  "follow": "How do you notice that a rule is out of date?"
+ },
+ {
+  "lesson": "M05-04",
+  "question": "Same agent, same task: brilliant yesterday, useless today. What do you compare first?",
+  "tests": "Do you think of context before you blame the model?",
+  "strong": [
+   "What did it see: which files, which history, which instructions?",
+   "Too little: it invents. Too much: it misses the important part.",
+   "Point to an example in the project to be followed.",
+   "Give it a way to check itself, such as a test command.",
+   "Repeat it in a fresh session; one run is chance."
+  ],
+  "weak": "\"The provider made the model worse.\" Possible, but you have not looked at your own part.",
+  "follow": "What would you leave out of the context on purpose?"
+ },
+ {
+  "lesson": "M05-05",
+  "question": "Why ask for a plan if the agent can write the code at once?",
+  "tests": "Do you know when a plan saves work?",
+  "strong": [
+   "A wrong idea is cheap to correct in ten lines of plan, and expensive in 500 lines of code.",
+   "It shows misunderstandings, forgotten files and risks.",
+   "You approve it, or change it.",
+   "It survives the session and can be ticked off.",
+   "For tiny changes it is wasted time."
+  ],
+  "weak": "\"A plan is good documentation.\" Perhaps, but its use is that you can say no early.",
+  "follow": "What are signs of a plan that you should not approve?"
+ },
+ {
+  "lesson": "M05-06",
+  "question": "You explain the same release steps to an agent for the fifth time. What do you do about it?",
+  "tests": "Can you turn experience into something reusable?",
+  "strong": [
+   "Write a skill or a command file: when to use it, steps, checks, and how to stop.",
+   "What can be a script should be one; the text only says when to run it.",
+   "Test it with a fresh session that knows nothing else.",
+   "Keep it in the repository, with review like code.",
+   "Delete it when nobody uses it."
+  ],
+  "weak": "\"I keep a good prompt in my notes.\" Your colleagues, and you in half a year, will not find it.",
+  "follow": "How do you check a skill that you found on the internet?"
+ }
+]

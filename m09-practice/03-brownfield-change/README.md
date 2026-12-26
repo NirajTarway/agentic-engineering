@@ -76,3 +76,7 @@ Nothing tool-specific. Use whatever your agent offers for reading a repository, 
 Previous: [M09-02 Greenfield](../02-greenfield-service/README.md) · Module: [M09](../README.md) · Next: [M09-04 Debugging and incidents](../04-debugging-and-incidents/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M09](../../study/interview/m09.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

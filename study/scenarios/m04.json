@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "M04-01",
+  "question": "Is \"vibe coding\" bad?",
+  "tests": "Do you judge by stakes, not by taste?",
+  "strong": [
+   "For throwaway scripts, experiments and learning it is fine.",
+   "It becomes dangerous where others depend on the result, or where money, data or safety are involved.",
+   "The difference is evidence: who checked what?",
+   "Prototypes tend to stay: decide in advance what happens to it.",
+   "Name the moment at which you change to the careful way."
+  ],
+  "weak": "\"Yes, real engineers do not do that.\" They do it every week, and know where.",
+  "follow": "Your prototype gets its first ten users. What changes on this day?"
+ },
+ {
+  "lesson": "M04-02",
+  "question": "Describe your process from idea to release when agents write most of the code.",
+  "tests": "Do you have a process with clear ownership?",
+  "strong": [
+   "Idea and spec with acceptance criteria: people.",
+   "Plan in small steps: proposed by the agent, approved by a person.",
+   "Building in a branch, with tests and checks as the definition of done.",
+   "Review of the diff by someone who can say no.",
+   "Release in stages, with a way back; what you learn goes into the instructions."
+  ],
+  "weak": "\"The agent does it end to end.\" Then who noticed that it built the wrong thing?",
+  "follow": "Which of these steps would you drop for a tiny change?"
+ },
+ {
+  "lesson": "M04-02",
+  "question": "Your team produces three times as many pull requests since it uses agents. Releases have not become faster. Why?",
+  "tests": "Do you see the bottleneck?",
+  "strong": [
+   "Writing was never the slowest part: review, testing and decisions are.",
+   "Count the work waiting at each step.",
+   "Fewer and smaller changes at the same time.",
+   "More evidence delivered with each change: tests, a description, a screenshot.",
+   "Automatic checks first, people for the difficult questions."
+  ],
+  "weak": "\"We need more agents for the reviews.\" An agent may help, but the decision still waits for a person.",
+  "follow": "Which number would you put on the wall?"
+ },
+ {
+  "lesson": "M04-03",
+  "question": "After two hours in one session the agent forgets decisions and repeats mistakes. Why, and what do you do?",
+  "tests": "Do you understand the context window?",
+  "strong": [
+   "The model sees only the text in its context: long sessions push things out or bury them.",
+   "Old wrong attempts stay in there and mislead it.",
+   "Write decisions into a file, not only into the chat.",
+   "Start a fresh session with spec, plan and state.",
+   "Smaller tasks need less context."
+  ],
+  "weak": "\"It is getting tired\" or \"it is a bad model.\" It has too much text and too little order.",
+  "follow": "What belongs in the note for the next session?"
+ },
+ {
+  "lesson": "M04-04",
+  "question": "A bug in code written by an agent cost a customer money. Whose fault is it?",
+  "tests": "Do you accept responsibility, without looking for a scapegoat?",
+  "strong": [
+   "The person who approved and released it answers for it, not the tool.",
+   "First help the customer and stop the damage.",
+   "Then ask which check should have caught it.",
+   "Repair the process, not only the line.",
+   "\"The agent wrote it\" is a fact for the report, not an excuse."
+  ],
+  "weak": "\"The agent's; we only reviewed it.\" Then what was the review for?",
+  "follow": "How do you review code that you would not have been able to write?"
+ },
+ {
+  "lesson": "M04-04",
+  "question": "If agents write the code, what are you paid for?",
+  "tests": "Do you know the value of engineering judgement?",
+  "strong": [
+   "Deciding what is worth building, and what is not.",
+   "Saying precisely what \"correct\" means.",
+   "Checking, with evidence, whether it is.",
+   "Seeing consequences: security, cost, upkeep, people.",
+   "Answering for the result."
+  ],
+  "weak": "\"For writing better prompts.\" The prompt is the smallest part, and it changes with every tool.",
+  "follow": "What did you decide last week that no agent could have decided?"
+ }
+]

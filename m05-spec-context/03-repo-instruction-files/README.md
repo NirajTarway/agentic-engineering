@@ -136,3 +136,7 @@ An instruction file is loaded **every** session, so it must stay small. Know-how
 Previous: [M05-02 Breaking work into small, scoped tasks](../02-small-scoped-tasks/README.md) · Module: [M05](../README.md) · Next: [M05-04 Context engineering](../04-context-engineering/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M05](../../study/interview/m05.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

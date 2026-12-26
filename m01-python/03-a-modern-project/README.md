@@ -126,3 +126,7 @@ An editable install does not copy your code into `site-packages`. It adds a smal
 **See also:** AI Odyssey [From notebook to project](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/01-notebook-to-project) ([being written; read this until then](../../WHILE_YOU_WAIT.md#from-notebook-to-project)) approaches project layout from a data-science notebook.
 
 Previous: [M01-02 Environments and dependencies](../02-environments-and-dependencies/README.md) · Module: [M01](../README.md) · Next: [M01-04 Typed, readable Python](../04-typed-readable-python/README.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M01](../../study/interview/m01.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

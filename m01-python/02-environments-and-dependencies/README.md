@@ -128,3 +128,7 @@ Open `.venv` after creating one. `pyvenv.cfg` says which Python it came from. `S
 **See also:** AI Odyssey [Setting up your environment](https://github.com/NirajTarway/ai-odyssey/tree/main/00-foundations/00-python/01-setup) is the gentler first version; this lesson is the project-level one with `uv`.
 
 Previous: [M01-01 Python essentials](../01-python-essentials/README.md) · Module: [M01](../README.md) · Next: [M01-03 A modern project](../03-a-modern-project/README.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M01](../../study/interview/m01.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

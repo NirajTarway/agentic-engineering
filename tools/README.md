@@ -12,6 +12,8 @@ When you change a lab's `check.py` (and so its starter score), update the `EXPEC
 
 **Practice page:** `python tools/build_practice.py` builds `practice/index.html` from the cards and checks them: fields, lessons, and that the best option cannot be guessed from its position or length. `node practice/test_formulas.mjs` tests the simulators against the numbers of the lessons.
 
+**Study tools:** `python tools/build_study.py` builds `study/` (learning map, interview questions, flashcards, sheets) and the "Say it aloud" line of each lesson from the lessons, `study/src/` and `study/scenarios/*.json`. `node study/src/test_cards.mjs` tests the flashcards. A tag `sheets-<date>` prints the sheets to PDF and publishes them as a release (`.github/workflows/sheets.yml`).
+
 **Links to AI Odyssey:** some of its lessons are still being written. `tools/odyssey_in_progress.json` lists them, and `python tools/odyssey_links.py` puts a mark with a free alternative behind each link. When a lesson is finished, delete its line and run the tool again: the marks disappear. `--live` asks GitHub which lessons are finished.
 
 CI runs all of these with `--check`.

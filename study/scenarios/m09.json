@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "M09-01",
+  "question": "Tell me about a project in which you used agents. What went wrong?",
+  "tests": "Can you speak honestly and concretely, with evidence?",
+  "strong": [
+   "The situation in two sentences, and your part in it.",
+   "One real mistake, and how you noticed it.",
+   "What it cost.",
+   "What you changed afterwards: a check, a rule, a habit.",
+   "How you know that the change works. Your lab results and your capstone are examples."
+  ],
+  "weak": "\"Nothing much, it went very well.\" Either it was too easy, or nobody looked.",
+  "follow": "What would you do by hand today?"
+ },
+ {
+  "lesson": "M09-02",
+  "question": "You start a new service with an agent. How do you make sure that after a week it is not a pile of code?",
+  "tests": "Can you lead a new project?",
+  "strong": [
+   "A spec with a border: what it will not do.",
+   "First one thin path through everything, running and tested.",
+   "Then small pieces, each with a check and a commit.",
+   "Look at the structure every day; clean up early.",
+   "Note decisions with their reasons."
+  ],
+  "weak": "\"The agent proposes the architecture.\" It proposes one. You will live with it.",
+  "follow": "At which point do you throw the first version away?"
+ },
+ {
+  "lesson": "M09-03",
+  "question": "You must change code that has no tests and that nobody understands. How do you work with an agent there?",
+  "tests": "Do you know careful change in old code?",
+  "strong": [
+   "First let it explain, and check that by running the code.",
+   "Write down today's behaviour as tests, including the odd parts.",
+   "Then the smallest change that does the job.",
+   "No \"while we are here\" improvements in the same change.",
+   "A way back, and a close look after the release."
+  ],
+  "weak": "\"First we rewrite it properly.\" You do not yet know what it does.",
+  "follow": "A test shows behaviour that looks like a bug. Do you repair it?"
+ },
+ {
+  "lesson": "M09-03",
+  "question": "Your agent's change is correct, but touches 30 files in a project that is not yours. How do you hand it in?",
+  "tests": "Do you respect other people's projects?",
+  "strong": [
+   "Ask first: do they want this at all?",
+   "Read their rules, and follow their style.",
+   "Reduce it to what is needed; separate the rest.",
+   "Explain what you tested yourself, and that an agent helped, if they ask for it.",
+   "Be ready to answer every question yourself."
+  ],
+  "weak": "\"They can review it, the tests are green.\" You have passed your work on to volunteers.",
+  "follow": "They refuse. What do you do with the work?"
+ },
+ {
+  "lesson": "M09-04",
+  "question": "Production is broken and an agent offers a repair within a minute. What do you do?",
+  "tests": "Do you keep calm and look for the cause?",
+  "strong": [
+   "First stop the damage: go back or switch off.",
+   "Reproduce the fault: a test that fails.",
+   "Ask for several possible causes, and for evidence for each.",
+   "Then the repair, which makes this test pass.",
+   "Afterwards: why did no check see it?"
+  ],
+  "weak": "\"Apply it, time counts.\" If it is wrong, you have two faults and less time.",
+  "follow": "The error disappears by itself. Are you finished?"
+ },
+ {
+  "lesson": "M09-04",
+  "question": "The agent says that it has found the cause of a bug. How do you check this?",
+  "tests": "Do you tell an explanation from a proof?",
+  "strong": [
+   "It must predict something: if this is the cause, then that must happen.",
+   "Try exactly this, also the opposite.",
+   "Does it explain all signs, or only the first one?",
+   "A test that fails without the repair and passes with it.",
+   "Ask what else could have the same effect."
+  ],
+  "weak": "\"The explanation sounds logical.\" It always does; that is what the model is good at.",
+  "follow": "The repair works, but the explanation was wrong. Does it matter?"
+ }
+]

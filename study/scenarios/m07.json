@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "M07-01",
+  "question": "You could run five agents at the same time. Should you?",
+  "tests": "Do you count the cost of coordination?",
+  "strong": [
+   "One agent is the normal case.",
+   "Parallel work pays only for independent parts that are long enough.",
+   "Add up briefing, merging, reviewing and switching.",
+   "Your own attention is the limit, not the number of agents.",
+   "Two agents never change the same lines."
+  ],
+  "weak": "\"Five agents are five times as fast.\" And five results are waiting for one reviewer.",
+  "follow": "How do you recognise that two tasks are really independent?"
+ },
+ {
+  "lesson": "M07-02",
+  "question": "You give a part of the work to a sub-agent. What is in the brief, and what do you do with the answer?",
+  "tests": "Can you delegate precisely, and judge the result?",
+  "strong": [
+   "Goal, inputs, when it is done, what to return.",
+   "It does not know your conversation: say everything it needs.",
+   "Limits: which files, no side trips.",
+   "The tester gets the spec, not the code.",
+   "Its report is a claim: check it before you use it."
+  ],
+  "weak": "\"Look at the project and improve the tests.\" You will get something, and have to find out what.",
+  "follow": "Two workers contradict each other. What do you do?"
+ },
+ {
+  "lesson": "M07-04",
+  "question": "A colleague wants to connect an MCP server from the internet to the agent. What do you ask?",
+  "tests": "Do you weigh use against risk?",
+  "strong": [
+   "Who wrote it, and have you read the code?",
+   "What can it read, change and send?",
+   "Start with reading only, a copy of the data, and as few tools as possible.",
+   "Its results are outside text and can carry instructions.",
+   "Fix the version: tomorrow's update may be another program."
+  ],
+  "weak": "\"It has many stars.\" Many people have also not read the code.",
+  "follow": "What would make you disconnect it at once?"
+ },
+ {
+  "lesson": "M07-06",
+  "question": "An agent shall review every pull request in CI. How do you set it up?",
+  "tests": "Do you know safe defaults for work without a person?",
+  "strong": [
+   "Read-only rights; it writes comments and changes nothing.",
+   "Text in a pull request comes from outside: no keys within its reach.",
+   "Limits for size, time and cost.",
+   "If it fails, that must be visible; an empty comment is not \"no findings\".",
+   "It advises; a person decides."
+  ],
+  "weak": "\"It may merge if it finds nothing.\" Then \"found nothing\" becomes the way in.",
+  "follow": "How do you measure whether its comments are useful?"
+ },
+ {
+  "lesson": "M07-07",
+  "question": "Where in a release pipeline do you put a person, and where not?",
+  "tests": "Do you place approvals by risk?",
+  "strong": [
+   "Where a wrong \"go\" is expensive or cannot be undone: publishing, deleting, new dependencies, merging.",
+   "Not for reading, testing or building: that only makes people tired.",
+   "Show evidence with the question: the diff, the list, the checksum.",
+   "No answer means no.",
+   "Record who, when, and what they saw."
+  ],
+  "weak": "\"Before every step, for safety.\" After a day everybody clicks yes.",
+  "follow": "The approver answers within two seconds every time. What do you change?"
+ },
+ {
+  "lesson": "M07-08",
+  "question": "You build a small workflow: an agent proposes a repair, tests check it, a person approves. What are the traps?",
+  "tests": "Can you put rules into a program?",
+  "strong": [
+   "Do not believe the coder: run the tests yourself, in a copy, with a time limit.",
+   "Allow named files; do not try to list everything forbidden.",
+   "Limit the attempts.",
+   "Keep the state on disk, so that a restart loses nothing.",
+   "The approval is for one version: if the project has changed, ask again."
+  ],
+  "weak": "\"The agent gets the instruction not to touch the tests.\" One day it will add a file that nobody had thought of.",
+  "follow": "The computer stops just after the change was written. What happens at the restart?"
+ }
+]

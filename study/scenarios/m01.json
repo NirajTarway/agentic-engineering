@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "M01-02",
+  "question": "\"It works on my machine\", says the agent's summary. On your colleague's computer the project does not even start. What was not taken care of?",
+  "tests": "Do you understand environments and pinned dependencies?",
+  "strong": [
+   "Every project has an environment of its own, not the computer's Python.",
+   "All dependencies are written down, also those the agent installed along the way.",
+   "A lock file fixes the exact versions.",
+   "Prove it: set up the project from nothing in an empty folder.",
+   "The setup steps are in the README, and CI follows them."
+  ],
+  "weak": "\"My colleague should install the missing package.\" The next colleague will have the same evening.",
+  "follow": "Why is `pip freeze` from a full computer a bad list?"
+ },
+ {
+  "lesson": "M01-04",
+  "question": "The type checker is green. Your reviewer still does not trust the code. Who is right?",
+  "tests": "Do you know what types can prove?",
+  "strong": [
+   "Green means consistent: the parts fit together.",
+   "It does not mean that the result is correct.",
+   "An agent may silence the checker with `Any` or an ignore comment: look for these.",
+   "Good types make wrong use hard, such as `X | None` for \"not found\".",
+   "Tests and review do the rest."
+  ],
+  "weak": "\"Green is green.\" A function that always returns 0 is perfectly typed.",
+  "follow": "Where would you never accept `Any`?"
+ },
+ {
+  "lesson": "M01-05",
+  "question": "An agent wrote 40 tests in two minutes, and all pass. How do you find out whether they are worth anything?",
+  "tests": "Do you test the tests?",
+  "strong": [
+   "Break the code on purpose: does a test fail?",
+   "Look at the expected values: are they fixed, or calculated with the same code?",
+   "Are the edges covered: empty, zero, one, too many, wrong input?",
+   "Do they check behaviour, or only that a function was called?",
+   "Delete tests that can never fail."
+  ],
+  "weak": "\"The coverage is 95%.\" Coverage says which lines ran, not whether anybody looked at the result.",
+  "follow": "Which three mutations would you try first?"
+ },
+ {
+  "lesson": "M01-06",
+  "question": "You bring ruff and mypy into an old project and get 900 findings. What now?",
+  "tests": "Can you raise quality without stopping the work?",
+  "strong": [
+   "Choose a few rule families that find real bugs, and start with those.",
+   "Format once, in a commit of its own.",
+   "New code must be clean at once; old findings are recorded and get fewer.",
+   "An ignore needs a narrow place and a reason.",
+   "One command for everybody, also for the agent and CI."
+  ],
+  "weak": "\"The agent fixes all 900 tonight.\" Tomorrow you review a change in 200 files.",
+  "follow": "How do you stop an agent from switching the rules off?"
+ },
+ {
+  "lesson": "M01-07",
+  "question": "A key was committed and pushed an hour ago. The agent suggests removing it with a new commit. What do you do?",
+  "tests": "Do you know what \"in the history\" means?",
+  "strong": [
+   "Replace the key at the provider first. It counts as stolen.",
+   "A new commit leaves the old one readable for everybody.",
+   "Check the provider's logs for use by strangers.",
+   "Clean the history only if it is worth it, and warn the team.",
+   "Prevent the next time: ignore file, a check before the commit, keys from the environment."
+  ],
+  "weak": "\"Delete it and force-push, then it is gone.\" Copies exist: clones, forks, robots that search for keys.",
+  "follow": "In which order do you do these things, and why?"
+ },
+ {
+  "lesson": "M01-09",
+  "question": "You start a new project with an agent. What exists before the first feature?",
+  "tests": "Do you prepare the ground for good agent work?",
+  "strong": [
+   "A short spec: what for, for whom, what not.",
+   "A structure, an environment, and one command that runs all checks.",
+   "An instruction file for agents with commands and limits.",
+   "A first test that fails when it should.",
+   "Git from the first minute, with small commits."
+  ],
+  "weak": "\"Let it write a first version, we clean up later.\" Later there are 3,000 lines that nobody has asked for.",
+  "follow": "What would you leave out in a project for one weekend?"
+ }
+]

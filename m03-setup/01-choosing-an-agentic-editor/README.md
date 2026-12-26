@@ -129,3 +129,7 @@ The agent only knows what is in its context: your prompt, and the files it reads
 Previous: (start) · Module: [M03 Setup and your first agentic task](../README.md) · Next: [M03-02 The same task twice](../02-the-same-task-twice/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M03](../../study/interview/m03.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

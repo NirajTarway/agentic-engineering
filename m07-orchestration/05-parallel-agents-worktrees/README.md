@@ -100,3 +100,7 @@ A merge keeps the true shape of parallel work (two lines joining); a rebase repl
 Previous: [M07-04 Tools and MCP in practice](../04-tools-and-mcp-in-practice/README.md) · Module: [M07](../README.md) · Next: [M07-06 Agents in automation](../06-agents-in-automation/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M07](../../study/interview/m07.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

@@ -93,3 +93,7 @@ Between steps 3 and 5 there is a small window: version 1 changes a row that vers
 Previous: [M10-01 Deploying what an agent built](../01-deploying-what-an-agent-built/README.md) · Module: [M10](../README.md) · Next: [M10-03 Code you can operate](../03-code-you-can-operate/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M10](../../study/interview/m10.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

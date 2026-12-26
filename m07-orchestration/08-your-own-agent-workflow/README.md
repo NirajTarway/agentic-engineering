@@ -70,6 +70,24 @@ If the coder had rewritten the tests instead, it would have failed at step 2 wit
 
 The coder here is a function: `coder(task, files, feedback)` returns the new text of the files. `live.py` puts a real model in its place.
 
+We ran it with two small open models in Ollama (2026-12-26, once each). `qwen2.5-coder:1.5b` failed three times, and the workflow gave up as it should. `qwen3:1.7b` repaired the function at the first attempt: the check was green and the change was approved. Now look at the diff it proposed:
+
+```diff
+-"""Tally: split an amount between people, in whole cents."""
+-
+-
+ def split_cents(total, people):
+-    """Return one share per person. The shares must add up to `total`."""
+-    return [total // people] * people
++    if people == 0:
++        raise ValueError("0 people must be a ValueError")
++    per_person = total // people
++    remainder = total % people
++    return [per_person + 1 if i < remainder else per_person for i in range(people)]
+```
+
+The arithmetic is right. **Both docstrings are gone**, and no test noticed. This is what the approval step is for: the check answers "does it work?", and only a reader sees "what else did it change?".
+
 
 **More about the library:** the course AI Engineering has a whole module on [LangChain, LangGraph, MCP and tracing](https://github.com/NirajTarway/ai-engineering/tree/main/e10-frameworks-and-tools), with [LangGraph in depth](https://github.com/NirajTarway/ai-engineering/tree/main/e10-frameworks-and-tools/04-workflows-with-langgraph) and [framework or plain code?](https://github.com/NirajTarway/ai-engineering/tree/main/e10-frameworks-and-tools/09-framework-or-plain-code).
 
@@ -102,3 +120,7 @@ Checked on 2026-12-26 (links opened and returned a page).
 Previous: [M07-07 Human approval checkpoints](../07-human-approval-checkpoints/README.md) · Module: [M07](../README.md) · Next: [M08-01 Security](../../m08-risk/01-security-and-prompt-injection/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M07](../../study/interview/m07.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

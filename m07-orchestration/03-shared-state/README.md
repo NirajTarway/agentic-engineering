@@ -98,3 +98,7 @@ Many tools summarise ("compact") a long session automatically. That helps one lo
 Previous: [M07-02 Sub-agents and leader/worker patterns](../02-sub-agents-and-leader-worker/README.md) · Module: [M07](../README.md) · Next: [M07-04 Tools and MCP in practice](../04-tools-and-mcp-in-practice/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M07](../../study/interview/m07.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

@@ -1,0 +1,72 @@
+[
+ {
+  "lesson": "M03-01",
+  "question": "Your team asks which agentic editor to buy. How do you compare them?",
+  "tests": "Do you test with your own work and rules?",
+  "strong": [
+   "Two or three real tasks from your project, the same for each tool.",
+   "Measure: is the result accepted, how much rework, how long, what cost.",
+   "Permissions: can you set what it may read, change and run?",
+   "What leaves the computer, and under which terms?",
+   "How hard is it to change the tool later? Keep instructions in neutral files."
+  ],
+  "weak": "\"The one with the best model.\" The model behind it may change next month.",
+  "follow": "How would you keep the comparison fair if you already know one tool?"
+ },
+ {
+  "lesson": "M03-01",
+  "question": "You open an unknown project and start an agent for the first time. Which permissions do you give it?",
+  "tests": "Do you start strict, with reasons to loosen?",
+  "strong": [
+   "Reading and explaining first, with no changes.",
+   "Check its explanation in the code before you trust it.",
+   "Changes only on a branch, commands only after a question.",
+   "Allow what is harmless and frequent, such as the tests.",
+   "Never: keys, pushing, deleting outside the project."
+  ],
+  "weak": "\"Everything, otherwise it keeps asking.\" The questions are how you learn what it does.",
+  "follow": "After a week you allow more. Which one first, and why?"
+ },
+ {
+  "lesson": "M03-02",
+  "question": "Two versions of a feature pass the examples you know. One was typed quickly by prompt, one had criteria and a plan. How do you show the difference?",
+  "tests": "Do you look beyond the examples you have seen?",
+  "strong": [
+   "Criteria written before the work, including the edges.",
+   "Tests that the agent has never seen.",
+   "Compare how sure you are, and why, not only whether it runs.",
+   "Count the time for repairs, too.",
+   "Admit it if the quick one is good enough for this purpose."
+  ],
+  "weak": "\"The engineered one is always better.\" For a script used once, it is only slower.",
+  "follow": "For which task would you choose the quick way today?"
+ },
+ {
+  "lesson": "M03-02",
+  "question": "How do you test an agent's work if you wrote the tests together with the agent?",
+  "tests": "Do you see the danger of shared mistakes?",
+  "strong": [
+   "If it misunderstood the task, code and tests are wrong in the same way.",
+   "Take the expected values from the spec, by hand.",
+   "Keep a few cases for yourself, and run them at the end.",
+   "Let a fresh session write tests from the spec alone.",
+   "Try it out as a user."
+  ],
+  "weak": "\"Many tests are enough.\" A hundred tests of the wrong idea are all green.",
+  "follow": "What do you do if your hidden case fails?"
+ },
+ {
+  "lesson": "M03-03",
+  "question": "The agent changed 14 files. You like 11 of them. Its summary sounds perfect. What do you do?",
+  "tests": "Can you work with git as a safety net?",
+  "strong": [
+   "Commit or note the state, so that nothing can get lost.",
+   "Run the tests, and read the diff rather than the summary.",
+   "Keep the 11 and undo the 3, file by file or in parts.",
+   "Run the tests again: the 11 may need one of the 3.",
+   "Then small commits with clear messages."
+  ],
+  "weak": "\"Start again, it is quicker.\" You throw away 11 good files and may get 14 new surprises.",
+  "follow": "Which git command can destroy your work without a way back?"
+ }
+]

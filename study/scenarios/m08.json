@@ -1,0 +1,86 @@
+[
+ {
+  "lesson": "M08-01",
+  "question": "Your agent reads issues from a public repository and has access to your files and the network. What worries you?",
+  "tests": "Do you recognise the dangerous combination?",
+  "strong": [
+   "Outside text, private data, and a way out: together they make a leak possible.",
+   "An issue can contain instructions that the agent follows.",
+   "Remove one of the three: no network, no private data, or no outside text.",
+   "No prompt closes this hole.",
+   "Test it with a harmless attack of your own."
+  ],
+  "weak": "\"The model recognises attacks by now.\" Most of them. The attacker needs one.",
+  "follow": "Which of the three would you remove for a documentation agent?"
+ },
+ {
+  "lesson": "M08-02",
+  "question": "Your team's agent bill has doubled. How do you find the reason?",
+  "tests": "Do you know what drives cost?",
+  "strong": [
+   "Cost per finished task, not per month in total.",
+   "Long sessions: the whole history is sent again with each step.",
+   "Loops and repeated attempts without a limit.",
+   "Large files and logs in the context.",
+   "The strongest model for simple work."
+  ],
+  "weak": "\"We set a limit per person.\" It stops the bill, and the useful work, too.",
+  "follow": "Which change would you make first, and what do you expect from it?"
+ },
+ {
+  "lesson": "M08-03",
+  "question": "The agent used a function that looks right and does not exist in this version. How do you prevent such things?",
+  "tests": "Do you know typical faults of generated code?",
+  "strong": [
+   "Run it: tests, types and an import find most of them.",
+   "Give it the documentation for your version, and the lock file.",
+   "Check new packages: does it exist, who is behind it, is the name spelt right?",
+   "Watch for old habits: code in the style of years ago.",
+   "A short list of the mistakes your project has really seen."
+  ],
+  "weak": "\"Newer models do not do that any more.\" Less often, which is why you no longer look.",
+  "follow": "Why is a made-up package name more dangerous than a made-up function?"
+ },
+ {
+  "lesson": "M08-04",
+  "question": "Nobody in the team can explain a module that an agent wrote four months ago. Is this a problem if it works?",
+  "tests": "Do you see the debt in understanding?",
+  "strong": [
+   "It works until it must change, or fails at night.",
+   "Decide by importance: some modules must be understood, some can be replaced.",
+   "Have it explained, and check the explanation with small experiments.",
+   "Write down why it is as it is.",
+   "From now on: no merge without one person who can explain it."
+  ],
+  "weak": "\"The agent can always explain it.\" It explains what the code does, not why somebody wanted it.",
+  "follow": "How would you find out which modules nobody understands?"
+ },
+ {
+  "lesson": "M08-05",
+  "question": "You notice that you can hardly write code without help any more. Does it matter, and what do you do?",
+  "tests": "Are you honest about your own skills?",
+  "strong": [
+   "It matters where you must judge: you cannot review what you do not understand.",
+   "Choose what you want to keep, and what you may forget.",
+   "Regular practice without help, for example an hour a week.",
+   "First think, then ask; predict what the answer will be.",
+   "Let it explain, and explain it back in your own words."
+  ],
+  "weak": "\"Nobody needs that any more, like assembler.\" Perhaps, but today you still sign for it.",
+  "follow": "Which skill would you notice first if it were gone?"
+ },
+ {
+  "lesson": "M08-06",
+  "question": "Write the rules for agents in a team of twelve. What is on the one page?",
+  "tests": "Can you set rules that people follow?",
+  "strong": [
+   "What data may go to which tool.",
+   "What always needs a person: release, dependencies, rights, customer data.",
+   "The same checks for all code, whoever wrote it.",
+   "Who answers for a change: the person who merges it.",
+   "How a rule is changed, and when the page is looked at again."
+  ],
+  "weak": "\"Everybody uses it responsibly.\" Twelve people have twelve ideas of what that is.",
+  "follow": "Somebody breaks a rule for a good reason. What happens?"
+ }
+]

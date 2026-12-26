@@ -142,3 +142,7 @@ Agents trained on old code still write these. Recognise them and ask for the mod
 **See also:** If you are new to programming, AI Odyssey [Python basics](https://github.com/NirajTarway/ai-odyssey/tree/main/00-foundations/00-python/02-python-basics) and [functions, modules, errors and files](https://github.com/NirajTarway/ai-odyssey/tree/main/00-foundations/00-python/03-functions-modules-errors-files) cover the first steps more gently.
 
 Previous: [M01 Modern Python](../README.md) · Next: [M01-02 Environments and dependencies](../02-environments-and-dependencies/README.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M01](../../study/interview/m01.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

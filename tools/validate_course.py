@@ -80,14 +80,31 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 
     list(pool.map(check_lesson, lessons))
 
 # relative links
-link = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(#[^)]*)?\)")
+
+
+def anchors(md):
+    """The #names GitHub gives to the headings of a file."""
+    text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8", errors="replace"), flags=re.S)
+    names = set(re.findall(r"<a (?:id|name)=\"([^\"]+)\"", text))
+    for h in re.findall(r"^#{1,6} +(.+?) *$", text, re.M):
+        h = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", h).lower()
+        name = re.sub(r"[^\w\- ]", "", h).replace(" ", "-")
+        n = 0
+        while (name if n == 0 else f"{name}-{n}") in names:
+            n += 1
+        names.add(name if n == 0 else f"{name}-{n}")
+    return names
+
+
+link = re.compile(r"\[[^\]]*\]\(([^)#\s]*)(#[^)\s]*)?\)")
 for md in ROOT.rglob("*.md"):
-    if any(p in (".git", "work", ".venv", ".pytest_cache") for p in md.parts): continue
+    if any(p in (".git", "work", ".venv", ".pytest_cache") for p in md.parts) or md.parts[-3:-1] == ("study", "src"): continue  # src: links fit the built page
     text = re.sub(r"```.*?```|`[^`\n]*`", "", md.read_text(encoding="utf-8", errors="replace"), flags=re.S)  # code is not links
-    for t in link.findall(text):
-        t = t[0]
-        if re.match(r"[a-z]+:", t) or t.startswith("mailto"): continue
-        if not (md.parent / t).exists(): fail(f"broken link {md.relative_to(ROOT)} -> {t}")
+    for t, name in link.findall(text):
+        if re.match(r"[a-z]+:", t): continue
+        goal = md.parent / t if t else md
+        if not goal.exists(): fail(f"broken link {md.relative_to(ROOT)} -> {t}")
+        elif name and goal.suffix == ".md" and name[1:] not in anchors(goal): fail(f"no such heading {md.relative_to(ROOT)} -> {t}{name}")
 
 # secrets
 pat = re.compile(r"(sk-[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{12,}|ghp_[A-Za-z0-9]{20,}|BEGIN (RSA|OPENSSH|PRIVATE))")

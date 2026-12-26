@@ -99,3 +99,7 @@ Splitting by *role* (write, then review) is cheap and often worthwhile because t
 Previous: [M06-08 Evaluating your agent setup](../../m06-harnesses-loops/08-evaluating-your-agent-setup/README.md) · Module: [M07](../README.md) · Next: [M07-02 Sub-agents and leader/worker patterns](../02-sub-agents-and-leader-worker/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M07](../../study/interview/m07.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

@@ -78,3 +78,7 @@ Nothing is tool-specific. Some tools offer "explain" or "learning" modes that gu
 Previous: [M08-04 Understanding code you didn't write](../04-understanding-code/README.md) · Module: [M08](../README.md) · Next: [M08-06 Teams and governance](../06-teams-and-governance/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M08](../../study/interview/m08.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

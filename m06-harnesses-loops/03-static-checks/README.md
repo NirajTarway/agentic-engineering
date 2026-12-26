@@ -89,3 +89,7 @@ They know nothing about your intent: a function that returns the wrong `int` is 
 Previous: [M06-02 Agentic manual testing](../02-agentic-manual-testing/README.md) · Module: [M06](../README.md) · Next: [M06-04 Sandboxes, permissions and secrets](../04-sandboxes-and-permissions/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M06](../../study/interview/m06.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

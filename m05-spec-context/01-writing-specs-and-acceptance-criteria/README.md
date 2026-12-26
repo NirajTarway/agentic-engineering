@@ -137,3 +137,7 @@ Finding the fewest payments is a hard problem in general (it is related to split
 Previous: [M04-04 The engineer's job](../../m04-introduction/04-the-engineers-job/README.md) · Module: [M05](../README.md) · Next: [M05-02 Breaking work into small, scoped tasks](../02-small-scoped-tasks/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M05](../../study/interview/m05.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

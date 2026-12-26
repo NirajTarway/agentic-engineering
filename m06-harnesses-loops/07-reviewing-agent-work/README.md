@@ -94,3 +94,7 @@ When agents produce more code than you can read line by line, you move up a leve
 Previous: [M06-06 Loops and stop conditions](../06-loops-and-stop-conditions/README.md) · Module: [M06](../README.md) · Next: [M06-08 Evaluating your agent setup](../08-evaluating-your-agent-setup/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M06](../../study/interview/m06.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

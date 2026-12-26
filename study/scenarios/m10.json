@@ -1,0 +1,72 @@
+[
+ {
+  "lesson": "M10-01",
+  "question": "How far may an agent go in a deployment?",
+  "tests": "Do you separate writing the way from walking it?",
+  "strong": [
+   "It may write the script, test it on a copy and propose repairs.",
+   "It does not hold the keys to production.",
+   "The script checks a new version before it switches.",
+   "A person starts it, or a pipeline with clear rules.",
+   "Everything is recorded, also failed attempts."
+  ],
+  "weak": "\"It deploys, and we get a message.\" The message comes after the damage.",
+  "follow": "Your script says \"healthy\". What exactly did it check?"
+ },
+ {
+  "lesson": "M10-02",
+  "question": "A release must be undone, but the database was changed. What now, and what should have been done?",
+  "tests": "Do you know steps that keep a way back?",
+  "strong": [
+   "First check whether the old version still runs with the new database.",
+   "Better: change in steps, add first, switch over, remove much later.",
+   "In between, old and new versions must both work.",
+   "Dropping a column is the point of no return: with a waiting time and a tested backup.",
+   "Practise the way back before you need it."
+  ],
+  "weak": "\"We restore the backup.\" And the orders since this morning?",
+  "follow": "How do you check an agent's migration for this?"
+ },
+ {
+  "lesson": "M10-03",
+  "question": "What does code need, so that a stranger can repair it at night?",
+  "tests": "Do you write for operation?",
+  "strong": [
+   "Logs that say what happened, with an id, and no secrets.",
+   "Errors with the reason and the next step.",
+   "A health answer that really tests the important parts.",
+   "A short page: how to start, stop, go back, and whom to call.",
+   "Settings in one place, checked at the start."
+  ],
+  "weak": "\"Clean code explains itself.\" Not at three o'clock, with a customer on the phone.",
+  "follow": "How would you test this page?"
+ },
+ {
+  "lesson": "M10-04",
+  "question": "Would you put an agent on call?",
+  "tests": "Do you see use and limits?",
+  "strong": [
+   "Yes, as a helper: collect signs, compare, suggest.",
+   "Actions only from a short list: harmless, reversible, limited in number.",
+   "It must be able to say \"I do not know\" and call a person.",
+   "Logs can carry instructions from attackers.",
+   "Test it with old incidents before the first real one."
+  ],
+  "weak": "\"It is awake all night, so yes.\" So is a smoke detector, and it may not use the fire hose.",
+  "follow": "How many correct suggestions would you want to see before it may restart a service?"
+ },
+ {
+  "lesson": "M10-05",
+  "question": "Your dependencies are two years old. How do you update them with agents?",
+  "tests": "Do you see upkeep as steady, small work?",
+  "strong": [
+   "First tests that would notice a fault.",
+   "One package or one group at a time, security holes first.",
+   "The agent reads the changes and adapts the code; you read the diff.",
+   "Large jumps in steps, each with a release.",
+   "Then keep it up: a little every month."
+  ],
+  "weak": "\"All at once, then it is done.\" And if something breaks, which of the 80 was it?",
+  "follow": "Which package would you rather remove than update?"
+ }
+]

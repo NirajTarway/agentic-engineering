@@ -124,3 +124,7 @@ Give each person the rounded-down exact share, then hand out the leftover cents 
 Previous: [M03-01 Choosing and setting up an agentic editor](../01-choosing-an-agentic-editor/README.md) · Module: [M03](../README.md) · Next: [M03-03 Git as your safety net](../03-git-as-your-safety-net/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M03](../../study/interview/m03.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

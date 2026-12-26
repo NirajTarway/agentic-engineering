@@ -107,3 +107,7 @@ If an agent can edit `.github/workflows/` and the tests, it can weaken the gate 
 Previous: [M06-04 Sandboxes, permissions and secrets](../04-sandboxes-and-permissions/README.md) · Module: [M06](../README.md) · Next: [M06-06 Loops and stop conditions](../06-loops-and-stop-conditions/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M06](../../study/interview/m06.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

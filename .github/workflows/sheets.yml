@@ -1,0 +1,49 @@
+name: sheets
+# Prints study/sheets/*.html to PDF. A tag "sheets-..." also publishes them as a release,
+# which the learning map links to: git tag sheets-2026-12-26 && git push origin sheets-2026-12-26
+on:
+  push:
+    branches: [main]
+    paths: ["study/sheets/**", ".github/workflows/sheets.yml"]
+    tags: ["sheets-*"]
+permissions:
+  contents: read
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils fonts-liberation
+      - name: Print, and refuse more than two pages
+        run: |
+          mkdir pdf
+          for f in study/sheets/*.html; do
+            name=$(basename "$f" .html)
+            google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf="pdf/$name.pdf" "file://$PWD/$f"
+            pages=$(pdfinfo "pdf/$name.pdf" | awk '/^Pages/ {print $2}')
+            echo "$name: $pages page(s)"
+            test "$pages" -le 2 || { echo "::error::$name has $pages pages"; exit 1; }
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sheets
+          path: pdf
+  release:
+    if: startsWith(github.ref, 'refs/tags/sheets-')
+    needs: print
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: sheets
+          path: pdf
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" pdf/*.pdf --latest --title "Revision sheets ($GITHUB_REF_NAME)" \
+            --notes "One or two printable pages per module. Made from study/sheets by .github/workflows/sheets.yml."

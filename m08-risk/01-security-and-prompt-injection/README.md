@@ -85,3 +85,7 @@ Hana's task is to explain a CSV importer. Her agent has read access only and wri
 Previous: [M07-08 Your own agent workflow](../../m07-orchestration/08-your-own-agent-workflow/README.md) · Module: [M08](../README.md) · Next: [M08-02 Cost](../02-cost/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M08](../../study/interview/m08.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

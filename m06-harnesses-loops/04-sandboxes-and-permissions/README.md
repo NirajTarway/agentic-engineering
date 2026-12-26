@@ -99,3 +99,7 @@ Models usually refuse obviously bad requests, but "usually" is not a design. Inj
 Previous: [M06-03 Static checks](../03-static-checks/README.md) · Module: [M06](../README.md) · Next: [M06-05 CI gates](../05-ci-gates/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M06](../../study/interview/m06.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

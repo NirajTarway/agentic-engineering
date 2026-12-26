@@ -107,3 +107,7 @@ A leader agent can write briefs and launch workers for you, which saves typing b
 Previous: [M07-01 When one agent isn't enough](../01-when-one-agent-isnt-enough/README.md) · Module: [M07](../README.md) · Next: [M07-03 Shared state](../03-shared-state/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M07](../../study/interview/m07.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

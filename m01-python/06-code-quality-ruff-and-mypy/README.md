@@ -133,3 +133,7 @@ Ignore a rule when it is **wrong for your code** and you can say why in one sent
 **See also:** [M06-03 Static checks](../../m06-harnesses-loops/03-static-checks/README.md) puts these tools in one command that an agent runs in a loop.
 
 Previous: [M01-05 Testing with pytest](../05-testing-with-pytest/README.md) · Module: [M01](../README.md) · Next: [M01-07 Git and GitHub for projects](../07-git-and-github-for-projects/README.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M01](../../study/interview/m01.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

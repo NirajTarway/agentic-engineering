@@ -83,3 +83,7 @@ Nothing here is tool-specific. Whether your tool exports session transcripts, an
 Previous: [M08-05 Keeping your own skills sharp](../05-skills-sharp/README.md) · Module: [M08](../README.md) · Next: [M09-01 Case study: AI Odyssey](../../m09-practice/01-case-study-ai-odyssey/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M08](../../study/interview/m08.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

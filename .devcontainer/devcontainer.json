@@ -1,0 +1,8 @@
+{
+  "name": "Agentic Engineering",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python"] }
+  },
+  "postCreateCommand": "pip install --user pytest ruff mypy build hypothesis uv"
+}

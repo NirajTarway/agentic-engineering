@@ -122,3 +122,7 @@ The sdist contains what the build backend decides: the package sources, `pyproje
 - [Choose a licence: MIT](https://choosealicense.com/licenses/mit/) (the text to copy for the lab).
 
 Previous: [M01-07 Git and GitHub for projects](../07-git-and-github-for-projects/README.md) · Module: [M01](../README.md) · Next: [M01-09 Start a project the agentic way](../09-start-a-project-the-agentic-way/README.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M01](../../study/interview/m01.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

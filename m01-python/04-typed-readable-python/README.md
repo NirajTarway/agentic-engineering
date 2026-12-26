@@ -121,3 +121,7 @@ Python's typing is *gradual*: unannotated code is treated as "anything goes" (`A
 - [`pathlib`](https://docs.python.org/3/library/pathlib.html) (Python documentation).
 
 Previous: [M01-03 A modern project](../03-a-modern-project/README.md) · Module: [M01](../README.md) · Next: [M01-05 Testing with pytest](../05-testing-with-pytest/README.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M01](../../study/interview/m01.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

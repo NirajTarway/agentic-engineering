@@ -141,3 +141,7 @@ For a one-line fix in code the agent can see in full, with a failing test, a pla
 Previous: [M05-04 Context engineering](../04-context-engineering/README.md) · Module: [M05](../README.md) · Next: [M05-06 Reusable know-how](../06-reusable-know-how/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M05](../../study/interview/m05.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

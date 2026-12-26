@@ -100,3 +100,7 @@ Test-first needs a spec you can state precisely. For fuzzy work (a UI, an explor
 Previous: [M05-06 Reusable know-how](../../m05-spec-context/06-reusable-know-how/README.md) · Module: [M06](../README.md) · Next: [M06-02 Agentic manual testing](../02-agentic-manual-testing/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M06](../../study/interview/m06.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

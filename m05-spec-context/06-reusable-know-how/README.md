@@ -139,3 +139,7 @@ Hooks run on every matching event, so they suit cheap, deterministic checks. For
 Previous: [M05-05 Plan before you build](../05-plan-before-you-build/README.md) · Module: [M05](../README.md) · Next: [M06-01 Tests as the definition of done](../../m06-harnesses-loops/01-tests-as-definition-of-done/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M05](../../study/interview/m05.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

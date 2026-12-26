@@ -23,6 +23,15 @@ jobs:
       - run: python tools/build_practice.py --check
       - run: node practice/test_formulas.mjs
       - run: python tools/odyssey_links.py --check
+      - run: python tools/build_study.py --check
+      - run: node study/src/test_cards.mjs
+  codespace:  # .devcontainer must build, and a lab must run in it
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: npx --yes @devcontainers/cli up --workspace-folder .
+      - run: npx --yes @devcontainers/cli exec --workspace-folder . bash -c 'python facilitator/readiness.py; git config --global user.name ci; git config --global user.email ci@example.invalid; git config --global init.defaultBranch main; python tools/validate_course.py'
   solutions:
     runs-on: ubuntu-latest
     timeout-minutes: 20

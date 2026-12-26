@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards: @@COURSE@@</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2939;--soft:#475467;--line:#d0d5dd;--main:#0b4a6f;--on:#fff;--focus:#e0641f}
+@media(prefers-color-scheme:dark){:root{--bg:#101828;--card:#1d2939;--ink:#f2f4f7;--soft:#c3cad5;--line:#475467;--main:#84caff;--on:#101828;--focus:#f58a55}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:1.5em;margin:.2em 0}p{margin:.5em 0}.small{color:var(--soft);font-size:.9em}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 13px;min-height:40px}
+button[aria-pressed=true],button.main{background:var(--main);color:var(--on);border-color:var(--main)}button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;min-height:200px}
+#q{font-size:1.2em;font-weight:600;margin:.4em 0 .8em}code{background:var(--bg);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
+#a{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}li{margin:.35em 0}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:.88em}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Flashcards: @@COURSE@@</h1>
+<p>Say the answer <strong>aloud</strong>, then look. A card that you know comes back after a day, a week and a month. Nothing is sent anywhere: your progress stays in this browser.</p>
+<nav id="kinds" aria-label="Kind of question"></nav>
+<nav id="mods" aria-label="Module"></nav>
+<div id="card" aria-live="polite"></div>
+<p class="small">Keys: Space or Enter shows the answer; 1 = again, 2 = I knew it.</p>
+<p><button id="reset">Forget my progress</button></p>
+</main>
+<script>
+@@LOGIC@@
+</script>
+<script>
+const CARDS = @@CARDS@@;
+const $ = (q) => document.querySelector(q), KEY = "@@KEY@@";
+let states = {}, kind = "all", mod = "all", now = null, open = false;
+try { states = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { states = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(states)); } catch (e) { /* private window */ } };
+const chosen = () => CARDS.filter((c) => (kind === "all" || c.kind === kind) && (mod === "all" || c.m === mod));
+const KINDS = [["all", "All"], ["situation", "Interview situations"], ["recall", "Quick recall"]];
+function filters() {
+  $("#kinds").innerHTML = KINDS.map(([k, t]) => `<button data-kind="${k}" aria-pressed="${k === kind}">${t}</button>`).join("");
+  $("#mods").innerHTML = ["all", ...new Set(CARDS.map((c) => c.m))].map((m) => `<button data-mod="${m}" aria-pressed="${m === mod}">${m === "all" ? "All modules" : m}</button>`).join("");
+}
+function next() {
+  const q = queue(chosen(), states, Date.now());
+  const pool = q.length > 1 ? q.filter((c) => c !== now) : q;
+  const again = pool.filter((c) => states[c.id]);
+  // mostly what you forgot, mixed with new cards; new ones in random order
+  const from = again.length && (Math.random() < 0.5 || again.length === pool.length) ? again : pool.filter((c) => !states[c.id]);
+  now = from.length ? from[Math.floor(Math.random() * from.length)] : null;
+  open = false;
+  show();
+}
+function show() {
+  const all = chosen(), due = queue(all, states, Date.now()).length, known = all.filter((c) => states[c.id] && states[c.id].level > 0).length;
+  const count = `<span>${due} to do now · ${known} of ${all.length} known</span>`;
+  if (!now) {
+    $("#card").innerHTML = `<div class="meta">${count}</div><p id="q">Done for today.</p><p>These cards come back when it is time. Choose another module, or build something.</p>`;
+    return;
+  }
+  $("#card").innerHTML = `<div class="meta"><span>${now.lesson}</span>${count}</div><p id="q">${now.q}</p>` + (now.tests ? `<p class="small">They want to know: ${now.tests}</p>` : "")
+    + (open ? `<div id="a">${now.a}</div><nav><button id="again">1 Again</button><button id="knew" class="main">2 I knew it</button></nav>` : `<button id="look" class="main">Show the answer</button>`);
+  const f = $(open ? "#knew" : "#look");
+  if (f && document.activeElement !== document.body) f.focus({ preventScroll: true });
+}
+function rate(knew) { states[now.id] = answer(states[now.id], knew, Date.now()); save(); next(); }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.kind) { kind = b.dataset.kind; filters(); next(); }
+  else if (b.dataset.mod) { mod = b.dataset.mod; filters(); next(); }
+  else if (b.id === "look") { open = true; show(); }
+  else if (b.id === "again") rate(false);
+  else if (b.id === "knew") rate(true);
+  else if (b.id === "reset" && confirm("Forget which cards you know?")) { states = {}; save(); next(); }
+});
+document.addEventListener("keydown", (e) => {
+  if (!now || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!open && (e.key === " " || e.key === "Enter") && !(document.activeElement && document.activeElement.tagName === "BUTTON")) { open = true; show(); e.preventDefault(); }
+  else if (open && e.key === "1") rate(false);
+  else if (open && e.key === "2") rate(true);
+});
+filters();
+next();
+</script></body></html>

@@ -143,3 +143,7 @@ The model produces text one piece at a time, choosing among likely next pieces. 
 Previous: [M04-02 The agentic SDLC](../02-the-agentic-sdlc/README.md) · Module: [M04](../README.md) · Next: [M04-04 The engineer's job](../04-the-engineers-job/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M04](../../study/interview/m04.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

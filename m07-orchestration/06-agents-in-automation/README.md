@@ -97,3 +97,7 @@ Some jobs do write: fixing lint, bumping a version. Keep them safe by letting th
 Previous: [M07-05 Parallel agents](../05-parallel-agents-worktrees/README.md) · Module: [M07](../README.md) · Next: [M07-07 Human approval checkpoints](../07-human-approval-checkpoints/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M07](../../study/interview/m07.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

@@ -104,3 +104,7 @@ Mechanical checks are cheap, so it is tempting to keep adding them: a CI file, a
 **See also:** [M05-03 Repo instruction files](../../m05-spec-context/03-repo-instruction-files/README.md) goes deeper on writing and testing `AGENTS.md`.
 
 Previous: [M01-08 Packaging and distribution](../08-packaging-and-distribution/README.md) · Module: [M01](../README.md) · Next: [M02 Concept Handbook](../../m02-handbook/README.md)
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M01](../../study/interview/m01.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

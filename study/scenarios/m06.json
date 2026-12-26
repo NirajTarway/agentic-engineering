@@ -1,0 +1,100 @@
+[
+ {
+  "lesson": "M06-01",
+  "question": "How do you tell an agent that it is done?",
+  "tests": "Do you know tests as the definition of done?",
+  "strong": [
+   "Tests that fail before the work and pass after it.",
+   "Written or checked by you, and out of the agent's reach.",
+   "All checks with one command; its output is the evidence.",
+   "Also what must not change: old tests stay green.",
+   "Something for the eye if a person will use it."
+  ],
+  "weak": "\"It says so in the summary.\" The summary is written by the one who wants to be done.",
+  "follow": "The agent changes a test so that it passes. How do you notice?"
+ },
+ {
+  "lesson": "M06-03",
+  "question": "Why run a linter and a type checker if the agent writes clean code anyway?",
+  "tests": "Do you see static checks as quick, tireless helpers?",
+  "strong": [
+   "They answer in seconds, for every change, always the same.",
+   "They find what looks right: a wrong name, a forgotten case, an unused result.",
+   "The agent gets the message at once and corrects itself.",
+   "They free the reviewer for the real questions.",
+   "They do not prove that the feature is right."
+  ],
+  "weak": "\"For a uniform style.\" That is the smallest part.",
+  "follow": "How do you deal with a false alarm?"
+ },
+ {
+  "lesson": "M06-04",
+  "question": "Your agent should work through the night without questions. What do you prepare?",
+  "tests": "Do you combine freedom with walls?",
+  "strong": [
+   "A sandbox: its own container or user, only this project, no keys.",
+   "Network closed, or open only for what it needs.",
+   "A branch, no rights to push to the main one.",
+   "Limits for time, steps and money.",
+   "In the morning: a diff, a log and test results, not a finished release."
+  ],
+  "weak": "\"I tell it to be careful.\" At night nobody is there to see whether it is.",
+  "follow": "Which of these walls would you test before going to bed, and how?"
+ },
+ {
+  "lesson": "M06-05",
+  "question": "Which checks block a merge in your team, and which only warn?",
+  "tests": "Can you design a gate that people respect?",
+  "strong": [
+   "Blocking: tests, build, types, secrets, known serious holes. Quick and reliable.",
+   "Warning: style, opinions of an AI reviewer, coverage that falls a little.",
+   "A check that fails at random is repaired or removed.",
+   "Nobody can switch it off alone, including the agent.",
+   "It takes minutes, not an hour."
+  ],
+  "weak": "\"Everything blocks, for the best quality.\" After two weeks people look for ways around it.",
+  "follow": "How do you prove that the gate works?"
+ },
+ {
+  "lesson": "M06-06",
+  "question": "An agent has been trying to repair the same test for 40 minutes. What should have happened, and what do you do now?",
+  "tests": "Do you know stop rules?",
+  "strong": [
+   "A limit: after three failed attempts, or when the same error comes back, it stops.",
+   "It reports what it tried, what it saw, and what it suspects.",
+   "You look at the cause: is the test wrong? Is information missing?",
+   "Go back to the last good state.",
+   "Give it a smaller question, or do it yourself."
+  ],
+  "weak": "\"Let it go on, it is nearly there.\" It has been nearly there for 30 minutes.",
+  "follow": "How do you write this stop rule so that it really holds?"
+ },
+ {
+  "lesson": "M06-07",
+  "question": "You have 20 minutes to review an agent's change of 600 lines. How do you do it?",
+  "tests": "Can you review by risk?",
+  "strong": [
+   "First: does it do what was asked, and nothing else?",
+   "Then the dangerous places: rights, money, data, deletions, new packages.",
+   "The tests: would they notice a mistake?",
+   "Try one edge case by hand.",
+   "If it does not fit into 20 minutes: send it back and ask for smaller pieces."
+  ],
+  "weak": "\"I skim it, the tests are green.\" You sign for the lines that you skipped.",
+  "follow": "What do you say to the person who sent it to you?"
+ },
+ {
+  "lesson": "M06-08",
+  "question": "You changed your agent instructions. How do you know whether it helped?",
+  "tests": "Do you measure your own setup?",
+  "strong": [
+   "A few typical tasks with a check that says pass or fail.",
+   "Before and after, several runs each, from the same starting point.",
+   "Count accepted results, rework, time and cost.",
+   "Change one thing at a time.",
+   "With few runs, only believe large differences."
+  ],
+  "weak": "\"It feels better.\" After an evening of work on it, it always does.",
+  "follow": "Which tasks would you choose as your test set?"
+ }
+]

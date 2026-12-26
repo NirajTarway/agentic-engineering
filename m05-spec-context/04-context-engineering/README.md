@@ -126,3 +126,7 @@ Often yes. A good agent can search the repo, and for some tasks "no context" wor
 Previous: [M05-03 Repo instruction files](../03-repo-instruction-files/README.md) · Module: [M05](../README.md) · Next: [M05-05 Plan before you build](../05-plan-before-you-build/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M05](../../study/interview/m05.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

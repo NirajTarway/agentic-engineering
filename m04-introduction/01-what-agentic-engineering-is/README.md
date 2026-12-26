@@ -118,3 +118,7 @@ Checked on **2026-12-23** (the pages were read for this lesson; they are living 
 Previous: [M03-03 Git as your safety net](../../m03-setup/03-git-as-your-safety-net/README.md) · Module: [M04](../README.md) · Next: [M04-02 The agentic SDLC](../02-the-agentic-sdlc/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M04](../../study/interview/m04.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

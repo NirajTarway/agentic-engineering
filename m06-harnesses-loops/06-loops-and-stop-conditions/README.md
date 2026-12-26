@@ -101,3 +101,7 @@ A strong evaluator is hard to game: tests the agent never saw (held-out), proper
 Previous: [M06-05 CI gates](../05-ci-gates/README.md) · Module: [M06](../README.md) · Next: [M06-07 Reviewing an agent's work](../07-reviewing-agent-work/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M06](../../study/interview/m06.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->

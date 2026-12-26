@@ -82,3 +82,7 @@ Hana adds a small `stats` command three ways. Her prediction: the long session c
 Previous: [M08-01 Security](../01-security-and-prompt-injection/README.md) · Module: [M08](../README.md) · Next: [M08-03 Quality risks](../03-quality-risks/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).
+
+<!-- practise: made by tools/build_study.py -->
+**Say it aloud:** [interview questions for M08](../../study/interview/m08.md) · **Repeat:** after a day, a week and a month ([how](../../study/README.md))
+<!-- end practise -->
