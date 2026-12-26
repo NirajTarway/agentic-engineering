@@ -17,6 +17,9 @@ Do the same case study for a project you know (your own repository). Which phase
 ## Exercise 5 (hard): critique the case study
 List three things a sceptical reader could say about this case study (selection bias, a single project, no control group, the author reporting on their own work). For each, say what evidence would answer it.
 
+## Exercise 6 (medium): a report about yourself
+Take your last working session with an agent. Write down three mistakes, yours or the agent's: what went wrong, who or what noticed it, what changed. If nothing changed, change something now.
+
 ## Self-check
 1. What practice does a Co-Authored-By trailer serve?
 2. Why test in two environments?

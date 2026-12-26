@@ -11,6 +11,21 @@
 
 **The portable starter kit.** A `prompts/` folder with two or three prompts you have actually used and improved (review, write tests for this function, explain this module). An `EXAMPLES/` folder with small, passing examples of your project's patterns. A tiny pre-commit hook that runs the formatter and tests. All three are plain files in the repository, so they work with any tool and are reviewed like code. Tool-native versions (slash commands, skills, hook settings) are worth adding once the plain versions have proven themselves, and not before.
 
+### The picture
+
+Where does this piece of know-how belong?
+
+```mermaid
+flowchart TD
+  K["We keep explaining this"] --> Q1{"Must it happen every time?"}
+  Q1 -->|yes| H["Hook or CI check"]
+  Q1 -->|no| Q2{"Short and always true?"}
+  Q2 -->|yes| I["Instruction file"]
+  Q2 -->|no| Q3{"Easier shown than told?"}
+  Q3 -->|yes| E["Example in the repository"]
+  Q3 -->|no| S["Skill or saved prompt"]
+```
+
 ## Why it is needed now
 Every session starts from nothing (Chapter 3), and the same lessons get re-taught: how we write tests, how we do migrations, how we word a review. Agents make it cheap to follow a pattern exactly *if* a good example exists, and cheap to repeat a mistake if one does not.
 

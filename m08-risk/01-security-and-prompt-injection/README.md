@@ -9,7 +9,7 @@
 
 ## Why it matters
 
-An agent acts with **your** permissions on **your** machine, and it reads text written by other people. If it can be talked into obeying that text, the author of the text borrows your permissions. For general AI safety, see AI Odyssey M19-07 (AI safety, guardrails and responsible AI; in the [AI Odyssey agents module](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents), exact path not checked); this lesson is about the engineering controls.
+An agent acts with **your** permissions on **your** machine, and it reads text written by other people. If it can be talked into obeying that text, the author of the text borrows your permissions. For general AI safety, see AI Odyssey M19-07 (AI safety, guardrails and responsible AI; in the [AI Odyssey agents module](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)), exact path not checked); this lesson is about the engineering controls.
 
 ## Intuition
 

@@ -15,6 +15,18 @@ Green tests are the start of trust, not the end. Agents write fluent, confident 
 
 A new colleague who never says "I'm not sure" will sometimes invent a colleague's phone number with total confidence. You do not stop asking them for help; you check the numbers that matter before you dial.
 
+### The picture
+
+Four quality risks and the cheapest check for each.
+
+```mermaid
+flowchart LR
+  A["Invented function"] --> A1["Run it; read the real documentation"]
+  B["Silent change"] --> B1["Read the diff; pin behaviour with tests"]
+  C["Look-alike package"] --> C1["Check name, owner and age before installing"]
+  D["Copied code"] --> D1["Ask for the origin and the licence"]
+```
+
 ## Concepts
 
 **Invented APIs.** The agent calls a function, option or constant that does not exist (`csv.QUOTE_SMART`), or exists in another library or version. It fails only when that line runs, so untested paths hide it. *Defence:* run the code, look names up in the official documentation, use type checking and linting (M06-03), and be wary of tests that only check that something exists.

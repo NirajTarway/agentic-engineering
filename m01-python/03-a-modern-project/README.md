@@ -15,6 +15,19 @@ A scattering of scripts works until you want to test it, share it, install it, o
 
 A kitchen with labelled drawers (cutlery here, pans there) lets a stranger cook in it. A kitchen where everything is on the counter works for the person who put it there. `pyproject.toml` is the label on the drawer front: *what this project is, what it needs, what commands it provides, and how to build it*, in one standard file.
 
+### The picture
+
+Tests import the installed package, not the files that happen to lie next to them.
+
+```mermaid
+flowchart LR
+  T["pyproject.toml"] --> I["pip install -e ."]
+  S["src/tally/"] --> I
+  I --> K["Installed package: tally"]
+  X["tests/"] -->|"import tally"| K
+  C["tally on the command line"] --> K
+```
+
 ## Concepts
 
 **`pyproject.toml`.** One file, in [TOML](https://toml.io/) format, at the project root. Its parts:
@@ -110,6 +123,6 @@ An editable install does not copy your code into `site-packages`. It adds a smal
 - [Entry points specification](https://packaging.python.org/en/latest/specifications/entry-points/) (Python Packaging User Guide).
 - [uv: working on projects](https://docs.astral.sh/uv/guides/projects/) (uv documentation; not re-read for this lesson).
 
-**See also:** AI Odyssey [From notebook to project](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/01-notebook-to-project) approaches project layout from a data-science notebook.
+**See also:** AI Odyssey [From notebook to project](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/01-notebook-to-project) ([being written; read this until then](../../WHILE_YOU_WAIT.md#from-notebook-to-project)) approaches project layout from a data-science notebook.
 
 Previous: [M01-02 Environments and dependencies](../02-environments-and-dependencies/README.md) · Module: [M01](../README.md) · Next: [M01-04 Typed, readable Python](../04-typed-readable-python/README.md)

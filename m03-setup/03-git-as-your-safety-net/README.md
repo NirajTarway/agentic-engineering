@@ -15,6 +15,21 @@ An agent can change ten files in a minute. A human can't un-change them from mem
 
 Think of a video game. You save before the boss fight, not after. A commit is a save point. You make one **before** you ask an agent to do something, and one **right after**, so if the boss wins, you load the save.
 
+### The picture
+
+A commit before every agent step turns a mess into one command.
+
+```mermaid
+flowchart LR
+  C["Commit: clean start"] --> A["Agent works"] --> D["Read the diff"]
+  D -->|"good"| K["Commit"]
+  D -->|"partly"| P["Keep some files, restore others"]
+  D -->|"bad"| U["Restore everything"]
+  P --> K
+  K --> A
+  U --> A
+```
+
 ## Concepts
 
 **Branch per task.** One task, one branch (`git switch -c tidy-up`). The main line stays clean, and throwing the whole attempt away is `git switch main` and `git branch -D tidy-up`.

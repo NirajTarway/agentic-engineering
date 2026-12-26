@@ -15,6 +15,17 @@ This course teaches **you**, not the agent. An agent that does all the typing is
 
 A pilot who always flies on autopilot is fine until the autopilot fails. Airlines require manual flying practice for exactly that reason: not because autopilot is bad, but because the moment it fails is the moment the skill is needed.
 
+### The picture
+
+How you use the agent decides whether you learn.
+
+```mermaid
+flowchart TD
+  T["Task"] --> Q{"Do you want to keep this skill?"}
+  Q -->|yes| A["Try it yourself first"] --> B["Ask for an explanation, not a solution"] --> C["Compare and redo from memory"]
+  Q -->|no| D["Delegate, and still review"]
+```
+
 ## Concepts
 
 **What can atrophy.** *Debugging* (forming a hypothesis, narrowing it down, reading a stack trace); *reading unfamiliar code* (M08-04); *design judgement* (choosing structure and trade-offs); and fluency with your language and libraries. It matters most for **juniors**, who are still building these skills and have less experience to fall back on, but it affects everyone.

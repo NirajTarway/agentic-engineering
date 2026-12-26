@@ -32,6 +32,18 @@ Answer these twelve questions **without running anything**, then check [solution
 
 You review a colleague's pull request in a language you half-know. You do not need to *write* it fluently. You need to follow each line, know which lines are risky, and run it to see. Reading is a smaller skill than writing, and it is the one that matters when someone else (or something else) does the typing.
 
+### The picture
+
+How to read a function you did not write: look for the risky spots first, then run it.
+
+```mermaid
+flowchart LR
+  S["Signature: names, types, defaults"] --> R["Risky spots: mutable default, bare except, shared list"]
+  R --> G["Guess what it returns"] --> X["Run it with a small input"]
+  X -->|"guess was right"| N["Next function"]
+  X -->|"surprise"| S
+```
+
 ## Concepts
 
 **Values and types.** Everything has a type: `int`, `float`, `str`, `bool`, `None`, `list`, `tuple`, `dict`, `set`. Types decide what operations work. `"3" + 4` is a `TypeError`, not `7`.

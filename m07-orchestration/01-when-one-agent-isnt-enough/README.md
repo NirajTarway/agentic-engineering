@@ -92,7 +92,7 @@ Splitting by *role* (write, then review) is cheap and often worthwhile because t
 ## Further reading
 
 - Addy Osmani on orchestrating several coding agents and the cost of coordination (the exact article link was not verified for this lesson; search for his writing on agentic engineering)
-- AI Odyssey, multi-agent systems background: [05-llms-ai/19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents)
+- AI Odyssey, multi-agent systems background: [05-llms-ai/19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops))
 
 ## Navigation
 

@@ -15,6 +15,17 @@ Agents make it cheap to start work and easy to forget what the work costs: in to
 
 Think of a meeting where everyone must be re-told the whole history each time someone speaks. A short meeting is fine; a three-hour meeting spends most of its time on recaps. Splitting the work into short meetings with a one-page brief costs less, but writing the briefs costs something too.
 
+### The picture
+
+Every turn sends the whole conversation again. That is where the cost comes from.
+
+```mermaid
+flowchart LR
+  T1["Turn 1: context 1"] --> T2["Turn 2: context 1 and 2"] --> T3["Turn 3: context 1, 2 and 3"] --> TN["Turn n: everything so far"]
+  TN --> S["Total grows with the square of the turns"]
+  S --> C["Shorter sessions, smaller files, fresh start with a hand-off note"]
+```
+
 ## Concepts
 
 **Where cost comes from.**
@@ -66,7 +77,7 @@ Hana adds a small `stats` command three ways. Her prediction: the long session c
 
 ## Navigation
 
-**See also:** AI Odyssey [Using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) explains tokens and API usage if you want the inside view of what you are paying for.
+**See also:** AI Odyssey [Using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) ([being written; read this until then](../../WHILE_YOU_WAIT.md#hosted-apis)) explains tokens and API usage if you want the inside view of what you are paying for.
 
 Previous: [M08-01 Security](../01-security-and-prompt-injection/README.md) · Module: [M08](../README.md) · Next: [M08-03 Quality risks](../03-quality-risks/README.md)
 

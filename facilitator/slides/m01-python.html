@@ -16,14 +16,70 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>The problem we start with</h2><div class="b"><ul><li>An agent hands you a Python project: can you tell in five minutes whether it is healthy, or are you trusting it?</li></ul></div><div class="note"><p>Ten minutes. Ask the group for their own experience of this before showing anything. Do not solve it yet.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>What you will be able to do</h2><div class="b"><ul><li>read the Python an agent writes, and a traceback, without guessing</li><li>create an environment, declare dependencies and install a project with <code>uv</code> (or <code>venv</code> and <code>pip</code>)</li><li>lay out a project with <code>pyproject.toml</code> and the <code>src</code> layout</li><li>write typed, tested code and run ruff and mypy without silencing them</li></ul></div><div class="note"><p>Read the goals aloud, then say which one the lab proves.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>M01-01: Python essentials for reading agent code</h2><div class="b"><ul><li><strong>Idea:</strong> You do not need all of Python; you need to read functions, classes, exceptions and tracebacks well enough to check an agent.</li><li><strong>Watch for:</strong> Chained exceptions (<code>raise ... from</code>) and the <code>float</code> money trap (<code>int(19.99*100)</code> is 1998).</li></ul></div><div class="note"><p>Say: Read the traceback from the bottom: the last line says what, the line above says where. Demonstrate: Run one of the lab's broken scripts and read the traceback aloud, bottom up.</p></div></section>
+<section class="s "><div class="tag">M01-01</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  S["Signature: names, types, defaults"] --&gt; R["Risky spots: mutable default, bare except, shared list"]
+  R --&gt; G["Guess what it returns"] --&gt; X["Run it with a small input"]
+  X --&gt;|"guess was right"| N["Next function"]
+  X --&gt;|"surprise"| S
+</pre></div><div class="note"><p>How to read a function you did not write: look for the risky spots first, then run it.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>M01-02: Environments and dependencies</h2><div class="b"><ul><li><strong>Idea:</strong> A project's dependencies live in its own environment, declared in a file, not in the global Python.</li><li><strong>Watch for:</strong> Activating the venv on Windows (PowerShell policy); forgetting which Python is running.</li></ul></div><div class="note"><p>Say: Show <code>uv venv</code> and <code>uv pip install</code>; say that <code>venv</code> and <code>pip</code> do the same job. Demonstrate: Install the wrong version of a library globally, show the damage, then redo it in a venv.</p></div></section>
+<section class="s "><div class="tag">M01-02</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  P["pyproject.toml: what we need"] --&gt; L["Lock file: exact versions"]
+  L --&gt; E1["Your environment"]
+  L --&gt; E2["Your colleague's environment"]
+  L --&gt; E3["CI"]
+  E1 -.-&gt;|"broken? delete and rebuild"| L
+</pre></div><div class="note"><p>The project file says what you want, the lock file says exactly what you got, and the environment can always be rebuilt.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>M01-03: A modern project: pyproject.toml and the src layout</h2><div class="b"><ul><li><strong>Idea:</strong> One file declares the project; <code>src/</code> stops you importing the working copy by accident.</li><li><strong>Watch for:</strong> Entry point names (<code>tally.cli:main</code>) and forgetting to reinstall after changing them.</li></ul></div><div class="note"><p>Say: Say why the flat layout hides packaging mistakes. Demonstrate: Run the same test from the flat layout with and without the package installed.</p></div></section>
+<section class="s "><div class="tag">M01-03</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  T["pyproject.toml"] --&gt; I["pip install -e ."]
+  S["src/tally/"] --&gt; I
+  I --&gt; K["Installed package: tally"]
+  X["tests/"] --&gt;|"import tally"| K
+  C["tally on the command line"] --&gt; K
+</pre></div><div class="note"><p>Tests import the installed package, not the files that happen to lie next to them.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>M01-04: Typed, readable Python</h2><div class="b"><ul><li><strong>Idea:</strong> Type hints are checked documentation: they let a tool find a class of bugs and let you read an agent's code faster.</li><li><strong>Watch for:</strong> <code>Optional</code>/<code>| None</code> and the instinct to add <code>Any</code> or <code>type: ignore</code> to make errors vanish.</li></ul></div><div class="note"><p>Say: Show one mypy error that a test would not have caught. Demonstrate: Add a hint, run <code>mypy</code>, read the message together.</p></div></section>
+<section class="s "><div class="tag">M01-04</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  A["Function with type hints"] --&gt; B["Type checker reads it, nothing runs"]
+  B --&gt;|"does not fit"| F["Fix now, in seconds"]
+  B --&gt;|"fits"| T["Tests: is the answer right?"]
+  F --&gt; A
+</pre></div><div class="note"><p>Types catch a whole class of mistakes before anything runs.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>M01-05: Testing with pytest</h2><div class="b"><ul><li><strong>Idea:</strong> A suite is only as good as its ability to fail: break the code on purpose.</li><li><strong>Watch for:</strong> Writing tests that repeat the implementation's formula; no <code>pytest.raises</code> test.</li></ul></div><div class="note"><p>Say: Run the learners' suite against a mutant; if it passes, say 'you found a hole'. Demonstrate: Add one <code>parametrize</code> case that kills a surviving mutant.</p></div></section>
+<section class="s "><div class="tag">M01-05</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  A["Arrange: small input"] --&gt; B["Act: call the function"] --&gt; C["Assert: the exact result"]
+  C --&gt; D{"Break the code on purpose: does it fail?"}
+  D --&gt;|yes| E["A useful test"]
+  D --&gt;|no| A
+</pre></div><div class="note"><p>A test has three parts, and it earns trust by failing once.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>M01-06: Code quality: ruff and mypy</h2><div class="b"><ul><li><strong>Idea:</strong> Configure the tools deliberately, fix the cause, and prove your check command can fail.</li><li><strong>Watch for:</strong> <code>--fix</code> changing behaviour; tempting <code># noqa</code>; a <code>checks.py</code> that ignores exit codes.</li></ul></div><div class="note"><p>Say: Contrast 'make the warning go away' with 'fix the problem'. Demonstrate: Plant <code>import os</code> and watch <code>checks.py</code> go red.</p></div></section>
+<section class="s "><div class="tag">M01-06</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  C["One command"] --&gt; F["Format"] --&gt; L["Lint: ruff"] --&gt; T["Types: mypy"] --&gt; P["Tests: pytest"] --&gt; G["Green: ready to review"]
+  L --&gt;|"finding"| X["Fix the cause; silence only with a reason"]
+  T --&gt;|"finding"| X
+  X --&gt; C
+</pre></div><div class="note"><p>Three quick tools before the slow one, all behind one command.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>M01-07: Git and GitHub for projects</h2><div class="b"><ul><li><strong>Idea:</strong> History is permanent: decide what goes in first; a leaked key is rotated, not deleted.</li><li><strong>Watch for:</strong> Thinking the later commit that deletes <code>.env</code> removes it; <code>git add .</code> before <code>git status</code>.</li></ul></div><div class="note"><p>Say: Show <code>git log --all -S</code> finding a 'deleted' secret. Demonstrate: Run <code>reset --soft</code> to the first commit and re-commit in three steps.</p></div></section>
+<section class="s "><div class="tag">M01-07</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  W["Working folder"] --&gt;|"git add"| S["Staged"] --&gt;|"git commit"| H["Local history"] --&gt;|"git push"| R["GitHub"]
+  R --&gt; PR["Pull request and checks"] --&gt; M["main"]
+  K["Secret in a file"] -.-&gt;|"stop here: .gitignore"| W
+</pre></div><div class="note"><p>Where a change lives on its way to others, and where a secret must be stopped.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>M01-08: Packaging and distribution</h2><div class="b"><ul><li><strong>Idea:</strong> Build, then open what you built: success of the build proves little.</li><li><strong>Watch for:</strong> Version in two places; reusing a version number; assuming the sdist contains everything.</li></ul></div><div class="note"><p>Say: Say what a wheel and an sdist are in one sentence each. Demonstrate: List the sdist and show <code>CHANGELOG.md</code> missing until <code>MANIFEST.in</code> has <code>include CHANGELOG.md</code>.</p></div></section>
+<section class="s "><div class="tag">M01-08</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  S["Source"] --&gt; B["Build"] --&gt; W["Wheel: one file"]
+  W --&gt; C["Clean environment: install and try"]
+  C --&gt;|"works"| P["Publish this same file"]
+  C --&gt;|"missing file or dependency"| S
+</pre></div><div class="note"><p>Build once, test the built thing in a clean place, then publish exactly that file.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>M01-09: Start a project the agentic way</h2><div class="b"><ul><li><strong>Idea:</strong> Spec first, scaffold with rules, then check with a script you did not edit.</li><li><strong>Watch for:</strong> Editing the doctor to raise the score; accepting 'done' from the agent; a 20/20 treated as proof of quality.</li></ul></div><div class="note"><p>Say: Show the doctor's 20 items on the messy sample (0/20). Demonstrate: Run the doctor on a learner's scaffold live and read the first three failures.</p></div></section>
+<section class="s "><div class="tag">M01-09</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  A["Repository and environment"] --&gt; B["One check command, seen failing"]
+  B --&gt; C["AGENTS.md: commands and rules"]
+  C --&gt; D["Small spec and first test"]
+  D --&gt; E["Agent writes code"] --&gt; F["You review and commit"]
+  F --&gt; D
+</pre></div><div class="note"><p>The first hour of a project: the checks exist before the agent writes a line.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>Discuss</h2><div class="b"><ul><li>What would you check first in an agent's Python project, and why?</li><li>When is <code># type: ignore</code> or <code># noqa</code> acceptable?</li><li>What does a passing test suite not tell you?</li></ul></div><div class="note"><p>Give two minutes of silent writing first, then pairs, then the group. Listen for: specific checks (layout, tests that can fail, secrets) rather than 'read the code'; narrow, named, justified; not as a way to get green; tests agree with the author's imagination; mutants and real use find the rest</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>Live demo</h2><div class="b"><ul><li>Open the M01-05 lab with the single weak test and run <code>python -m pytest -q</code>: one passing test.</li><li>Copy the <code>m2_all_zero_allowed.py</code> mutant over the real file in a scratch copy and run the test again: still green.</li><li>Ask the room what test would fail on this mutant. Take two suggestions.</li><li>Write the <code>pytest.raises(ValueError)</code> test live and run it against the mutant: red.</li></ul></div><div class="note"><p>If it goes wrong: If the agent or the editor misbehaves, switch to the terminal and do it by hand; the point is the mutant, not the tool. If the test passes on the mutant when it should not, you have found a real hole in your example: say so and fix it with the group.</p></div></section>
 <section class="s "><div class="tag">M01 Modern Python for Agentic Engineers</div><h2>Your turn: the lab</h2><div class="b"><ul><li>Each learner has a working environment, a src-layout project that installs, typed code that passes strict mypy, a test suite that kills the five mutants, clean ruff and mypy, a repository without a secret in its history, a built wheel, and a health score for their own project.</li></ul></div><div class="note"><p>Learners work; you walk around and ask 'what does the check say?' rather than answering.</p></div></section>

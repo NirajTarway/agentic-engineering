@@ -27,4 +27,4 @@ Module M10 also uses [The Twelve-Factor App](https://12factor.net/), Martin Fowl
 
 ## Where this course sits
 
-AI Odyssey teaches machine learning, deep learning, LLMs, RAG, fine-tuning, agent internals and MLOps. This course teaches the *engineering practice* of working with coding agents. See [COVERAGE.md](COVERAGE.md) for the topic-by-topic audit of what overlaps, where it is linked, and what neither course covers.
+AI Odyssey is about machine learning, deep learning, LLMs, RAG, fine-tuning, agent internals and MLOps (the last five are still being written; see [WHILE_YOU_WAIT.md](WHILE_YOU_WAIT.md)). This course teaches the *engineering practice* of working with coding agents. See [COVERAGE.md](COVERAGE.md) for the topic-by-topic audit of what overlaps, where it is linked, and what neither course covers.

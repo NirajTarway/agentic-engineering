@@ -15,6 +15,20 @@ An agent session has no memory beyond its context window. When the window fills,
 
 A relay race passes a baton; a hospital shift change passes a handover sheet. Nobody expects the next person to remember the last shift. The sheet is short, specific and written for someone who knows nothing about the day.
 
+### The picture
+
+What must survive a session lives in files that everybody can read.
+
+```mermaid
+flowchart LR
+  A["Agent, session 1"] -->|"writes"| P["PLAN.md: one owner"]
+  A -->|"appends"| L["PROGRESS.md: log"]
+  P --> B["Agent, session 2"]
+  L --> B
+  G["Git: the truth about the code"] --> B
+  B -->|"appends"| L
+```
+
 ## Concepts
 
 **Three places state can live.**
@@ -77,7 +91,7 @@ Many tools summarise ("compact") a long session automatically. That helps one lo
 ## Further reading
 
 - Simon Willison, [How coding agents work](https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/) (context and what carries over)
-- AI Odyssey, agent memory background: [05-llms-ai/19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents)
+- AI Odyssey, agent memory background: [05-llms-ai/19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops))
 
 ## Navigation
 

@@ -15,6 +15,22 @@ Ask an agent for a whole feature and you get a large diff you cannot really revi
 
 Moving house in one trip means one enormous, overloaded van where nothing can be checked until the end. Moving in ten trips, each with a list ("kitchen boxes; tick when they are in the right room"), costs more trips and wastes far less when something breaks.
 
+### The picture
+
+Is this card small enough? If one answer is no, cut again.
+
+```mermaid
+flowchart TD
+  F["Task card"] --> A{"Works end to end?"}
+  A -->|yes| B{"Has its own test?"}
+  B -->|yes| C{"Can you review it in one sitting?"}
+  C -->|yes| G["Give it to the agent, one commit"]
+  A -->|no| X["Cut again"]
+  B -->|no| X
+  C -->|no| X
+  X --> F
+```
+
 ## Concepts
 
 **Why small tasks suit agents.**

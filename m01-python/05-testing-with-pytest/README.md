@@ -15,6 +15,18 @@ Tests are what turn "the agent says it works" into "I watched it work". An agent
 
 A smoke alarm that never goes off is not proof of no fire. To trust it you press the test button. A test suite needs a test button too: *deliberately break the code and see whether a test goes red.* If you can break the code and nothing fails, the suite has a hole exactly there.
 
+### The picture
+
+A test has three parts, and it earns trust by failing once.
+
+```mermaid
+flowchart LR
+  A["Arrange: small input"] --> B["Act: call the function"] --> C["Assert: the exact result"]
+  C --> D{"Break the code on purpose: does it fail?"}
+  D -->|yes| E["A useful test"]
+  D -->|no| A
+```
+
 ## Concepts
 
 **A test is a function** named `test_...` in a file named `test_*.py`, with plain `assert` statements. pytest finds them and runs each. A failed `assert` prints both sides of the comparison.

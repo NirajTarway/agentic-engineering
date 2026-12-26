@@ -15,6 +15,19 @@ Every project an agent builds for you starts somewhere: a scaffold. If the scaff
 
 A pilot does not decide from memory whether the plane is ready: they walk through a checklist, every time, however good they are. The agent is a fast, confident co-pilot who sometimes skips a line. You write the checklist (or choose it), you run it, and you do not take off on 17 out of 20.
 
+### The picture
+
+The first hour of a project: the checks exist before the agent writes a line.
+
+```mermaid
+flowchart LR
+  A["Repository and environment"] --> B["One check command, seen failing"]
+  B --> C["AGENTS.md: commands and rules"]
+  C --> D["Small spec and first test"]
+  D --> E["Agent writes code"] --> F["You review and commit"]
+  F --> D
+```
+
 ## Concepts
 
 **The healthy-project checklist.** Twenty yes/no questions, each one something you already learned: a `pyproject.toml` that parses with the required metadata (M01-03), a supported Python version, an SPDX licence and a `LICENSE` file, no email in the metadata (M01-02/08), the src layout and an entry point (M01-03), a README that shows how to run it, at least three tests that pass (M01-05), full type annotations and mypy (M01-04), ruff (M01-06), a `.gitignore` for `.venv`, `.env` and caches, a Git repository with more than one commit and a clean tree (M01-07), no `setup.py`, no legacy patterns (`unittest`, `os.path`, `typing.List`), no secrets, and an instructions file for agents.

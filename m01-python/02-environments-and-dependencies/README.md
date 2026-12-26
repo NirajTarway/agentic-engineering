@@ -15,6 +15,19 @@
 
 Think of a workshop. If all projects share one toolbox, a tool borrowed for one job disappears for another, and nobody knows which version of the drill is in there. A **virtual environment** is a toolbox per project. The **dependency list** is the note on the lid saying what must be inside. The **lock file** is the packing slip with exact makes and models.
 
+### The picture
+
+The project file says what you want, the lock file says exactly what you got, and the environment can always be rebuilt.
+
+```mermaid
+flowchart LR
+  P["pyproject.toml: what we need"] --> L["Lock file: exact versions"]
+  L --> E1["Your environment"]
+  L --> E2["Your colleague's environment"]
+  L --> E3["CI"]
+  E1 -.->|"broken? delete and rebuild"| L
+```
+
 ## Concepts
 
 **Virtual environment ("venv").** A folder (conventionally `.venv`) inside your project that holds a link to a Python interpreter and its own `site-packages` folder, where installed libraries go. Programs run with `.venv`'s Python see only what is installed there. It is not a copy of Python and not a container. It is cheap and disposable: delete it and make it again.

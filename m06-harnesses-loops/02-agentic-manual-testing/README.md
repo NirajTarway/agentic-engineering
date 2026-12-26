@@ -15,6 +15,18 @@ Agents are good at making tests pass and good at saying "it works". Neither is t
 
 A car passes every bench test of its parts. You still take it for a drive before you hand over the keys, because the bench tests were written by people who thought of the problems they thought of.
 
+### The picture
+
+Green tests cover what somebody thought of. Using the program finds the rest.
+
+```mermaid
+flowchart LR
+  G["Tests are green"] --> U["Use it like a person: real command, odd input"]
+  U -->|"surprise"| N["Note: input, output, expected"]
+  N --> T["New failing test"] --> F["Fix"] --> G
+  U -->|"no surprise"| E["Keep the notes as evidence"]
+```
+
 ## Concepts
 
 **Why green is not enough.** Tests cover the cases their author imagined. Real use finds the rest. In Tally's case, an empty data file, a number like `12.345`, a missing folder: none appeared in the tests, because nobody thought of them.

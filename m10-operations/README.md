@@ -14,6 +14,8 @@ The merge is not the end. In this module you take agent-built software to its us
 
 **The rule of this module:** the agent prepares, a script checks, a person approves, and there is always a way back.
 
-**What is not here:** containers, Kubernetes, infrastructure as code and the tools of one cloud. Learn them from your platform's own documentation when you know which platform you will use. For running products that contain a language model (serving, canary releases, SLOs, AIOps statistics, privacy records), see [AI Engineering E09](https://github.com/NirajTarway/ai-engineering/tree/main/e09-deploy-operate-maintain); for Docker, model serving and monitoring step by step, see [AI Odyssey 20-mlops](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops).
+**What is not here:** containers, Kubernetes, infrastructure as code and the tools of one cloud. Learn them from your platform's own documentation when you know which platform you will use. For running products that contain a language model (serving, canary releases, SLOs, AIOps statistics, privacy records), see [AI Engineering E09](https://github.com/NirajTarway/ai-engineering/tree/main/e09-deploy-operate-maintain); for Docker, model serving and monitoring, see [AI Odyssey 20-mlops](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops) ([being written; read this until then](../WHILE_YOU_WAIT.md#deploying-an-application)).
 
 **Concept summary:** Chapter 13 of the [M02 Concept Handbook](../m02-handbook/README.md) has practice scenarios for this module.
+
+**Practise:** the [practice page](../practice/README.md) has six decision cards for this module.

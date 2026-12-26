@@ -9,6 +9,18 @@
 ## What it is
 **Agentic engineering** is building software where AI agents do scoped implementation, execution and iteration, while **people own** the architecture, the specs, the verification and the accountability for what ships. An *agent* is a tool that can read files, edit them and run commands in a loop until it decides the task is done (Chapter 3). Agentic engineering sits at the disciplined end of a spectrum: **vibe coding** (prompt, accept what comes back, judge by whether it seems to work) → **agentic coding** (agents with defined roles and constraints) → **agentic engineering** (production-grade: specs, checks, review, reliability). The spectrum is IBM's framing, and the one-line definition follows IBM's and Addy Osmani's descriptions; the course's view is that you should move to the right as the stakes rise.
 
+### The picture
+
+The same tools, more and more discipline. The stakes decide how far to the right you must work.
+
+```mermaid
+flowchart LR
+  V["Vibe coding: prompt and accept"] --> A["Agentic coding: roles and limits"] --> E["Agentic engineering: specs, checks, verdicts"]
+  T["Throwaway script"] -.-> V
+  U["Internal tool"] -.-> A
+  M["People depend on it"] -.-> E
+```
+
 ## Why it is needed now
 Until recently a person typed nearly every line, so typing speed and design thinking were bundled together. Agents separated them. Simon Willison's phrase is that *writing code is cheap now*: a first draft, a prototype, a second approach to compare, all cost minutes. What did **not** get cheaper is knowing the code is right, understanding it, and maintaining it for years. That is why a new discipline is needed: the old one assumed code was expensive to produce and therefore got reviewed as it was written.
 

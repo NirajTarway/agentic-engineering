@@ -17,9 +17,21 @@ Picture a new colleague who types extremely fast, has read a lot, and has never 
 
 That is the whole lesson.
 
+### The picture
+
+Choose by your constraints first, then by one small trial, not by a feature list.
+
+```mermaid
+flowchart LR
+  C["Constraints: data rules, budget, editor"] --> S["Two candidates"]
+  S --> T["The same small task in both"]
+  T --> E["Compare evidence: diff, checks, your effort"]
+  E --> D["Decide, write down why, look again later"]
+```
+
 ## Concepts
 
-**Agentic editor.** An editor or command-line tool whose AI can **read files**, **edit them** and **run commands**, in a loop, until it decides the task is done. A plain chat window can only talk. An agentic editor can act. (How that loop works inside is taught in [AI Odyssey, M19 Agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents); here you only need to use it.)
+**Agentic editor.** An editor or command-line tool whose AI can **read files**, **edit them** and **run commands**, in a loop, until it decides the task is done. A plain chat window can only talk. An agentic editor can act. (How that loop works inside is taught in [AI Odyssey, M19 Agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)); here you only need to use it.)
 
 **Approval (permission) mode.** The setting that decides what the agent may do without asking you. Typical levels:
 

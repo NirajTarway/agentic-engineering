@@ -13,6 +13,18 @@ This module's lessons are **longer and less guided**: the steps give goals and c
 
 Practices are easier to believe when you can see them in a real project. AI Odyssey is a public learning project built with an agent; its history is a case study you can read for free. It also shows the limits: a history shows outcomes, not the thinking.
 
+### The picture
+
+How to read a project's history without inventing anything.
+
+```mermaid
+flowchart LR
+  C["Commit"] --> Q["Exact quote"] --> M["Which practice does it show?"]
+  M -->|"visible"| R["Your reading, next to the quote"]
+  M -->|"not visible"| N["Write: not shown"]
+  F["Later fix commit"] --> H["Which check was missing?"]
+```
+
 ## What the public repository shows
 
 Everything below comes from the commit history of <https://github.com/NirajTarway/ai-odyssey> as copied into the lab's `evidence/COMMITS.md` on 2026-12-24 (87 commits in the local clone at that time). Nothing is added from outside it.
@@ -22,6 +34,25 @@ Everything below comes from the commit history of <https://github.com/NirajTarwa
 - **Agent assistance is marked** with a `Co-Authored-By:` trailer naming the tool.
 - **Problems still appeared later**: one commit says Plotly figures inside ipywidgets callbacks "do not render in Google Colab" and redraws the charts with Matplotlib; another re-checks a loop against NumPy's `matrix_power`; two smaller commits fix a link and a missing requirement. A harness is never complete.
 - **What it does not show**: the prompts, the number of attempts, the time, the cost, what the reviewer looked at, or what the checks caught before commit. This lesson does not guess.
+
+## A real session, with its mistakes
+
+The history above shows results. This second case shows the **work**: how an agent built module M10 of this course, and what followed, in one day (2026-12-26). The agent wrote this account about its own work, so read it like any report by an author: useful, and not neutral. Only events that happened are listed; the facts are in [`lab/evidence/SESSION.md`](lab/evidence/SESSION.md).
+
+| What went wrong | Who or what noticed | What changed |
+|---|---|---|
+| The agent began to write lessons before the plan and the prompts existed. | **A person**, who stopped it. | The order of work became a written rule of the project. |
+| The check of the M10-02 lab never ended when a learner's backfill never ended. | **A test with wrong solutions**: every check is run against answers that are wrong on purpose. | The check gives up after 50 rounds and says why. |
+| The same check accepted feature flags that always choose the same people. | The same test. | The check compares two flags. |
+| A checker reported a broken link that was a line of Python code. | **A tool**, wrongly. | First the code was written differently. The checker raised the same false alarm again when this very page was written; then the checker was repaired. |
+| 95 of 101 links to the sister course led to pages that say "Coming soon". An earlier check had said "all links work". | **A person's question** ("which of the courses is better?"), which made the agent read the pages. | Such links are marked, and a check compares the marks with a list. |
+| Descriptions under several new charts did not fit the numbers in the charts. | **Running the code** and reading both side by side. | The descriptions were corrected. |
+
+Three things to take from it:
+
+1. **A green check answers only the question it asks.** "Does the page open?" is not "does the page teach this?". The link check was right and useless at the same time.
+2. **Checks are code, and code has bugs.** Four of the six events were about a check: one hung, one was too kind, one gave a false alarm, one asked the wrong question. Run every check against answers that are wrong on purpose.
+3. **People noticed the largest mistakes:** the wrong order and the wrong promise. Nothing was broken in either case, so no tool could turn red. That is the part of the review that stays yours.
 
 ## Concepts used (all from earlier modules)
 
@@ -55,6 +86,7 @@ Nothing is tool-specific. Do the lab with your editor; an agent can help you fin
 - **Structured commits** and **reported tests** make work reviewable.
 - **Harnesses are never complete**: each later fix is a chance to add a check.
 - Say **"not shown"** when you do not know.
+- **A check answers only its own question**; people notice what no check was asked.
 - The student learns, not the agent: the readings are yours.
 
 ## Further reading

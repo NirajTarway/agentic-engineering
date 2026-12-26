@@ -15,6 +15,21 @@ You have written instruction files, plans, skills and rules. Did they help? The 
 
 A gardener who changes the fertiliser on one bed and plants the same seeds in the next bed, then compares the harvest, learns more than one who changes everything and hopes. And a gardener who compares one plant against one plant learns less than they think.
 
+### The picture
+
+Change one thing, run the same tasks again, compare more than one run.
+
+```mermaid
+flowchart LR
+  T["Fixed tasks with checks"] --> A["Setup A, several runs"]
+  T --> B["Setup B: one change, several runs"]
+  A --> C["Compare: solved, time, review effort"]
+  B --> C
+  C --> Q{"Bigger than the noise?"}
+  Q -->|yes| K["Keep the change"]
+  Q -->|no| N["No claim: more tasks, or leave it"]
+```
+
 ## Concepts
 
 **A benchmark** is a fixed set of tasks, each with an automatic check, that you can run on different setups. Here: six small tasks on Tally, each with a hidden test.
@@ -73,7 +88,7 @@ To trust a difference you need either a large effect or many runs. Run each task
 ## Further reading
 
 - Simon Willison on agentic engineering patterns: [simonwillison.net/guides/agentic-engineering-patterns](https://simonwillison.net/guides/agentic-engineering-patterns/)
-- The AI Odyssey agents lesson, for the background on how agents are built and judged: [05-llms-ai/19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents)
+- The AI Odyssey agents lesson, for the background on how agents are built and judged: [05-llms-ai/19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops))
 
 ## Navigation
 

@@ -7,7 +7,7 @@
 | **Time** | about 90 minutes (the lab involves four agent sessions) |
 | **Tools** | Python 3.11+, git, your agentic editor |
 
-> **Link, don't repeat.** This is only enough of the inside to work well with an agent. How agents are built (tool calling, the loop, writing one yourself) is taught in AI Odyssey's M19 Agents module: [tool use (M19-01), agent loops (M19-02), an agent from scratch (M19-03)](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents). Read those if you want the details.
+> **Link, don't repeat.** This is only enough of the inside to work well with an agent. How agents are built (tool calling, the loop, writing one yourself) is taught in AI Odyssey's M19 Agents module: [tool use (M19-01), agent loops (M19-02), an agent from scratch (M19-03)](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)). Read those if you want the details.
 
 ## Why it matters
 
@@ -133,7 +133,7 @@ The model produces text one piece at a time, choosing among likely next pieces. 
 
 ## Further reading
 
-- AI Odyssey, [M19 Agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents): the inside, in depth
+- AI Odyssey, [M19 Agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)): the inside, in depth
 - Simon Willison, [How coding agents work](https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/) (listed in his guide; read for the practical view)
 - Anthropic, [Claude Code best practices](https://code.claude.com/docs/en/best-practices) (context is the main constraint)
 - Simon Willison, [First run the tests](https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/)

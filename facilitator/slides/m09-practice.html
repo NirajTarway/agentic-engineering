@@ -16,7 +16,19 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
 <section class="s "><div class="tag">M09 Practice and Case Studies</div><h2>The problem we start with</h2><div class="b"><ul><li>Which of the practices so far would you drop first under deadline pressure, and what would it cost?</li></ul></div><div class="note"><p>Ten minutes. Ask the group for their own experience of this before showing anything. Do not solve it yet.</p></div></section>
 <section class="s "><div class="tag">M09 Practice and Case Studies</div><h2>What you will be able to do</h2><div class="b"><ul><li>read a real project's history and say only what the evidence shows</li><li>build a small service from spec to a tagged release</li><li>change a messy codebase with pinned behaviour and a small diff</li><li>reproduce, isolate, fix and prove a production bug</li></ul></div><div class="note"><p>Read the goals aloud, then say which one the lab proves.</p></div></section>
 <section class="s "><div class="tag">M09 Practice and Case Studies</div><h2>M09-01: Case study: how AI Odyssey was built with an agent</h2><div class="b"><ul><li><strong>Idea:</strong> A history shows only what it shows.</li><li><strong>Watch for:</strong> Inventing internal details.</li></ul></div><div class="note"><p>Say: Say 'not shown' when it is not. Demonstrate: Trace one lesson from request to commit.</p></div></section>
+<section class="s "><div class="tag">M09-01</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  C["Commit"] --&gt; Q["Exact quote"] --&gt; M["Which practice does it show?"]
+  M --&gt;|"visible"| R["Your reading, next to the quote"]
+  M --&gt;|"not visible"| N["Write: not shown"]
+  F["Later fix commit"] --&gt; H["Which check was missing?"]
+</pre></div><div class="note"><p>How to read a project's history without inventing anything.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M09 Practice and Case Studies</div><h2>M09-02: Greenfield: a small service</h2><div class="b"><ul><li><strong>Idea:</strong> Contract, spec, instructions, tasks, tests first, implement, review, CI, release.</li><li><strong>Watch for:</strong> Skipping the spec because the contract exists.</li></ul></div><div class="note"><p>Say: You own the artifacts; the agent implements. Demonstrate: Run the service and call it with <code>curl</code>.</p></div></section>
+<section class="s "><div class="tag">M09-02</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  C["Contract"] --&gt; S["Spec"] --&gt; D1{"Approved?"} --&gt; T["Task cards and red tests"] --&gt; I["Agent implements card by card"]
+  I --&gt; D2{"Review: ship?"}
+  D2 --&gt;|block| I
+  D2 --&gt;|ship| G["CI green"] --&gt; R["Tag and notes"]
+</pre></div><div class="note"><p>From contract to release. You sign at every diamond.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M09 Practice and Case Studies</div><h2>M09-03: Brownfield: a change in an unfamiliar codebase</h2><div class="b"><ul><li><strong>Idea:</strong> Map, pin, change small, prove.</li><li><strong>Watch for:</strong> 'Cleaning up' behaviour that users rely on.</li></ul></div><div class="note"><p>Say: Pin oddities; do not fix them uninvited. Demonstrate: Write one characterisation test that passes on the original.</p></div></section>
 <section class="s "><div class="tag">M09-03</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
   M["Map the code with the agent"] --&gt; C["Check the map against the code"] --&gt; P["Pin today's behaviour with tests"] --&gt; S["Smallest safe change"] --&gt; V{"Do only the intended tests change?"}

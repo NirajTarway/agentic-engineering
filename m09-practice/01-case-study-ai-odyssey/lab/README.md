@@ -23,6 +23,11 @@ python check.py
 7. **You:** `python check.py`.
    *What you should see:* every line ✔, `10/10 checks passed`.
 
+## One more step (not checked, 20 minutes)
+
+8. **You:** read `evidence/SESSION.md`: one day of work by an agent, with six mistakes. Sort them by who noticed: a person, a tool, or a deliberate test. For each mistake that a **person** had to notice, propose one check that would notice it next time, and say what that check would still miss.
+9. **You:** in event 4 the agent first changed the code and not the checker. Was that right at that moment? Write two sentences for each side, then decide.
+
 ## If the check fails
 
 | Line | Meaning |

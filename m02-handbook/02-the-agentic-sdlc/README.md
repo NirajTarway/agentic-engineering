@@ -11,6 +11,22 @@ The **software development life cycle** (SDLC) is the sequence of work a change 
 
 **What each phase leaves behind.** *Spec*: a one-page `SPEC.md` with acceptance criteria. *Context*: an instruction file and the list of files the task needs. *Design*: a short plan or decision note. *Implementation*: a diff in small commits. *Verification*: test and check output, and notes from using the program. *Review*: a verdict with a reason. *Release and operation*: a tag, release notes, and how to roll back. The agent can *draft* several of these, but each one is only real once a person has read it and accepted it. That is the practical meaning of "humans own the phase": the artifact has your name on it.
 
+### The picture
+
+Seven phases, seven artifacts. People own both ends.
+
+```mermaid
+flowchart LR
+  subgraph People
+    S["Spec: SPEC.md"] --> C["Context: AGENTS.md"] --> D["Design: PLAN.md"]
+  end
+  D --> I["Implementation: a diff"] --> V["Verification: test output"]
+  subgraph People again
+    R["Review: verdict"] --> O["Release and operate: tag, way back"]
+  end
+  V --> R
+```
+
 ## Why it is needed now
 When a human wrote the code, the phases blurred together in one head: the person who understood the problem also designed, typed and tested. An agent has no such continuity. It forgets between sessions (Chapter 3) and does not know your unwritten rules. So what used to live in someone's head now has to be written down, and the boundaries between phases matter because they are the places where a human checks the agent's work.
 

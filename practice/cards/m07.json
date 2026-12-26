@@ -1,0 +1,92 @@
+[
+  {
+    "lesson": "M07-01",
+    "situation": "Three small bug fixes of 15 minutes each. Your tool can run three agents at once. Your calculation: 10 minutes to brief, merge and review each extra agent.",
+    "options": [
+      "Three agents at once: 15 minutes instead of 45.",
+      "Three agents, and let a fourth one do the merging and reviewing.",
+      "One agent, one fix after the other."
+    ],
+    "best": 2,
+    "why": [
+      "You forgot your own part. Briefing, merging and reviewing three results takes longer than you save.",
+      "One more result that needs your review, and nobody who understands all three changes.",
+      "Short jobs do not repay the overhead. The idle agents cost you nothing."
+    ]
+  },
+  {
+    "lesson": "M07-02",
+    "situation": "You want tests for a new function. The implementation was just written by an agent in this session.",
+    "options": [
+      "Ask the same session to write the tests. It knows the code best.",
+      "Give a fresh agent the spec, without the code, and let it write the tests.",
+      "Ask the same session, but tell it to be very critical."
+    ],
+    "best": 1,
+    "why": [
+      "That is the problem: it will test what the code does, also where the code is wrong.",
+      "Tests from the spec can disagree with the code. That disagreement is what you want to buy.",
+      "The tone changes, the knowledge does not. It has already decided what the function should do."
+    ]
+  },
+  {
+    "lesson": "M07-03",
+    "situation": "A new session starts. `PROGRESS.md` says: \"Task 4 done, all tests pass.\" You run the tests: two fail.",
+    "options": [
+      "Believe the tests, and correct the note first.",
+      "Believe the note. The tests are probably flaky, start with task 5.",
+      "Tell the agent to repair the two tests and go on."
+    ],
+    "best": 0,
+    "why": [
+      "Code and tests are the truth. A wrong note would mislead the next session as well.",
+      "You build on sand, and the failure will be blamed on task 5.",
+      "It may repair the tests and not the code. And the note still says something that is not true."
+    ]
+  },
+  {
+    "lesson": "M07-04",
+    "situation": "A colleague recommends a tool server for your ticket system: \"Super useful, just connect it.\" It offers 14 tools, among them `delete_ticket` and `run_query`.",
+    "options": [
+      "Connect it. The agent will only use what it needs.",
+      "Do not connect any foreign tools. That is the only safe way.",
+      "Look at each tool, then connect it read-only."
+    ],
+    "best": 2,
+    "why": [
+      "It uses what it thinks it needs, or what a text inside a ticket tells it to use.",
+      "Then people copy tickets by hand. There is a useful way between everything and nothing.",
+      "Two layers: leave out the tools that write, and use an account that cannot write. If one is wrong, the other still holds. Widen later."
+    ]
+  },
+  {
+    "lesson": "M07-05",
+    "situation": "Two agents worked in parallel on two branches. Both branches have green tests. Git merges them without a conflict.",
+    "options": [
+      "Push. No conflict and two green branches mean that nothing can be broken.",
+      "Run the whole test suite on the merged result before anything else.",
+      "Let one of the two agents confirm that the changes fit together."
+    ],
+    "best": 1,
+    "why": [
+      "Git compares lines, not meaning. One branch may have changed the unit that the other one relies on.",
+      "The combination is a program that nobody has tested yet.",
+      "A cheap opinion, but you can simply measure it."
+    ]
+  },
+  {
+    "lesson": "M07-06",
+    "situation": "You want an agent to look at every new issue in a public repository each night and to propose a label.",
+    "options": [
+      "Give it the usual token of the pipeline, because it has to be able to set labels.",
+      "Read-only access, a time limit, and the proposal as a comment.",
+      "Let it run with full rights, and check the log every Monday."
+    ],
+    "best": 1,
+    "why": [
+      "The usual token can often do much more. And the input is text by strangers.",
+      "If a stranger's text fools it, the worst result is a silly comment.",
+      "A week is a long time for an open door. Logs tell you what happened, they do not stop it."
+    ]
+  }
+]

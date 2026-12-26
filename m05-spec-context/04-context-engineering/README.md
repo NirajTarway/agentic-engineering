@@ -119,7 +119,7 @@ Often yes. A good agent can search the repo, and for some tasks "no context" wor
 
 - Anthropic, [Claude Code best practices](https://code.claude.com/docs/en/best-practices) (context as the main constraint)
 - Simon Willison, [How coding agents work](https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/)
-- AI Odyssey, [M19 Agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) (how the loop uses the window)
+- AI Odyssey, [M19 Agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)) (how the loop uses the window)
 
 ## Navigation
 

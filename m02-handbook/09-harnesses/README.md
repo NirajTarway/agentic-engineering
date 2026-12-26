@@ -9,6 +9,15 @@
 ## What it is
 A **harness** is everything around the agent that checks its work and limits its reach, so that the agent can move fast inside it. The course teaches five parts. **Tests as the definition of done**: written first, from the spec, seen failing, and *locked* so the agent cannot move the goalposts. **Agentic manual testing**: using the program like a person, because green tests cover only what their author imagined. **Static checks**: linters and type checkers in one command that fails if any step fails. **Sandboxes, permissions and secrets**: classify actions as allow, ask or deny, apply least privilege, keep secrets out of reach and treat outside text as data. **CI gates**: the same checks on a clean machine, marked *required*, so nobody can skip them.
 
+### The picture
+
+The harness: rings around the agent, each catching what the one before missed.
+
+```mermaid
+flowchart LR
+  A["Agent's change"] --> P["Permissions: may it do this?"] --> S["Static checks"] --> T["Locked tests"] --> M["Use it by hand"] --> C["CI gate"] --> R["Your review"]
+```
+
 ## Why it is needed now
 A human who is unsure stops and asks. An agent that is unsure tends to continue, produce something fluent and report success. Speed without a harness is just a faster way to produce plausible mistakes. The harness is how you get to trust *results* instead of trusting the agent.
 

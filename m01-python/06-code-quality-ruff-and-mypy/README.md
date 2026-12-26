@@ -15,6 +15,18 @@ Tests tell you the code does what you thought of. Static checks tell you, in a s
 
 A spell-checker, a style guide and a fact-checker are three different jobs. The spell-checker (**linter**) finds probable mistakes. The style guide (**formatter**) removes arguments about layout. The fact-checker (**type checker**) finds claims that contradict each other. None of them can tell you whether the essay is any good (that is review), but together they remove a whole class of embarrassment cheaply.
 
+### The picture
+
+Three quick tools before the slow one, all behind one command.
+
+```mermaid
+flowchart LR
+  C["One command"] --> F["Format"] --> L["Lint: ruff"] --> T["Types: mypy"] --> P["Tests: pytest"] --> G["Green: ready to review"]
+  L -->|"finding"| X["Fix the cause; silence only with a reason"]
+  T -->|"finding"| X
+  X --> C
+```
+
 ## Concepts
 
 **Linter.** Reads code without running it and reports patterns that are probably bugs or bad style, each with a **rule code** (for example `F401`: imported but unused). `ruff check` is a linter.

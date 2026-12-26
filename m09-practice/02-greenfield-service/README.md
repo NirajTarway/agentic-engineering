@@ -17,6 +17,18 @@ Each earlier lesson practised one idea on a small example. Real work needs them 
 
 Building a small shed teaches carpentry more than any number of joints cut on scrap. You plan, measure, build in order, check at each stage, and hand over a shed with an instruction sheet. The lab is the shed.
 
+### The picture
+
+From contract to release. You sign at every diamond.
+
+```mermaid
+flowchart LR
+  C["Contract"] --> S["Spec"] --> D1{"Approved?"} --> T["Task cards and red tests"] --> I["Agent implements card by card"]
+  I --> D2{"Review: ship?"}
+  D2 -->|block| I
+  D2 -->|ship| G["CI green"] --> R["Tag and notes"]
+```
+
 ## Concepts (the order of work)
 
 1. **Contract first.** The customer's `CONTRACT.md` says what the service must do; you do not edit it.

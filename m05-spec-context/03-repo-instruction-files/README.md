@@ -15,6 +15,21 @@ Every new agent session starts with no memory of your project. Without help it g
 
 A new colleague's first-day sheet: how to run things, the three rules everyone follows, and the two places never to touch. You do not hand a new colleague the whole company wiki, and you do not leave them without the sheet.
 
+### The picture
+
+An instruction file is tested like code: does a fresh session do the right thing?
+
+```mermaid
+flowchart LR
+  W["Write: commands, rules, limits"] --> N["New session, no other help"]
+  N --> Q{"Did it follow the file?"}
+  Q -->|yes| K["Keep the line"]
+  Q -->|no| S{"Can a check enforce it?"}
+  S -->|yes| H["Move it into a hook or CI"]
+  S -->|no| W2["Say it shorter and clearer"]
+  W2 --> N
+```
+
 ## Concepts
 
 **What an instruction file is.** A Markdown file in your repository that the agent loads into its context at the start of a session (so it uses part of the window every time: M04-03). Different tools look for different file names. In 2026 there is a shared convention, `AGENTS.md`, described as "a README for agents".

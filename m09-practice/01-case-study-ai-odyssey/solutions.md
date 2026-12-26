@@ -90,6 +90,16 @@ Typically a personal repository shows Build and Release (commits), some Test (CI
 ## Exercise 5
 One project, chosen by its author (selection bias); no comparison without agent practices (no control); success measured by the author. To answer: more projects, written criteria set in advance, independent reviewers, and measures such as defects found after release.
 
+## The last lab step: one day of work
+A person noticed events 1 and 5. A deliberate test with wrong solutions noticed 2 and 3. A tool reported event 4, wrongly. Running the code and comparing noticed 6.
+
+- *Event 1:* refuse a commit with a new lesson when the prompt file has no entry for it. It would still miss a prompt that was written afterwards, or a bad one.
+- *Event 5:* search the linked pages for "Coming soon", or keep a list of unfinished lessons and compare. It would still miss a finished page that teaches something else.
+- *Event 4:* for changing the code: it was quick, and the new version reads just as well. For changing the checker: the next person with such code gets the same false alarm, and people learn to ignore a tool that is often wrong. Here the alarm came back within hours. A good answer names the price of the side you chose.
+
+## Exercise 6
+Look for the last column. "I was more careful" is not a change; a rule, a check, a smaller task or a better instruction file is.
+
 ## Self-check
 1. Traceability: it marks agent-assisted work so it can be reviewed and audited (M08-06).
 2. Learners run the lesson in an environment you did not write it in; failures there are invisible otherwise.

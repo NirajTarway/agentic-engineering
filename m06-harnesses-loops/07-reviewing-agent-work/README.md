@@ -15,6 +15,17 @@ The agent writes the code; **you** answer for it. Addy Osmani describes the engi
 
 A building inspector does not take the contractor's word that the wiring is done. They look at the wiring. The contractor's report tells the inspector where to look; the inspection is what counts.
 
+### The picture
+
+Read in this order. The agent's own summary comes last, because it is a claim.
+
+```mermaid
+flowchart LR
+  S["Shape: which files, how big?"] --> L["Lines: scope, edges, errors, tests"] --> E["Evidence: run it yourself"] --> D["Description: does it match?"] --> V{"Verdict"}
+  V -->|ship| M["Merge, with a reason"]
+  V -->|block| B["One reason and what would change it"]
+```
+
 ## Concepts
 
 **Diff before description.** Read the change first, then the description, and note where they disagree. Descriptions are the author's story, and an agent's stories are fluent whether or not they are true.

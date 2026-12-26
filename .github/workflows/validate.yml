@@ -20,6 +20,9 @@ jobs:
           git config --global init.defaultBranch main
       - run: python tools/validate_course.py
       - run: python tools/build_slides.py --check
+      - run: python tools/build_practice.py --check
+      - run: node practice/test_formulas.mjs
+      - run: python tools/odyssey_links.py --check
   solutions:
     runs-on: ubuntu-latest
     timeout-minutes: 20

@@ -12,3 +12,5 @@ Recognise and reduce the risks of agentic engineering: security, cost, quality, 
 | [M08-06 Teams and governance](06-teams-and-governance/README.md) | done (awaiting review) |
 
 **Concept summary:** Chapter 12 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidates this module (read them before, after or alongside).
+
+**Practise:** the [practice page](../practice/README.md) has six decision cards for this module, and simulators for the cost of a session and the review queue.

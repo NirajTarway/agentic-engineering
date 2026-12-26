@@ -15,6 +15,18 @@
 
 A project folder is your kitchen. A package is the meal in a box that you hand to somebody: the box must contain the food (the code), the label (the metadata: name, version, licence), the instructions (the README and entry point), and not your dirty dishes (tests, caches, secrets). Before you ship a box you open it.
 
+### The picture
+
+Build once, test the built thing in a clean place, then publish exactly that file.
+
+```mermaid
+flowchart LR
+  S["Source"] --> B["Build"] --> W["Wheel: one file"]
+  W --> C["Clean environment: install and try"]
+  C -->|"works"| P["Publish this same file"]
+  C -->|"missing file or dependency"| S
+```
+
 ## Concepts
 
 **Distribution.** The thing you hand over. Two kinds matter:

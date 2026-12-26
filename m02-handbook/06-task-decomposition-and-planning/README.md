@@ -11,6 +11,20 @@
 
 **What a task card looks like.** *Goal*: "store the currency with each expense". *Depends on*: card 1. *Files likely touched*: `models.py`, `test_models.py`. *Done when*: the new tests pass and the old ones are unchanged. *Out of scope*: conversion, display. The list of files is a *prediction*: a diff outside it means the agent drifted or the card was wrong, and either is worth stopping for. One card, one commit, with its test. If a card cannot be described in these five lines, it is probably two cards.
 
+### The picture
+
+Cut through all layers, not along them: every card works by itself.
+
+```mermaid
+flowchart TD
+  F["Feature: currencies"] --> A["Card 1: store the currency, with test"]
+  A --> B["Card 2: show it, with test"]
+  B --> C["Card 3: refuse mixed groups, with test"]
+  A --> CA["Commit"]
+  B --> CB["Commit"]
+  C --> CC["Commit"]
+```
+
 ## Why it is needed now
 An agent can start a huge change with total confidence and a diff of 2,000 lines. Humans could not do that quickly, so we never needed a rule against it. Now the limit is no longer how much can be typed but how much can be understood, reviewed and rolled back.
 

@@ -9,6 +9,20 @@
 ## What it is
 The previous twelve chapters are parts; this one is the whole. In real work the concepts arrive together, in an order. A useful frame is the seven phases of Chapter 2 with a harness (Chapter 9) around them: **spec** (Chapter 5), **context** (Chapter 7), **design and plan** (Chapter 6), **implement** (the agent), **verify** (Chapters 9 and 10), **review** (Chapters 4 and 10) and **release and operate** (Chapters 9 and 12). Orchestration (Chapter 11) is a multiplier you add last, and risk (Chapter 12) is a lens you hold over all of it. This chapter walks **four scenarios** end to end, then shows how to adopt the practice in a team step by step.
 
+### The picture
+
+The whole practice on one page.
+
+```mermaid
+flowchart LR
+  S["Spec"] --> C["Context"] --> P["Plan"] --> I["Agent implements"] --> V["Verify"] --> R["Review"] --> O["Release and operate"]
+  O -->|"what we learned"| S
+  H["Harness"] -.-> I
+  H -.-> V
+  K["Risk lens"] -.-> R
+  K -.-> O
+```
+
 ## Why it is needed now
 The individual practices are easy to nod at and easy to skip. What changes behaviour is seeing them under pressure in a realistic job, where a deadline, a messy codebase or an outage pulls toward shortcuts.
 

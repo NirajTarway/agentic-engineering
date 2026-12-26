@@ -100,7 +100,7 @@ A leader agent can write briefs and launch workers for you, which saves typing b
 
 - Claude Code docs: [Sub-agents](https://code.claude.com/docs/en/sub-agents)
 - VS Code docs: [Subagents](https://code.visualstudio.com/docs/copilot/agents/subagents)
-- AI Odyssey, multi-agent systems background: [05-llms-ai/19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents)
+- AI Odyssey, multi-agent systems background: [05-llms-ai/19-agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops))
 
 ## Navigation
 

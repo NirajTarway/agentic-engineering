@@ -38,6 +38,14 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
   L --&gt; Y2
 </pre></div><div class="note"><p>Leader and workers. The tester sees the spec and not the code.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M07 Orchestration</div><h2>M07-03: Shared state</h2><div class="b"><ul><li><strong>Idea:</strong> What must carry over has to be written down.</li><li><strong>Watch for:</strong> Notes that are long or out of date.</li></ul></div><div class="note"><p>Say: Code and tests are the truth; fix stale notes first. Demonstrate: Start a fresh session with only PLAN.md and PROGRESS.md.</p></div></section>
+<section class="s "><div class="tag">M07-03</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  A["Agent, session 1"] --&gt;|"writes"| P["PLAN.md: one owner"]
+  A --&gt;|"appends"| L["PROGRESS.md: log"]
+  P --&gt; B["Agent, session 2"]
+  L --&gt; B
+  G["Git: the truth about the code"] --&gt; B
+  B --&gt;|"appends"| L
+</pre></div><div class="note"><p>What must survive a session lives in files that everybody can read.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M07 Orchestration</div><h2>M07-04: Tools and MCP in practice</h2><div class="b"><ul><li><strong>Idea:</strong> Each tool widens power and risk; audit first, read-only first.</li><li><strong>Watch for:</strong> Connecting without reading; assuming all editors behave alike.</li></ul></div><div class="note"><p>Say: Tool results are untrusted input. Demonstrate: Read the server's tool list aloud before connecting.</p></div></section>
 <section class="s "><div class="tag">M07-04</div><h2>The picture</h2><div class="dia"><pre>sequenceDiagram
   participant A as Agent (client)
@@ -64,6 +72,13 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
   T --&gt;|no| F["Semantic conflict: read both sides and fix"] --&gt; T
 </pre></div><div class="note"><p>One branch and one folder per agent. A clean merge still needs a test of the combination.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M07 Orchestration</div><h2>M07-06: Agents in automation</h2><div class="b"><ul><li><strong>Idea:</strong> Unattended means read-only, bounded and loud on failure.</li><li><strong>Watch for:</strong> Broad permissions; silent failure; cost surprises.</li></ul></div><div class="note"><p>Say: An AI review is a second opinion: do your own first. Demonstrate: Run the review script with a size limit and a timeout.</p></div></section>
+<section class="s "><div class="tag">M07-06</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  E["Event or schedule"] --&gt; J["Job: read-only rights, time and cost limit"]
+  J --&gt; A["Agent works on untrusted input"]
+  A --&gt; O["Output is checked by code"]
+  O --&gt;|"valid"| D["Draft or comment"] --&gt; H["Person decides"]
+  O --&gt;|"invalid"| S["Stop and report"]
+</pre></div><div class="note"><p>Nobody is watching, so the limits must be built in.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M07 Orchestration</div><h2>M07-07: Human approval checkpoints</h2><div class="b"><ul><li><strong>Idea:</strong> Put a person where a wrong go is costly or irreversible; ask rarely.</li><li><strong>Watch for:</strong> Too many checkpoints (fatigue) or none.</li></ul></div><div class="note"><p>Say: Approvers are people or roles, not the agent. Demonstrate: Dry-run the release and read the approval record.</p></div></section>
 <section class="s "><div class="tag">M07-07</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
   A["Agent wants to act"] --&gt; B{"Costly or hard to undo?"}

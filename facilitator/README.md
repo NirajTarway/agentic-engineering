@@ -37,6 +37,10 @@ Kits link to the lessons; they do not copy them. Read the lesson before you teac
 | [M10 Deployment and operations](kits/m10-operations.md) | [M10](../m10-operations/README.md) | [outline](slides/m10-operations.md) · [deck](slides/m10-operations.html) |
 | [Capstone](kits/capstone.md) | [Capstone](../capstone/README.md) | [outline](slides/capstone.md) · [deck](slides/capstone.html) |
 
+## Using the practice page
+
+The [practice page](../practice/README.md) works well as a warm-up: one card on the screen, everybody shows one, two or three fingers, then two people with different answers explain. Four cards take about ten minutes (an estimate). Let the group argue before you click.
+
 ## Using the slides
 
 **To present:** download or clone the repository and open the `.html` deck in a browser (GitHub shows its source instead of the slides). Arrow keys move, **N** shows the speaker notes, Print makes a PDF. The lesson diagrams need an internet connection; offline you see their text.

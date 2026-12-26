@@ -12,3 +12,5 @@ A clear mental model: what agentic engineering is, the agentic SDLC, what agents
 Previous module: [M03](../m03-setup/README.md).
 
 **Concept summary:** Chapters 1 to 4 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidate this module (read them before, after or alongside).
+
+**Practise:** the [practice page](../practice/README.md) has six decision cards for this module.

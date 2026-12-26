@@ -15,6 +15,18 @@ A type hint is *checkable intent*. "This function takes a list of entries and re
 
 A label on a box says what is inside. A *true* label saves everyone time. A *wrong* label ("screws" on a box of nails) is worse than none, because people trust it. An agent writes labels quickly and does not always check them. Your job is to read each label and ask: is that true, and is it as precise as it should be?
 
+### The picture
+
+Types catch a whole class of mistakes before anything runs.
+
+```mermaid
+flowchart LR
+  A["Function with type hints"] --> B["Type checker reads it, nothing runs"]
+  B -->|"does not fit"| F["Fix now, in seconds"]
+  B -->|"fits"| T["Tests: is the answer right?"]
+  F --> A
+```
+
 ## Concepts
 
 **Type hints.** Annotations that say what a value should be: `def total(entries: list[Entry]) -> int:`. Python does not enforce them when running; a **type checker** (mypy, or pyright) reads them and reports contradictions without running the program.

@@ -11,6 +11,20 @@ When an agent writes the code, the engineer's job becomes three duties. **Qualit
 
 **What the three duties look like on an ordinary day.** *Quality* means that the checks (tests, linters, CI) exist and have been seen to fail before you rely on them. *Verdict* means that after reading, you write one of two words and one reason, in the pull request, where others can read it. *Answerability* means that if a colleague asks next month "why does this work this way", you can answer without re-running the agent. A useful test: could you explain the change to a new teammate in two minutes using only the spec, the diff and the test output? If not, you are not done reviewing, however green the build.
 
+### The picture
+
+Three duties that stay with you, whoever typed the code.
+
+```mermaid
+flowchart TD
+  O["You own what you merge"] --> Q["Quality: checks exist before"]
+  O --> V["Verdict: ship or block, with a reason"]
+  O --> A["Answerability: you can explain it"]
+  Q --> E["Evidence"]
+  V --> E
+  A --> E
+```
+
 ## Why it is needed now
 Code review used to be partly a conversation between two people who both understood the code. With agents, a diff can appear that nobody has thought about yet, in volume. The risk is a quiet shift where "the tests are green" replaces "I understand and accept this".
 

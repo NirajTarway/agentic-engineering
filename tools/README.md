@@ -10,4 +10,10 @@ When you change a lab's `check.py` (and so its starter score), update the `EXPEC
 
 **Slides:** `python tools/build_slides.py` turns the outlines in `facilitator/slides/*.md` into HTML decks and adds each lesson's diagram. Run it after changing an outline or a diagram; CI runs it with `--check` and fails if a deck is out of date.
 
+**Practice page:** `python tools/build_practice.py` builds `practice/index.html` from the cards and checks them: fields, lessons, and that the best option cannot be guessed from its position or length. `node practice/test_formulas.mjs` tests the simulators against the numbers of the lessons.
+
+**Links to AI Odyssey:** some of its lessons are still being written. `tools/odyssey_in_progress.json` lists them, and `python tools/odyssey_links.py` puts a mark with a free alternative behind each link. When a lesson is finished, delete its line and run the tool again: the marks disappear. `--live` asks GitHub which lessons are finished.
+
+CI runs all of these with `--check`.
+
 **Honest limit:** the script has run on Windows (by hand) and on Linux (GitHub Actions). It has not run on macOS.

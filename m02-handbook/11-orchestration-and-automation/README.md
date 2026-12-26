@@ -9,6 +9,20 @@
 ## What it is
 **Orchestration** is arranging more than one agent, or an agent plus other tools, to do a job. **Single** is the default; **sequential** (phases, hand-offs) suits big work; **parallel** suits independent parts that are long enough to be worth the overhead. The **orchestration tax** is the real cost: briefing, merging, reviewing, context switching. In a **leader/worker** pattern the leader plans and integrates and workers do narrow tasks with narrow context, each with a short brief (Goal, Inputs, Done when, Return). **Shared state** (a plan file and a progress log) carries what must survive between sessions. **MCP** (Model Context Protocol) lets an agent call tools served by small programs, and each tool widens both power and risk. **Parallel agents** each work in their own **git worktree** on their own branch. **Automation** runs an agent headless, in CI or on a pull request; unattended means read-only, narrow permissions, bounded and loud on failure. **Human approval checkpoints** put a person at the points where a wrong "go" is costly or irreversible.
 
+### The picture
+
+Start with one agent. Every step to the right must pay for its overhead.
+
+```mermaid
+flowchart LR
+  Q{"Independent parts, each long enough?"} -->|no| O["One agent"]
+  Q -->|yes| L["Leader writes briefs"]
+  L --> A["Worker A"]
+  L --> B["Worker B"]
+  A --> M["Merge and review: the tax"]
+  B --> M
+```
+
 ## Why it is needed now
 One agent can already produce more than you can review. Running several seems like free multiplication, and tools make it easy. But your review attention is the limit, and agents that edit the same lines at the same time produce conflicts that merge cleanly and are still wrong.
 

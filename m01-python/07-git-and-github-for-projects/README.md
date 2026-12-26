@@ -15,6 +15,17 @@ Git is the undo button for agent work: an agent that edits twenty files is only 
 
 A repository is a lab notebook that nobody can erase. That is its strength (you can always go back) and its danger (anything you ever wrote in it, including a password, stays readable). So you decide *what* goes in before it goes in, and you write each entry so that a stranger, or you in six months, understands it.
 
+### The picture
+
+Where a change lives on its way to others, and where a secret must be stopped.
+
+```mermaid
+flowchart LR
+  W["Working folder"] -->|"git add"| S["Staged"] -->|"git commit"| H["Local history"] -->|"git push"| R["GitHub"]
+  R --> PR["Pull request and checks"] --> M["main"]
+  K["Secret in a file"] -.->|"stop here: .gitignore"| W
+```
+
 ## Concepts
 
 **Commit.** A saved snapshot plus a message. Small commits (one idea each) with specific messages ("Add search function for notes", not "update") make history something you can read, review and undo piece by piece.

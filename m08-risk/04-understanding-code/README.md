@@ -15,6 +15,19 @@ When code was cheap to write only by hand, the author understood it by default. 
 
 A town grows by letting a robot build houses. Each house passes inspection. Years later, a pipe bursts, and nobody has the plan of where the pipes run. The houses were never the problem; the missing map was.
 
+### The picture
+
+Do not merge what nobody can explain.
+
+```mermaid
+flowchart LR
+  C["Agent-written code"] --> P["Predict: what does it return?"] --> R["Run it"]
+  R -->|"wrong prediction"| Q["Ask, read, draw it"] --> P
+  R -->|"right"| E["Explain it in two minutes"]
+  E -->|"cannot"| Q
+  E -->|"can"| M["Merge, with a note for the next person"]
+```
+
 ## Concepts
 
 **Comprehension debt.** The gap between the code that exists and what the people responsible for it understand. The idea comes from Addy Osmani's writing on AI-assisted development (the lesson's planning notes cite it; not re-read for this lesson). Like technical debt, it grows quietly because working code gives no signal, and it is paid back with interest when something breaks or must change.

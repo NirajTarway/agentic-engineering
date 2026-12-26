@@ -10,3 +10,5 @@ Put every practice together on realistic work: a real case study, a greenfield p
 | [M09-04 Debugging and incidents with an agent](04-debugging-and-incidents/README.md) | done (awaiting review) |
 
 **Concept summary:** Chapter 13 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidates this module (read them before, after or alongside).
+
+**Practise:** the [practice page](../practice/README.md) has six decision cards for this module.

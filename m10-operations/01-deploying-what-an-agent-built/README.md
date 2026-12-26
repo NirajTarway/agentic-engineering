@@ -38,7 +38,7 @@ flowchart LR
 3. **Side by side, with one pointer.** Each version has its own folder. A tiny file (or a link, or a load balancer setting) says which one is live. Switching changes the pointer only, so going back is as fast as going forward. Never overwrite an installed version: a fix gets a new number.
 4. **Health check with a version.** "It answers 200" is not enough. Ask the running program which version it is. Otherwise a deployment that silently kept the old files looks perfect.
 5. **Configuration stays outside.** Settings and secrets come from the environment, not from the build. The same build can then run in test and in production, and there is no key in the files an agent reads.
-6. **Containers** do the same with an image instead of a folder: built once, tagged, started next to the old one. AI Odyssey teaches Docker: [Docker basics](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/04-docker-basics).
+6. **Containers** do the same with an image instead of a folder: built once, tagged, started next to the old one. To learn Docker itself: [Docker basics](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/04-docker-basics) ([being written; read this until then](../../WHILE_YOU_WAIT.md#docker)).
 
 **What the agent may do.** It may write the script, run it against a test folder, read the failure and propose a fix. It should not hold production credentials, approve its own deployment or "try again" on the live system. The person decides when users get the new version (M07-07), and the pipeline, not the agent, has the rights to do it.
 
@@ -83,7 +83,7 @@ The lab checks a version on a spare port, switches a pointer, and stops there. I
 
 - [Martin Fowler: Blue Green Deployment](https://martinfowler.com/bliki/BlueGreenDeployment.html)
 - [The Twelve-Factor App: Config](https://12factor.net/config)
-- [AI Odyssey: Docker basics](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/04-docker-basics)
+- [AI Odyssey: Docker basics](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/04-docker-basics) ([being written; read this until then](../../WHILE_YOU_WAIT.md#docker))
 
 ## Navigation
 

@@ -26,7 +26,20 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
   M --&gt;|yes| V["You review"]
 </pre></div><div class="note"><p>Test-first with an agent. The red run is what gives the green run its meaning.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M06 Harnesses and Loops</div><h2>M06-02: Agentic manual testing</h2><div class="b"><ul><li><strong>Idea:</strong> Green tests cover what the author imagined; use the thing.</li><li><strong>Watch for:</strong> Skipping the written record; fixing before writing a failing test.</li></ul></div><div class="note"><p>Say: Try empty, odd, missing, malformed and repeated inputs. Demonstrate: Use the CLI with an empty file live.</p></div></section>
+<section class="s "><div class="tag">M06-02</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  G["Tests are green"] --&gt; U["Use it like a person: real command, odd input"]
+  U --&gt;|"surprise"| N["Note: input, output, expected"]
+  N --&gt; T["New failing test"] --&gt; F["Fix"] --&gt; G
+  U --&gt;|"no surprise"| E["Keep the notes as evidence"]
+</pre></div><div class="note"><p>Green tests cover what somebody thought of. Using the program finds the rest.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M06 Harnesses and Loops</div><h2>M06-03: Static checks</h2><div class="b"><ul><li><strong>Idea:</strong> Linters and type checkers find bug classes tests miss; one command, able to fail.</li><li><strong>Watch for:</strong> <code>noqa</code>, <code>type: ignore</code>, loosened config; fixes that change behaviour.</li></ul></div><div class="note"><p>Say: Silencing is the enemy: fix the cause. Demonstrate: Plant a defect and show the command fail.</p></div></section>
+<section class="s "><div class="tag">M06-03</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  C["check command"] --&gt; R["Lint"] --&gt; Y["Types"] --&gt; T["Tests"] --&gt; O["Exit code 0"]
+  R --&gt;|"finding"| X["Exit code 1"]
+  Y --&gt;|"finding"| X
+  T --&gt;|"failure"| X
+  X --&gt; A["Agent or person fixes the cause"] --&gt; C
+</pre></div><div class="note"><p>One command, and it must be able to fail.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M06 Harnesses and Loops</div><h2>M06-04: Sandboxes, permissions and secrets</h2><div class="b"><ul><li><strong>Idea:</strong> Least privilege; secrets out of reach; outside text is data.</li><li><strong>Watch for:</strong> Broad allow lists; real keys anywhere near the lab.</li></ul></div><div class="note"><p>Say: Allow, ask, deny: think worst case and reversibility. Demonstrate: Classify one action live and argue the reverse.</p></div></section>
 <section class="s "><div class="tag">M06-04</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
   A["Agent proposes an action"] --&gt; R{"Rule"}
@@ -57,7 +70,21 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
   N --&gt;|"no: send the failure back"| A
 </pre></div><div class="note"><p>Check the evidence before you believe the result, and decide every exit in advance.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M06 Harnesses and Loops</div><h2>M06-07: Reviewing an agent's work</h2><div class="b"><ul><li><strong>Idea:</strong> Diff first, shape before lines, description last; verdict with a reason.</li><li><strong>Watch for:</strong> Starting with the description; stopping at green CI.</li></ul></div><div class="note"><p>Say: You are answerable for what ships, whoever typed it. Demonstrate: Review one PR aloud with the checklist.</p></div></section>
+<section class="s "><div class="tag">M06-07</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  S["Shape: which files, how big?"] --&gt; L["Lines: scope, edges, errors, tests"] --&gt; E["Evidence: run it yourself"] --&gt; D["Description: does it match?"] --&gt; V{"Verdict"}
+  V --&gt;|ship| M["Merge, with a reason"]
+  V --&gt;|block| B["One reason and what would change it"]
+</pre></div><div class="note"><p>Read in this order. The agent's own summary comes last, because it is a claim.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M06 Harnesses and Loops</div><h2>M06-08: Evaluating your agent setup</h2><div class="b"><ul><li><strong>Idea:</strong> One run proves little; change one thing; hidden checks.</li><li><strong>Watch for:</strong> Concluding from one run; counting test edits as passes.</li></ul></div><div class="note"><p>Say: Say what you can and cannot conclude. Demonstrate: Show two runs of the same task with different results.</p></div></section>
+<section class="s "><div class="tag">M06-08</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  T["Fixed tasks with checks"] --&gt; A["Setup A, several runs"]
+  T --&gt; B["Setup B: one change, several runs"]
+  A --&gt; C["Compare: solved, time, review effort"]
+  B --&gt; C
+  C --&gt; Q{"Bigger than the noise?"}
+  Q --&gt;|yes| K["Keep the change"]
+  Q --&gt;|no| N["No claim: more tasks, or leave it"]
+</pre></div><div class="note"><p>Change one thing, run the same tasks again, compare more than one run.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M06 Harnesses and Loops</div><h2>Discuss</h2><div class="b"><ul><li>How would you know your CI gate can fail?</li><li>What would you never let an agent do unasked?</li><li>Which fake-done trick would fool your current setup?</li></ul></div><div class="note"><p>Give two minutes of silent writing first, then pairs, then the group. Listen for: break something on purpose, see it red, see the merge blocked; delete, push, install, read secrets; an honest answer, with a guard</p></div></section>
 <section class="s "><div class="tag">M06 Harnesses and Loops</div><h2>Live demo</h2><div class="b"><ul><li>Show a failing test and the agent's 'all tests pass' report.</li><li>Run the tests: green. Open the diff: an assertion was weakened.</li><li>Ask the room what guard would catch this automatically; sketch it.</li><li>Run the guard (the lab's example) and show it fail the run.</li></ul></div><div class="note"><p>If it goes wrong: If the agent does not weaken a test on its own, do it yourself as 'what an agent might do' and show that the guard catches it.</p></div></section>
 <section class="s "><div class="tag">M06 Harnesses and Loops</div><h2>Your turn: the lab</h2><div class="b"><ul><li>Each learner has locked tests, a manual-test record, one check command, a permissions policy, a CI workflow proven by failures, a loop guard, a review verdict, and a benchmark report.</li></ul></div><div class="note"><p>Learners work; you walk around and ask 'what does the check say?' rather than answering.</p></div></section>

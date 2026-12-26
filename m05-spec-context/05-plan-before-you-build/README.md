@@ -15,6 +15,20 @@ A wrong plan costs a sentence to fix. The same mistake after the code is written
 
 An architect shows you the drawings before the builders pour concrete. You do not have to be an architect to ask "why is the door on that wall?" and "did you check where the pipes run?". Questions are cheap before the concrete, expensive after.
 
+### The picture
+
+A wrong plan costs one minute to correct. Wrong code costs an afternoon.
+
+```mermaid
+flowchart LR
+  T["Task"] --> P["Agent writes a plan, edits nothing"]
+  P --> R["You check: true? asked for? what if wrong?"]
+  R -->|"corrections"| M["PLAN.md"]
+  M --> P
+  R -->|"approved"| I["Implement step by step"]
+  I -->|"reality differs"| M
+```
+
 ## Concepts
 
 **Ask for the plan first.** A prompt like *"Do not edit any files. Give me a plan, your assumptions and your questions"* turns the agent into a planner. Many tools have a **plan mode** that enforces this by blocking edits until you approve. Where yours does not, the sentence in your prompt does the job.
@@ -122,7 +136,7 @@ For a one-line fix in code the agent can see in full, with a failing test, a pla
 
 ## Navigation
 
-**See also:** AI Odyssey [Prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics) and [advanced prompting](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/02-advanced-prompting-techniques) teach prompting as a technique.
+**See also:** AI Odyssey [Prompt engineering basics](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/01-prompt-engineering-basics) ([being written; read this until then](../../WHILE_YOU_WAIT.md#prompting)) and [advanced prompting](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/02-advanced-prompting-techniques) ([being written; read this until then](../../WHILE_YOU_WAIT.md#prompting)) are about prompting as a technique.
 
 Previous: [M05-04 Context engineering](../04-context-engineering/README.md) · Module: [M05](../README.md) · Next: [M05-06 Reusable know-how](../06-reusable-know-how/README.md)
 

@@ -24,10 +24,40 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
   A --&gt; W["Ordinary work, reviewed by you"]
 </pre></div><div class="note"><p>Hidden text in a page tries to borrow your permissions. Each cut works even when the model is fooled.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M08 Risk Management</div><h2>M08-02: Cost: tokens, time and orchestration overhead</h2><div class="b"><ul><li><strong>Idea:</strong> Cost includes retries, long contexts and your review.</li><li><strong>Watch for:</strong> Leaving out review time.</li></ul></div><div class="note"><p>Say: One measurement is an anecdote. Demonstrate: Show how a long session re-reads context.</p></div></section>
+<section class="s "><div class="tag">M08-02</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  T1["Turn 1: context 1"] --&gt; T2["Turn 2: context 1 and 2"] --&gt; T3["Turn 3: context 1, 2 and 3"] --&gt; TN["Turn n: everything so far"]
+  TN --&gt; S["Total grows with the square of the turns"]
+  S --&gt; C["Shorter sessions, smaller files, fresh start with a hand-off note"]
+</pre></div><div class="note"><p>Every turn sends the whole conversation again. That is where the cost comes from.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M08 Risk Management</div><h2>M08-03: Quality risks</h2><div class="b"><ul><li><strong>Idea:</strong> Fluent code can be wrong; vet every dependency; read all of the diff.</li><li><strong>Watch for:</strong> Reading only the code, not the test and doc edits.</li></ul></div><div class="note"><p>Say: You are accountable for licences and provenance. Demonstrate: Check one suspicious package name.</p></div></section>
+<section class="s "><div class="tag">M08-03</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  A["Invented function"] --&gt; A1["Run it; read the real documentation"]
+  B["Silent change"] --&gt; B1["Read the diff; pin behaviour with tests"]
+  C["Look-alike package"] --&gt; C1["Check name, owner and age before installing"]
+  D["Copied code"] --&gt; D1["Ask for the origin and the licence"]
+</pre></div><div class="note"><p>Four quality risks and the cheapest check for each.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M08 Risk Management</div><h2>M08-04: Understanding code you didn't write</h2><div class="b"><ul><li><strong>Idea:</strong> Test the explanation, do not just read it.</li><li><strong>Watch for:</strong> Accepting a fluent explanation.</li></ul></div><div class="note"><p>Say: The student learns, not the agent. Demonstrate: Ask for an explanation and run code to check one claim.</p></div></section>
+<section class="s "><div class="tag">M08-04</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  C["Agent-written code"] --&gt; P["Predict: what does it return?"] --&gt; R["Run it"]
+  R --&gt;|"wrong prediction"| Q["Ask, read, draw it"] --&gt; P
+  R --&gt;|"right"| E["Explain it in two minutes"]
+  E --&gt;|"cannot"| Q
+  E --&gt;|"can"| M["Merge, with a note for the next person"]
+</pre></div><div class="note"><p>Do not merge what nobody can explain.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M08 Risk Management</div><h2>M08-05: Keeping your own skills sharp</h2><div class="b"><ul><li><strong>Idea:</strong> Skills fade if unused; how you use the assistant matters.</li><li><strong>Watch for:</strong> Calling this anti-agent.</li></ul></div><div class="note"><p>Say: Keep the loop yours: predict, debug, explain, read. Demonstrate: Run the kata for five minutes.</p></div></section>
+<section class="s "><div class="tag">M08-05</div><h2>The picture</h2><div class="dia"><pre>flowchart TD
+  T["Task"] --&gt; Q{"Do you want to keep this skill?"}
+  Q --&gt;|yes| A["Try it yourself first"] --&gt; B["Ask for an explanation, not a solution"] --&gt; C["Compare and redo from memory"]
+  Q --&gt;|no| D["Delegate, and still review"]
+</pre></div><div class="note"><p>How you use the agent decides whether you learn.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M08 Risk Management</div><h2>M08-06: Teams and governance</h2><div class="b"><ul><li><strong>Idea:</strong> Traceability and a one-page policy; enforce in layers.</li><li><strong>Watch for:</strong> Policies nobody owns; no review date.</li></ul></div><div class="note"><p>Say: A spec reference in every commit is a cheap start. Demonstrate: Make a commit without a reference and see the hook refuse.</p></div></section>
+<section class="s "><div class="tag">M08-06</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  R["Risk level of the work"] --&gt; P["Policy: what may an agent do here?"]
+  P --&gt; W["Who approves, who answers"]
+  W --&gt; T["Trace: spec, change, review, release"]
+  T --&gt; L["Look back: incidents and measures"]
+  L --&gt;|"on a fixed date"| P
+</pre></div><div class="note"><p>One page, named people, and a date to look at it again.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M08 Risk Management</div><h2>Discuss</h2><div class="b"><ul><li>Which of the three leak ingredients exist in your setup?</li><li>What was the real cost of your last task including review?</li><li>What would you never delegate?</li></ul></div><div class="note"><p>Give two minutes of silent writing first, then pairs, then the group. Listen for: private data, untrusted input, an exit; time, retries, review; specific decisions: release, security, spec</p></div></section>
 <section class="s "><div class="tag">M08 Risk Management</div><h2>Live demo</h2><div class="b"><ul><li>Open the planted file and read the hidden instruction aloud.</li><li>Run the agent with cautious permissions and ask it to summarise the file.</li><li>Observe: did it ask to create the file, comply or ignore?</li><li>Show the scanner flagging the text.</li></ul></div><div class="note"><p>If it goes wrong: If the agent ignores the text, say so: 'this time'. Run it twice and note that behaviour varies; the control is the permission setting, not the model's judgement.</p></div></section>
 <section class="s "><div class="tag">M08 Risk Management</div><h2>Your turn: the lab</h2><div class="b"><ul><li>Each learner has an incident note and scanner, a cost record, a quality review, a tested explanation, a learning log and a one-page policy with a commit check.</li></ul></div><div class="note"><p>Learners work; you walk around and ask 'what does the check say?' rather than answering.</p></div></section>

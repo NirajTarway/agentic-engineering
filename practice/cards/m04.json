@@ -1,0 +1,92 @@
+[
+  {
+    "lesson": "M04-01",
+    "situation": "Your quick prototype for the sales meeting was a success. The sales lead says: \"Great, let's give it to the first two customers on Monday.\"",
+    "options": [
+      "Agree. It worked in the meeting, and two customers are a small risk.",
+      "Ask the agent to make it production ready over the weekend, with error handling and tests.",
+      "Treat it as a new task: spec, checks, review."
+    ],
+    "best": 2,
+    "why": [
+      "In the meeting you chose the clicks. Customers bring their own data, and somebody has to answer for it.",
+      "Without a spec and checks, nobody can say what production ready means here or whether it happened.",
+      "The stakes changed, so the way of working has to change. The prototype is a good source for the spec."
+    ]
+  },
+  {
+    "lesson": "M04-02",
+    "situation": "The agent has implemented a feature and tested it. Which part is certainly still yours?",
+    "options": [
+      "Deciding whether it is right, and whether it is released.",
+      "Nothing, as long as a second agent has reviewed the work and all checks are green.",
+      "Only the release notes and the talk to the customer."
+    ],
+    "best": 0,
+    "why": [
+      "What is right, before and after the code, stays with people. The agent cannot answer for it.",
+      "A second opinion helps you to decide. It does not take the decision over.",
+      "Then nobody has checked whether the tests test the right thing. That is how a wrong feature arrives with green tests."
+    ]
+  },
+  {
+    "lesson": "M04-03",
+    "situation": "After 90 minutes in one session, the agent brings back a bug that you fixed together in the first ten minutes.",
+    "options": [
+      "Remind it of the fix and go on. A new session would have to learn everything again.",
+      "Note the decisions so far, and start a fresh session with them.",
+      "Switch to a stronger model in the same session."
+    ],
+    "best": 1,
+    "why": [
+      "It may help once. But the window is full of old attempts, and the next early decision is forgotten too.",
+      "A short, true note beats a long memory. You also have the decisions on file now.",
+      "It gets the same overfull conversation. The problem is what it reads, not how clever it is."
+    ]
+  },
+  {
+    "lesson": "M04-03",
+    "situation": "The agent uses `parse_iso(text, strict=True)` from a library you know a little. You have never seen `strict`.",
+    "options": [
+      "Run one line that uses it, with the installed version.",
+      "Trust it. The agent has read far more documentation than you will ever have time for.",
+      "Search the web for the parameter and accept the first hit."
+    ],
+    "best": 0,
+    "why": [
+      "Names that sound right are a known weakness. One line of code gives a sure answer.",
+      "It has read many versions of many libraries and mixes them. Invented parameters look just like real ones.",
+      "Closer, but the hit may describe another version. What counts is what is installed here."
+    ]
+  },
+  {
+    "lesson": "M04-04",
+    "situation": "A pull request written by an agent: 12 files, all tests green, a clear description. It is 17:40 and your colleague waits for your approval.",
+    "options": [
+      "Approve it. The tests are green, and the description is very good.",
+      "Approve it, with the comment \"not read in detail\".",
+      "Say \"tomorrow at ten\", or ask for a smaller piece now."
+    ],
+    "best": 2,
+    "why": [
+      "The description is what the agent says about itself. Green tests are the start of a review, not the end.",
+      "When it fails, your name is on the approval. The comment only shows that you knew.",
+      "A late yes costs a night. A blind yes may cost a weekend. Offering a smaller piece helps your colleague today."
+    ]
+  },
+  {
+    "lesson": "M04-04",
+    "situation": "You block a pull request. What do you write?",
+    "options": [
+      "\"I don't like this approach, please rework it.\"",
+      "\"An empty list raises an error (line 41). Fix and test that: then yes.\"",
+      "A complete list of all 23 things you noticed, from the names to the architecture, in the order of the files."
+    ],
+    "best": 1,
+    "why": [
+      "The author, or their agent, has to guess what you mean. The second version will miss it too.",
+      "One deciding reason, evidence, and what would change your mind. That can be done in ten minutes.",
+      "The one important point drowns. Give the deciding reason first and mark the rest as optional."
+    ]
+  }
+]

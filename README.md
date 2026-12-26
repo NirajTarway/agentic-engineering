@@ -4,7 +4,7 @@ A free, self-paced, hands-on course: build software **with** AI agents, in a dis
 
 Planning, decisions and generation prompts live in the sibling `Agentic_Engineering` workspace.
 
-Sister courses: [AI Odyssey](https://github.com/NirajTarway/ai-odyssey) (how the techniques work) and [AI Engineering: Building AI Products](https://github.com/NirajTarway/AI-Engineering) (building, evaluating and operating products on foundation models).
+Sister courses: [AI Odyssey](https://github.com/NirajTarway/ai-odyssey) (how the techniques work; its lessons on LLMs, agents and MLOps are still being written, see [free lessons for the time until then](WHILE_YOU_WAIT.md)) and [AI Engineering: Building AI Products](https://github.com/NirajTarway/AI-Engineering) (building, evaluating and operating products on foundation models).
 
 ## Modules
 
@@ -44,10 +44,12 @@ Commit messages in the history keep the old IDs.
 - **Extras:** [Books and references](REFERENCES.md) · [Coverage and overlap audit](COVERAGE.md) (what overlaps with AI Odyssey, what neither course covers) · [Glossary](GLOSSARY.md) · [Facilitator Guide](facilitator/README.md) (if you will teach it) · [maintainer tools](tools/README.md)
 
 ## Using a lesson
-Read the lesson `README.md` (the key lessons of M04 to M10 have a diagram), do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
+Read the lesson `README.md` (every lesson and handbook chapter has a picture; say it in your own words before you read on), do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
+
+After a module, open the [practice page](practice/README.md): 48 short situations from real working days (what do you do?), with a reason for every answer, and three simulators: the cost of a long session, one agent or several, and the review queue. It is one file, works offline and sends nothing anywhere.
 
 Licence: code [MIT](LICENSE), written content [CC BY 4.0](LICENSE-CONTENT.md).
 
 ## Honest limits
 
-Cursor's documentation was not checked, and several "In your tool" sections say "not checked". Reference reviews, reports and cost examples are composed for teaching, not measured agent runs. Facts about tools change quickly: verify them against current documentation.
+Cursor's documentation was not checked, and several "In your tool" sections say "not checked". Reference reviews, reports and cost examples are composed for teaching, not measured agent runs; the exception is the session in [M09-01](m09-practice/01-case-study-ai-odyssey/README.md), which happened, told by the agent that did the work. The simulators calculate with your numbers and measure nothing. No learner has tried the course yet. Facts about tools change quickly: verify them against current documentation.

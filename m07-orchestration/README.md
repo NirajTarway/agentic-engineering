@@ -15,3 +15,5 @@ Coordinate several agents (or several sessions of one) on bigger work, with shar
 Previous module: [M06](../m06-harnesses-loops/README.md).
 
 **Concept summary:** Chapter 11 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidates this module (read them before, after or alongside).
+
+**Practise:** the [practice page](../practice/README.md) has six decision cards for this module, and a simulator for one agent or several.

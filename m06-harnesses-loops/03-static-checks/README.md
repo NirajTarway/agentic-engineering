@@ -15,6 +15,19 @@ Tests check the cases you wrote down. **Static checks** read the code without ru
 
 A spell-checker does not know what you meant to write, but it catches the typos you never see. A type checker is a spell-checker for the *shapes* of your data.
 
+### The picture
+
+One command, and it must be able to fail.
+
+```mermaid
+flowchart LR
+  C["check command"] --> R["Lint"] --> Y["Types"] --> T["Tests"] --> O["Exit code 0"]
+  R -->|"finding"| X["Exit code 1"]
+  Y -->|"finding"| X
+  T -->|"failure"| X
+  X --> A["Agent or person fixes the cause"] --> C
+```
+
 ## Concepts
 
 **Linter** (here `ruff`): applies rules about style and likely bugs. Rules come in families named by a code prefix: `E` (pycodestyle errors), `F` (pyflakes: unused names, undefined names), `I` (import order), `B` (bugbear: likely bugs such as a mutable default), `UP` (use modern Python syntax).

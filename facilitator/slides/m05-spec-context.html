@@ -21,7 +21,26 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
   C -.-&gt;|"a case nobody decided"| Q
 </pre></div><div class="note"><p>One rule, followed from the request to a check that can fail.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M05 Spec-First and Context Engineering</div><h2>M05-02: Breaking work into small, scoped tasks</h2><div class="b"><ul><li><strong>Idea:</strong> Slice vertically; one task, one commit, with its test.</li><li><strong>Watch for:</strong> Horizontal slices; cards too big; commits that bundle two cards.</li></ul></div><div class="note"><p>Say: Show a task card and a diff outside its 'files likely touched'. Demonstrate: Count the files in a learner's commit against their card.</p></div></section>
+<section class="s "><div class="tag">M05-02</div><h2>The picture</h2><div class="dia"><pre>flowchart TD
+  F["Task card"] --&gt; A{"Works end to end?"}
+  A --&gt;|yes| B{"Has its own test?"}
+  B --&gt;|yes| C{"Can you review it in one sitting?"}
+  C --&gt;|yes| G["Give it to the agent, one commit"]
+  A --&gt;|no| X["Cut again"]
+  B --&gt;|no| X
+  C --&gt;|no| X
+  X --&gt; F
+</pre></div><div class="note"><p>Is this card small enough? If one answer is no, cut again.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M05 Spec-First and Context Engineering</div><h2>M05-03: Repo instruction files</h2><div class="b"><ul><li><strong>Idea:</strong> A short, true briefing the agent reads every session; test it by rerunning the task.</li><li><strong>Watch for:</strong> Long wish-lists; stale lines; forgetting that tools name the file differently.</li></ul></div><div class="note"><p>Say: Instructions guide; checks enforce. Demonstrate: Run the request without the file, add the file, run again; compare.</p></div></section>
+<section class="s "><div class="tag">M05-03</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  W["Write: commands, rules, limits"] --&gt; N["New session, no other help"]
+  N --&gt; Q{"Did it follow the file?"}
+  Q --&gt;|yes| K["Keep the line"]
+  Q --&gt;|no| S{"Can a check enforce it?"}
+  S --&gt;|yes| H["Move it into a hook or CI"]
+  S --&gt;|no| W2["Say it shorter and clearer"]
+  W2 --&gt; N
+</pre></div><div class="note"><p>An instruction file is tested like code: does a fresh session do the right thing?</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M05 Spec-First and Context Engineering</div><h2>M05-04: Context engineering</h2><div class="b"><ul><li><strong>Idea:</strong> The window is a budget; wrong context is worse than none.</li><li><strong>Watch for:</strong> Pasting whole files 'to be safe'; continuing a long session instead of a fresh one.</li></ul></div><div class="note"><p>Say: Point to the source of truth instead of pasting copies. Demonstrate: Show three runs of the same bug with different context and compare the patches.</p></div></section>
 <section class="s "><div class="tag">M05-04</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
   I{"Does this task need it?"} --&gt;|"yes, and it is short"| G["Give it: failing output, relevant file, the one rule"]
@@ -32,6 +51,14 @@ body.n #notes{display:block}body:has(.title.on) #bar{color:#d1e9ff}.note{display
   W --&gt;|"session gets long"| H["Hand-off note"] --&gt; N["Fresh session"]
 </pre></div><div class="note"><p>The window is a budget: decide what goes in, what stays a pointer and what stays out.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M05 Spec-First and Context Engineering</div><h2>M05-05: Plan before you build</h2><div class="b"><ul><li><strong>Idea:</strong> Review the plan like a design; assumptions hide mistakes.</li><li><strong>Watch for:</strong> Approving the plan without checking claims; forgetting constraints (no new dependencies).</li></ul></div><div class="note"><p>Say: Ask the agent for a plan, no edits, and questions first. Demonstrate: Find the claim in the plan that is false by running one <code>grep</code>.</p></div></section>
+<section class="s "><div class="tag">M05-05</div><h2>The picture</h2><div class="dia"><pre>flowchart LR
+  T["Task"] --&gt; P["Agent writes a plan, edits nothing"]
+  P --&gt; R["You check: true? asked for? what if wrong?"]
+  R --&gt;|"corrections"| M["PLAN.md"]
+  M --&gt; P
+  R --&gt;|"approved"| I["Implement step by step"]
+  I --&gt;|"reality differs"| M
+</pre></div><div class="note"><p>A wrong plan costs one minute to correct. Wrong code costs an afternoon.</p><p>Ask someone to walk through it with an example of their own.</p></div></section>
 <section class="s "><div class="tag">M05 Spec-First and Context Engineering</div><h2>M05-06: Reusable know-how</h2><div class="b"><ul><li><strong>Idea:</strong> Hoard what you know how to do: examples, prompts, hooks.</li><li><strong>Watch for:</strong> Hooks that are too big or hidden; examples that do not run.</li></ul></div><div class="note"><p>Say: Use a hook when it must happen every time. Demonstrate: Run the learner's hook on a bad edit and watch it fire.</p></div></section>
 <section class="s "><div class="tag">M05-06</div><h2>The picture</h2><div class="dia"><pre>flowchart TD
   A{"Must it happen every time, automatically?"} --&gt;|yes| H["Hook"]

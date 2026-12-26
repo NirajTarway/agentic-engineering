@@ -16,3 +16,5 @@ Give the agent a harness: tests, checks, sandboxes and gates that tell it, and y
 Previous module: [M05](../m05-spec-context/README.md).
 
 **Concept summary:** Chapters 9 and 10 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidate this module (read them before, after or alongside).
+
+**Practise:** the [practice page](../practice/README.md) has six decision cards for this module, and the review-queue simulator.

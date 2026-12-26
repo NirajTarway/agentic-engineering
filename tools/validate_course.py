@@ -79,7 +79,8 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 
 link = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(#[^)]*)?\)")
 for md in ROOT.rglob("*.md"):
     if any(p in (".git", "work", ".venv", ".pytest_cache") for p in md.parts): continue
-    for t in link.findall(md.read_text(encoding="utf-8", errors="replace")):
+    text = re.sub(r"```.*?```|`[^`\n]*`", "", md.read_text(encoding="utf-8", errors="replace"), flags=re.S)  # code is not links
+    for t in link.findall(text):
         t = t[0]
         if re.match(r"[a-z]+:", t) or t.startswith("mailto"): continue
         if not (md.parent / t).exists(): fail(f"broken link {md.relative_to(ROOT)} -> {t}")

@@ -19,6 +19,18 @@ Now picture asking differently: "It must always add up to the exact total. A per
 
 Neither colleague was smarter. In the second case *you* did the engineering: you decided what "correct" means before any code existed.
 
+### The picture
+
+Same task, same agent, two ways of working. Only one of them tells you whether it is right.
+
+```mermaid
+flowchart TD
+  T["One task"] --> A["Way 1: 'make it work'"]
+  T --> B["Way 2: spec and tests first"]
+  A --> A1["Looks right"] --> A2["Hidden edge cases fail"]
+  B --> B1["Red tests"] --> B2["Green tests"] --> B3["You know what works"]
+```
+
 ## Concepts
 
 **Vibe coding.** Prompting loosely, accepting what comes back and judging it by whether it seems to work. It is a fine way to explore an idea or build a throwaway script. It is a poor way to build something others rely on, because "seems to work" is not evidence. (M04-01 places it on a spectrum.)

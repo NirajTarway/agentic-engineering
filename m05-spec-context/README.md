@@ -14,3 +14,5 @@ Define boundaries, instructions and constraints **before** the agent writes code
 Previous module: [M04](../m04-introduction/README.md).
 
 **Concept summary:** Chapters 5 to 8 of the [M02 Concept Handbook](../m02-handbook/README.md) consolidate this module (read them before, after or alongside).
+
+**Practise:** the [practice page](../practice/README.md) has six decision cards for this module.

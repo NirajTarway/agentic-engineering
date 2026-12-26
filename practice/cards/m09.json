@@ -1,0 +1,92 @@
+[
+  {
+    "lesson": "M09-01",
+    "situation": "You study a project's commit history for a report. A commit says: \"All notebooks tested in two environments.\" What may you write?",
+    "options": [
+      "\"The project was thoroughly tested by its authors.\"",
+      "\"The commit message says that the notebooks were tested in two environments.\"",
+      "\"The project's quality comes from its test process.\""
+    ],
+    "best": 1,
+    "why": [
+      "\"Thoroughly\" is yours, not the project's. A reader would think that you had checked.",
+      "You say what the source says, and that it is the source that says it.",
+      "One history cannot show what caused the quality. It may not even show the quality."
+    ]
+  },
+  {
+    "lesson": "M09-02",
+    "situation": "A new small service. The agent offers: \"I can write the whole service and then the tests for it.\"",
+    "options": [
+      "Accept. It is a small service, and the tests come right after the code.",
+      "Accept, but review the code very carefully.",
+      "First the contract, then tests through HTTP, then code."
+    ],
+    "best": 2,
+    "why": [
+      "Tests written afterwards describe what was built. Mistakes in the understanding get a test of their own.",
+      "You would compare the code with an idea in your head. Two people have two ideas.",
+      "The contract is the one thing that everybody can check, and the tests prove it from outside."
+    ]
+  },
+  {
+    "lesson": "M09-03",
+    "situation": "In an old, messy codebase you must add a discount. You notice that totals are rounded in a strange way.",
+    "options": [
+      "Write a test that pins today's rounding, add the discount, and report the oddity separately.",
+      "Repair the rounding on the way. It is obviously wrong.",
+      "Let the agent clean up the module first, then add the discount."
+    ],
+    "best": 0,
+    "why": [
+      "Somebody may depend on it. Your change stays small, and the question reaches a person who can answer it.",
+      "\"Obviously\" is an assumption. Now two changes are mixed, and if invoices differ, nobody knows why.",
+      "A large diff without tests in code that nobody knows. That is the riskiest order."
+    ]
+  },
+  {
+    "lesson": "M09-03",
+    "situation": "You ask the agent for a map of the old codebase. It writes: \"`report.py` is not used anywhere.\"",
+    "options": [
+      "Good news: delete the file in the same change.",
+      "Search for the name, also in scripts and schedules.",
+      "Leave it out of the map, as it plays no role."
+    ],
+    "best": 1,
+    "why": [
+      "A file can be started by a schedule, by a person or by another program. The code does not show that.",
+      "A map is a claim. Ten minutes of checking make it something you can rely on.",
+      "If the claim is wrong, your map now has a hole in the worst place."
+    ]
+  },
+  {
+    "lesson": "M09-04",
+    "situation": "Customers report wrong totals since yesterday. The agent finds a suspicious line at once and offers a fix.",
+    "options": [
+      "Take the fix, release it and watch whether the complaints stop.",
+      "Let it repair all suspicious places in one go, to be safe.",
+      "First write a test that shows the wrong total. Then see whether the fix turns exactly this test green."
+    ],
+    "best": 2,
+    "why": [
+      "You use customers as a test. If it was the wrong line, you have two changes to understand.",
+      "A shotgun fix: something may help, and you will never know what. New errors are included.",
+      "Reproduce first. Without a failing test, you cannot tell a fix from a coincidence."
+    ]
+  },
+  {
+    "lesson": "M09-04",
+    "situation": "The incident is over. A typing mistake in a settings file caused it. You write the report.",
+    "options": [
+      "\"Settings were not checked. Action: refuse unknown names.\"",
+      "\"A colleague mistyped a name. Action: be more careful, and let a second person look.\"",
+      "\"The agent wrote a wrong name. Action: no agent for settings files.\""
+    ],
+    "best": 0,
+    "why": [
+      "People will always mistype. With an owner and a date, this changes the system, so that a mistype cannot do it again.",
+      "Nothing changes, and next time nobody will tell you openly what happened.",
+      "A person would mistype it too, and the service would still start."
+    ]
+  }
+]

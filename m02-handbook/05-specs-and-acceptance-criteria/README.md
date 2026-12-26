@@ -11,6 +11,19 @@ A **spec** is a short written description of *what* a change must do, not *how*.
 
 **A minimal spec skeleton.** *Goal*: one sentence. *Scope*: what is included. *Non-goals*: what is deliberately not. *Inputs and outputs*: types and examples. *Rules*: the decisions (rounding, ordering, ties, errors). *Edge cases*: empty, one, huge, invalid. *Acceptance criteria*: Given / When / Then, each checkable. Write the rules as decisions, not descriptions: "the leftover cent goes to the first name alphabetically", not "leftovers are handled fairly". Then turn two or three criteria into tests yourself, run them, and watch them fail. A test you have seen fail is a target; a test you have never seen fail is a hope.
 
+### The picture
+
+A wish becomes a criterion when something could show that it is not met.
+
+```mermaid
+flowchart LR
+  W["Wish: 'split fairly'"] --> Q{"Could a test fail?"}
+  Q -->|no| R["Decide the rule: who gets the last cent?"]
+  R --> G["Given, when, then"]
+  Q -->|yes| G
+  G --> T["Test, seen red"]
+```
+
 ## Why it is needed now
 A human colleague fills gaps with common sense and by asking you. An agent fills gaps with the most likely guess and does not ask unless you tell it to. Every ambiguity in the request becomes a decision the agent makes silently, and you only learn which way it went by reading the code. The spec is where you make those decisions on purpose, while changing them still costs one sentence.
 

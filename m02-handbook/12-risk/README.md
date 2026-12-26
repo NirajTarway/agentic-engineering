@@ -9,6 +9,20 @@
 ## What it is
 Six kinds of risk that come with using agents, each with its own controls. **Security**: an agent borrows *your* permissions, and attacker text in files or web pages can try to borrow them in turn (**prompt injection**); the model cannot reliably separate data from instructions, so rely on least privilege, approvals, isolation and review. **Cost**: tokens (context re-read every turn times the number of turns), time, retries, parallel overhead and *your review time*. **Quality risks**: invented APIs, silent changes, risky or look-alike dependencies, licences and provenance. **Comprehension debt**: code that exists but nobody understands. **Skill atrophy**: unused skills fade, and the skills you need to review agents are the ones that fade. **Governance**: traceability (who asked, why, with what, who approved), one-page policies, staged rollouts.
 
+### The picture
+
+Six risks and the control that carries most of the weight.
+
+```mermaid
+flowchart LR
+  A["Security"] --> A1["Least privilege, approval"]
+  B["Cost"] --> B1["Measure, cap, short sessions"]
+  C["Quality"] --> C1["Checks and review"]
+  D["Comprehension debt"] --> D1["Explain it before merging"]
+  E["Fading skills"] --> E1["Regular work without the agent"]
+  F["No accountability"] --> F1["One-page policy, named owners"]
+```
+
 ## Why it is needed now
 A human who copies code from a forum knows they are borrowing it. Agents make the borrowing invisible and the volume high, and they act with your rights. The classic risks of software (security, cost, quality, maintainability, people's skills) all still apply, at higher speed and with a new mechanism: text can now be an instruction.
 

@@ -11,6 +11,18 @@ A coding agent is a **loop** around a language model: it reads the task, plans, 
 
 **A closer look at one turn of the loop.** The agent receives your request plus its instructions and any files it has read. It decides on a step, for example "open `tests/test_cli.py`". The tool runs and its output goes back into the context. The model reads the new context and picks the next step. Nothing is remembered outside that context, so a long session can bury your original request under pages of output. This is why the course keeps asking for fresh sessions with a short hand-off note, tasks of a size that fits, and checks that do not depend on what the agent remembers. It is also why the same request can lead to different results on different days: small differences early in the loop compound.
 
+### The picture
+
+One turn of the loop. Everything the agent knows must fit in the context.
+
+```mermaid
+flowchart LR
+  C["Context: task, rules, files, output so far"] --> M["Model picks the next step"]
+  M -->|"tool call"| T["Read, edit or run"]
+  T -->|"result is added"| C
+  M -->|"thinks it is done"| D["Stops: now you check"]
+```
+
 ## Why it is needed now
 Earlier assistants only talked. Now the model acts: it edits files and runs commands in your repository with your permissions. That makes its mistakes real and its limits practical: you need to know them in order to put the right checks around it.
 
@@ -49,7 +61,7 @@ Three questions you could ask a colleague, with model answers. Cover the answer,
 
 ## Further reading
 
-- AI Odyssey, [M19 Agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents): the inside, in depth
+- AI Odyssey, [M19 Agents](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents) ([being written; read this until then](../../WHILE_YOU_WAIT.md#tools-and-agent-loops)): the inside, in depth
 - Simon Willison, [How coding agents work](https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/)
 - Anthropic, [Claude Code best practices](https://code.claude.com/docs/en/best-practices) (context is the main constraint)
 

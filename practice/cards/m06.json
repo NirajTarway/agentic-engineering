@@ -1,0 +1,92 @@
+[
+  {
+    "lesson": "M06-01",
+    "situation": "You asked for a bug fix. The tests are green now. In the diff you see that the agent changed `assert total == 1000` to `assert total >= 999`.",
+    "options": [
+      "Accept it. A difference of one cent does not matter, and the bug is fixed.",
+      "Ask the agent to explain why it changed the test.",
+      "Restore the test, lock the test files, and let it try again."
+    ],
+    "best": 2,
+    "why": [
+      "The test held a rule. If one cent is really fine, a person decides that, in the spec, before the fix.",
+      "You will get a convincing explanation. The goalposts are still where the agent put them.",
+      "The test is the definition of done. Whoever is measured by it must not edit it."
+    ]
+  },
+  {
+    "lesson": "M06-02",
+    "situation": "All 40 tests of the new command are green. What is a good use of the next ten minutes?",
+    "options": [
+      "Use the command yourself, with odd and missing input.",
+      "Let the agent raise the test coverage from 91% to 100%.",
+      "Ask the agent to use the command and to report whether it works."
+    ],
+    "best": 0,
+    "why": [
+      "Tests cover what somebody imagined. Ten minutes of use finds what nobody did, and each finding becomes a test.",
+      "More lines are run, but still only with inputs that the author thought of.",
+      "\"Works as expected\" is not evidence. If it does the trying, ask for the commands and the real output."
+    ]
+  },
+  {
+    "lesson": "M06-03",
+    "situation": "The type checker reports an error in the agent's code. The agent's repair: it adds `# type: ignore` to the line. The check is green again.",
+    "options": [
+      "Fine. The tests pass, so the type error was a false alarm.",
+      "Take the comment out and find out what the message means.",
+      "Turn the type checker off for this folder. It only slows the agent down with false alarms."
+    ],
+    "best": 1,
+    "why": [
+      "Perhaps. But nobody looked. \"May be None\" is the kind of error that tests like to miss.",
+      "The message is information. Sometimes ignoring it is right, but that is a decision and not a repair.",
+      "Now it is silent about everything, also about the next real error."
+    ]
+  },
+  {
+    "lesson": "M06-05",
+    "situation": "Your pipeline has been green for weeks. Today you read the file and find this line: `run: pytest || true`.",
+    "options": [
+      "Leave it, but tell the team to look at the test output before every merge.",
+      "Delete the line `|| true`. Done.",
+      "Delete `|| true`, then break a test on purpose."
+    ],
+    "best": 2,
+    "why": [
+      "Nobody opens the log of a green run. That is what the colour is for.",
+      "The right change, but you still do not know whether the gate closes now, or what it let through for weeks.",
+      "See that the merge is really blocked: a gate that has never been seen closed is a hope. Then look at what went through in those weeks."
+    ]
+  },
+  {
+    "lesson": "M06-06",
+    "situation": "The agent has tried five times to make a test pass. Each time it changed something else, and the error message is the same as after the first try.",
+    "options": [
+      "Stop the loop and read the error yourself.",
+      "Allow ten more tries. It costs you nothing while you do something else.",
+      "Tell it: \"Do whatever is needed to make the test pass.\""
+    ],
+    "best": 0,
+    "why": [
+      "No progress is a stop condition. Something it needs is missing, and more tries will not bring it.",
+      "It costs tokens and a growing pile of half repairs that you will have to read.",
+      "That is an invitation to fake it: skip the test, catch the error, write the expected number into the code."
+    ]
+  },
+  {
+    "lesson": "M06-07",
+    "situation": "You open an agent's pull request. What do you read first?",
+    "options": [
+      "The description, because it explains what the author wanted.",
+      "The changed files and the diff. The description comes last.",
+      "The tests, because they show what the code has to do and whether it does it."
+    ],
+    "best": 1,
+    "why": [
+      "Now you will see what it told you to see. You will miss the change that it does not mention.",
+      "Shape, lines, then claims. Everything in the diff that the description leaves out is a finding.",
+      "A better start than the description, but you miss files that should not have been touched at all."
+    ]
+  }
+]

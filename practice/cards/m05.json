@@ -1,0 +1,92 @@
+[
+  {
+    "lesson": "M05-01",
+    "situation": "The ticket says: \"The export should be fast.\" You are writing the spec for the agent.",
+    "options": [
+      "Leave it as it is. The agent will make it as fast as it can.",
+      "Ask what is needed: \"10,000 rows within 5 seconds\".",
+      "Write: \"The export should be very fast and well optimised, also for large files.\""
+    ],
+    "best": 1,
+    "why": [
+      "Then nobody can say when it is done. The agent may add a cache that you did not want.",
+      "Written as Given, When, Then, it is something a test can fail. And asking may show that speed was not the problem at all.",
+      "Stronger words, still no way to check them."
+    ]
+  },
+  {
+    "lesson": "M05-02",
+    "situation": "You want to add categories to an expense tracker: storage, command line and a report. How do you cut the work for the agent?",
+    "options": [
+      "First all storage changes, then all commands, then the whole report: one layer after the other.",
+      "One task. The agent can handle it, and you explain it only once.",
+      "First one expense with a category, visible in the list."
+    ],
+    "best": 2,
+    "why": [
+      "Nothing works until the last step, so mistakes in the storage show up at the very end.",
+      "You get one large diff in which you cannot find the wrong decision, and one large undo.",
+      "Each slice works from end to end, can be tried, reviewed and undone."
+    ]
+  },
+  {
+    "lesson": "M05-03",
+    "situation": "Your instruction file has grown to 400 lines. The agent now ignores the rule \"never edit files in `migrations/`\".",
+    "options": [
+      "Shorten the file, and add a check that protects `migrations/`.",
+      "Write the rule in capitals at the top of the file: \"NEVER EDIT MIGRATIONS!!!\"",
+      "Repeat the rule in every prompt."
+    ],
+    "best": 0,
+    "why": [
+      "Keep only what is true and needed: a short file is read better. And what must never happen should not depend on reading.",
+      "It may help for a while. It is still a request, and next month five other rules will be in capitals.",
+      "You will forget it on the day it matters."
+    ]
+  },
+  {
+    "lesson": "M05-04",
+    "situation": "A test fails in the module `shares`. What do you give the agent?",
+    "options": [
+      "The whole repository, so that it does not miss anything.",
+      "Only the sentence \"the tests fail, please repair them\".",
+      "The full error output, the file `shares.py`, the test, and the rule for the leftover cent."
+    ],
+    "best": 2,
+    "why": [
+      "The important lines drown in thousands of others, and it may \"fix\" something else.",
+      "It has to guess which test, and it may choose the easiest repair: changing the test.",
+      "The failing output, the few files that matter, and the one rule it cannot guess."
+    ]
+  },
+  {
+    "lesson": "M05-05",
+    "situation": "The agent's plan for a clean-up says: \"Step 3: delete `legacy_total()`, it looks unused.\"",
+    "options": [
+      "Approve it. If something needs the function, the tests will fail.",
+      "Ask how it knows, and search for uses, also outside.",
+      "Remove step 3 from the plan, to be safe."
+    ],
+    "best": 1,
+    "why": [
+      "Only if a test covers that use. Another program that imports the function is not in your tests.",
+      "\"Looks unused\" is an assumption. In a plan it costs one question, after the release a broken customer.",
+      "Safe for today, but you learned nothing. The question comes back with the next clean-up."
+    ]
+  },
+  {
+    "lesson": "M05-06",
+    "situation": "For the third time you explain to the agent how your team writes a changelog entry. The entry must also never be missing.",
+    "options": [
+      "Save one good example, and let a check find missing entries.",
+      "Put a detailed page about changelogs into the instruction file, with all the rules.",
+      "Keep the prompt in your notes and paste it when you need it."
+    ],
+    "best": 0,
+    "why": [
+      "What is hard to describe becomes an example. What must happen every time becomes a check.",
+      "It is read in every session, also when nobody writes a changelog, and it still guarantees nothing.",
+      "It works for you, on days when you remember. Your colleagues have nothing."
+    ]
+  }
+]

@@ -11,6 +11,18 @@
 
 **A small example of the file.** Commands (`python -m pytest -q`, `ruff check .`); layout (code in `src/`, tests in `tests/`); rules (type hints on public functions, no new dependencies without asking); architecture in three lines with a pointer to the longer document; hard limits (never edit `migrations/`, never commit `.env`). That is about 15 lines. When a rule keeps being broken, move it into a check. When a line has not been true for a month, delete it. Review the file in pull requests like code, because it changes how every later change is made.
 
+### The picture
+
+Context is a budget: a few things earn their place, the rest stays reachable.
+
+```mermaid
+flowchart LR
+  A["Always: short instruction file"] --> W["Context window"]
+  B["For this task: failing output, few files, one example"] --> W
+  C["On demand: pointers to longer documents"] -.-> W
+  X["Whole repository, old chat"] -->|"leave out"| N["Not in the window"]
+```
+
 ## Why it is needed now
 A human new to your project asks around and learns the unwritten rules over weeks. An agent starts every session as that new person on day one, with perfect typing and no history. If the rules are not in a file, they do not exist for it. And because sessions are limited in what they can hold (Chapter 3), what you put in competes with what you leave out.
 

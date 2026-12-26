@@ -15,6 +15,19 @@ One person with an agent can manage the risks by habit. A team cannot: people di
 
 A kitchen with several cooks needs a few written rules (wash hands, label allergens, log the fridge temperature) more than a single cook does. The rules are short, a few are checked automatically, and the log is what you open when something goes wrong.
 
+### The picture
+
+One page, named people, and a date to look at it again.
+
+```mermaid
+flowchart LR
+  R["Risk level of the work"] --> P["Policy: what may an agent do here?"]
+  P --> W["Who approves, who answers"]
+  W --> T["Trace: spec, change, review, release"]
+  T --> L["Look back: incidents and measures"]
+  L -->|"on a fixed date"| P
+```
+
 ## Concepts
 
 **Traceability.** After an incident you want to answer: what changed, why (which spec or issue), who and which tool wrote it, who reviewed it, who approved it. Make that cheap:

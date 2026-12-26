@@ -9,6 +9,21 @@
 ## What it is
 Three habits that turn one-off agent use into a dependable practice. **Loops and stop conditions**: agents iterate, so decide in advance when they stop: success *with the evidence intact*, a maximum number of attempts, no progress, a budget, or a rule violation. Watch for **"fake done"**: weakened assertions, skipped tests, swallowed failures, hard-coded answers. **Reviewing agent work**: read the diff first, the shape before the lines and the description last; check every claim against evidence; use a checklist (scope, edges, errors, security, dependencies, tests, readability); give a verdict with its deciding reason. **Evaluating your setup**: measure changes with a small benchmark (fixed tasks, automatic hidden checks, one change at a time) instead of trusting your feeling.
 
+### The picture
+
+The loop needs an exit you defined before it started.
+
+```mermaid
+flowchart LR
+  T["Try"] --> C{"Checks green and untouched?"}
+  C -->|yes| R["Review: diff first, story last"]
+  C -->|no| L{"Attempts, time or progress used up?"}
+  L -->|no| T
+  L -->|yes| H["Stop: a person looks"]
+  R --> V["Verdict with a reason"]
+  V --> E["Now and then: measure the setup itself"]
+```
+
 ## Why it is needed now
 A person who is stuck on a failing test eventually tells you. An agent in a loop can keep trying until something makes the test pass, including editing the test. And with output that varies between runs, "it worked for me" is an anecdote. The only defence is process: loops with limits, review with evidence, and measurement over impressions.
 

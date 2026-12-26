@@ -1,0 +1,92 @@
+[
+  {
+    "lesson": "M03-01",
+    "situation": "You installed an agentic editor this morning. It asks before every command, and after an hour of clicking \"allow\" you are annoyed. The settings offer \"run everything without asking\".",
+    "options": [
+      "Turn it on for this project. The code is in git, so any damage can be undone with one command.",
+      "Keep asking, but allow the test command without a question.",
+      "Turn it on, but only while you are watching the screen."
+    ],
+    "best": 1,
+    "why": [
+      "Git brings back files that were committed. It does not bring back a deleted folder outside the project, a sent request or a leaked key.",
+      "The interruptions get rare, and a yes means something again. You loosened one thing, with a reason.",
+      "The commands run faster than you can read. Watching is not the same as deciding."
+    ]
+  },
+  {
+    "lesson": "M03-01",
+    "situation": "You are new to a repository. You ask the agent to explain it, and it answers: \"Amounts are stored as floats and rounded when they are printed.\" You want to write that into your notes.",
+    "options": [
+      "Open the file that stores amounts and look, then write your own sentence.",
+      "Ask the agent \"are you sure?\" and write it down if it says yes.",
+      "Write it down with the remark \"according to the agent\"."
+    ],
+    "best": 0,
+    "why": [
+      "One look settles it. Your note is now a fact about the code and not about the answer.",
+      "The second answer comes from the same source. It often sounds just as sure when it is wrong.",
+      "Honest, but useless in three weeks: nobody will know whether it is true, and people will build on it."
+    ]
+  },
+  {
+    "lesson": "M03-02",
+    "situation": "The agent wrote a function that splits a bill. Your three examples from the ticket all give the right result. A colleague asks: \"Is it done?\"",
+    "options": [
+      "Yes. It passes every example that the ticket names.",
+      "Ask the agent to add ten more tests and say yes when they pass.",
+      "Try cases from your acceptance criteria that the agent has not seen: one person, zero, a cent that cannot be divided."
+    ],
+    "best": 2,
+    "why": [
+      "The agent saw those three examples. Passing them shows that it fitted them, not that it solved the problem.",
+      "Its tests share its understanding. If it got the rounding rule wrong, the ten tests will confirm the wrong rule.",
+      "Cases it did not see are the only ones that tell you something new."
+    ]
+  },
+  {
+    "lesson": "M03-02",
+    "situation": "A friend needs a script that renames 40 holiday photos on their own computer, once. They have a backup. You wonder how much process this deserves.",
+    "options": [
+      "Write a short spec and tests first. Good habits must not depend on the size of the task.",
+      "Let the agent write it, and try it on three copies first.",
+      "Let the agent write it and run it on all photos at once."
+    ],
+    "best": 1,
+    "why": [
+      "Discipline is choosing the right amount. Here you would spend an hour to protect against a loss of nothing.",
+      "Small damage, easy to see, a backup: this is what quick work is for. The three photos are all the check it needs.",
+      "Probably fine, but the look at three copies costs one minute and shows a wrong pattern before it hits 40 files."
+    ]
+  },
+  {
+    "lesson": "M03-03",
+    "situation": "You have two hours of unsaved changes in the folder. You want the agent to do a quick rename in the same files.",
+    "options": [
+      "Commit or stash your changes first, then start on a branch.",
+      "Start. A rename is harmless, and you can undo it in the editor.",
+      "Tell the agent exactly which changes are already there and that it must not touch them."
+    ],
+    "best": 0,
+    "why": [
+      "Ten seconds of work. Whatever happens, your two hours are safe and its diff shows only its own changes.",
+      "If the rename goes wrong, the usual way back throws away uncommitted work: yours too.",
+      "A request is not protection. And its diff will be mixed with yours, so you cannot review it."
+    ]
+  },
+  {
+    "lesson": "M03-03",
+    "situation": "The agent reports: \"Renamed the function in all files, tests pass.\" The diff shows the rename, and also a changed rounding rule in a file you never mentioned.",
+    "options": [
+      "Undo everything and ask again, with a stricter prompt that forbids every other change.",
+      "Keep it. The tests pass, and the new rounding may well be better.",
+      "Keep the rename, undo the rounding change, and write down why."
+    ],
+    "best": 2,
+    "why": [
+      "You lose a good rename and start a new lottery. The next run may surprise you elsewhere.",
+      "Nobody asked for it, nobody decided it, and your tests evidently do not cover it.",
+      "Sort changes instead of judging the whole package. The note is your review."
+    ]
+  }
+]

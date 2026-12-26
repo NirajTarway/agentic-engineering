@@ -15,6 +15,19 @@ Until now an agent worked while you watched. Many tools can also run **unattende
 
 A night guard with a clipboard is useful; a night guard with the keys to the vault and no one to check on them is a risk. You decide beforehand what the guard may touch, how long a shift lasts, and that a missed round is reported rather than ignored.
 
+### The picture
+
+Nobody is watching, so the limits must be built in.
+
+```mermaid
+flowchart LR
+  E["Event or schedule"] --> J["Job: read-only rights, time and cost limit"]
+  J --> A["Agent works on untrusted input"]
+  A --> O["Output is checked by code"]
+  O -->|"valid"| D["Draft or comment"] --> H["Person decides"]
+  O -->|"invalid"| S["Stop and report"]
+```
+
 ## Concepts
 
 **Headless (non-interactive) runs.** Many agent tools have a mode that takes a prompt, does the work, prints the result and exits, with no chat. You can call it from a script, pipe a diff into it, and save the output. That is the building block for everything below.
