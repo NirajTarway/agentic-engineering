@@ -75,6 +75,6 @@ Nothing is tool-specific. Whether your tool can run `git bisect` for you, or how
 
 ## Navigation
 
-Previous: [M09-03 Brownfield](../03-brownfield-change/README.md) · Module: [M09](../README.md) · Next: [Capstone](../../capstone/README.md)
+Previous: [M09-03 Brownfield](../03-brownfield-change/README.md) · Module: [M09](../README.md) · Next: [M10-01 Deploying what an agent built](../../m10-operations/01-deploying-what-an-agent-built/README.md)
 
 Do the [lab](lab/README.md), then [exercises](exercises.md); check yourself with [solutions](solutions.md).

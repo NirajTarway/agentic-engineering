@@ -14,7 +14,7 @@ For someone who will **teach** the Agentic Engineering course to a study group, 
 |---|---|
 | [formats.md](formats.md) | three ways to run the course (study group, 8-week workshop, 2-day intensive), online vs in person, group size, setup, mixed tools, the cost conversation |
 | [readiness.py](readiness.py) | a standard-library script learners run before day one |
-| [kits/](kits/) | one **kit per module** (M01 to M09, including the Concept Handbook) and the capstone: goals, session plan, teaching notes per lesson, discussion questions, a live-demo script with a fallback, a checkpoint |
+| [kits/](kits/) | one **kit per module** (M01 to M10, including the Concept Handbook) and the capstone: goals, session plan, teaching notes per lesson, discussion questions, a live-demo script with a fallback, a checkpoint |
 | [slides/](slides/) | one Markdown **slide outline** per kit (Marp-compatible: `marp: true` front matter; no proprietary files), and a ready-to-show **HTML deck** with the same name, built from it |
 | [assessment.md](assessment.md) | using `check.py` as a progress signal, the capstone rubric with a second reviewer, a mid-course quiz with answer key, a feedback template, spotting delegated thinking |
 | [tips.md](tips.md) | running a live agent demo, mixed speeds, mixed tools, honest answers to common questions, a troubleshooting table |
@@ -34,6 +34,7 @@ Kits link to the lessons; they do not copy them. Read the lesson before you teac
 | [M07 Orchestration](kits/m07-orchestration.md) | [M07](../m07-orchestration/README.md) | [outline](slides/m07-orchestration.md) · [deck](slides/m07-orchestration.html) |
 | [M08 Risk](kits/m08-risk.md) | [M08](../m08-risk/README.md) | [outline](slides/m08-risk.md) · [deck](slides/m08-risk.html) |
 | [M09 Practice](kits/m09-practice.md) | [M09](../m09-practice/README.md) | [outline](slides/m09-practice.md) · [deck](slides/m09-practice.html) |
+| [M10 Deployment and operations](kits/m10-operations.md) | [M10](../m10-operations/README.md) | [outline](slides/m10-operations.md) · [deck](slides/m10-operations.html) |
 | [Capstone](kits/capstone.md) | [Capstone](../capstone/README.md) | [outline](slides/capstone.md) · [deck](slides/capstone.html) |
 
 ## Using the slides

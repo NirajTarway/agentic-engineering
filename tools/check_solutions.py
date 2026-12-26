@@ -575,7 +575,7 @@ def capstone():
 
 
 def main():
-    lessons = sorted(p.parent.parent for p in ROOT.glob("m0*/**/lab/check.py"))
+    lessons = sorted(p.parent.parent for p in ROOT.glob("m[01]*/**/lab/check.py"))
     lessons = [x for x in lessons if not sys.argv[1:] or any(a in x.relative_to(ROOT).as_posix() for a in sys.argv[1:])]
     whole = not sys.argv[1:] or any(a in "capstone" for a in sys.argv[1:])
     failed = 0

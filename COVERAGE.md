@@ -1,6 +1,6 @@
 # Coverage and overlap audit
 
-Audit date: **2026-12-25**. Method: I compared this course's 47 lessons and 13 Handbook chapters with the lesson titles and module structure of the local AI Odyssey repository (M00 foundations to M20 MLOps), and checked which lessons point to each other. I read lesson **titles and structure**, not every AI Odyssey lesson line by line, so "overlap" below means topic overlap judged from titles and the course's own knowledge of them.
+Audit date: **2026-12-25**; updated on **2026-12-26** for module M10 (now 52 lessons). Method: I compared this course's 47 lessons and 13 Handbook chapters with the lesson titles and module structure of the local AI Odyssey repository (M00 foundations to M20 MLOps), and checked which lessons point to each other. I read lesson **titles and structure**, not every AI Odyssey lesson line by line, so "overlap" below means topic overlap judged from titles and the course's own knowledge of them.
 
 **Rule applied:** never skip a topic that AI Odyssey already teaches; link to it and teach only the new angle.
 
@@ -18,6 +18,8 @@ Audit date: **2026-12-25**. Method: I compared this course's 47 lessons and 13 H
 | AI safety and guardrails | [19-agents/07](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/19-agents/07-ai-safety-guardrails-responsible) | [M08-01](m08-risk/01-security-and-prompt-injection/README.md) | Linked. |
 | Evaluating LLM applications | [16-prompt-rag/07](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag/07-evaluating-llm-applications) | [M06-08](m06-harnesses-loops/08-evaluating-your-agent-setup/README.md) | Linked. Different object: AI Odyssey evaluates an LLM *application*; M06-08 evaluates your *agent setup*. |
 | Serving and deploying | [20-mlops/03](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/03-serving-models-fastapi-streamlit), [06 Deploying an LLM application](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/06-deploying-llm-application) | [M09-02](m09-practice/02-greenfield-service/README.md) | Linked. M09-02 builds a small HTTP service from spec to release; it does not teach model serving. |
+| Docker, monitoring, operations | [20-mlops/04 Docker basics](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/04-docker-basics), [05 Monitoring, data drift and retraining](https://github.com/NirajTarway/ai-odyssey/tree/main/06-production/20-mlops/05-monitoring-data-drift-retraining) | [M10](m10-operations/README.md) | Linked from the module page. AI Odyssey: containers and model monitoring. M10: deploying, undoing, operating and maintaining software that an *agent* wrote, and letting an agent help on call. |
+| Canary statistics, SLOs, AIOps, model retirement | (sister course) [AI Engineering E09](https://github.com/NirajTarway/ai-engineering/tree/main/e09-deploy-operate-maintain) | [M10-01](m10-operations/01-deploying-what-an-agent-built/README.md) to [M10-05](m10-operations/05-maintenance-with-agents/README.md) | Linked. E09 runs a *product with a model inside*; M10 is about ordinary software and the agent as a helper. |
 | Tokens and API cost | [15-nlp-llm/06 Using hosted LLM APIs](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/15-nlp-llm/06-using-hosted-llm-apis) | [M08-02](m08-risk/02-cost/README.md) | Linked from M08-02 (added in this audit). |
 | Prompt engineering | [16-prompt-rag/01 and 02](https://github.com/NirajTarway/ai-odyssey/tree/main/05-llms-ai/16-prompt-rag) | [M05-05](m05-spec-context/05-plan-before-you-build/README.md) (prompt pattern) | Not a repeat: AI Odyssey teaches prompting as a technique; M05 teaches specs, plans and context for coding agents. Linked from M05-05 (added in this audit). |
 
@@ -42,7 +44,9 @@ If "AI engineering" means building *products* on foundation models (the subject 
 - **Architecture of AI applications and user-feedback loops** at the system level (gateways, routing, caching, guardrails around products).
 - **Agent *application* design** (planning, memory and tool design for products): AI Odyssey M19 covers the basics; this course deliberately does not.
 
-**Decision (2026-12-25, user):** these topics became a separate, third course, **[AI Engineering: Building AI Products](https://github.com/NirajTarway/AI-Engineering)** (8 modules, 37 lessons and a capstone; same topic areas as the book, original lessons, offline labs). This course and AI Odyssey keep their scope.
+**Decision (2026-12-25, user):** these topics became a separate, third course, **[AI Engineering: Building AI Products](https://github.com/NirajTarway/AI-Engineering)** (9 modules, 44 lessons and a capstone; same topic areas as the book, original lessons, offline labs). This course and AI Odyssey keep their scope.
+
+**Left out on purpose in all three courses (2026-12-26):** Kubernetes, infrastructure as code and the tools of one cloud. They depend on a platform; learn them from its own documentation.
 
 ## 4. Follow-ups from this audit
 

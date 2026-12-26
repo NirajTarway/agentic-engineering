@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        labs: ["m01-", "m02- m03- m04- m05-", "m06- m07-", "m08- m09- capstone"]
+        labs: ["m01-", "m02- m03- m04- m05-", "m06- m07-", "m08- m09- m10- capstone"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -6,7 +6,7 @@ A **reference**, not a sequence of labs. Thirteen short chapters that explain ev
 
 - **As a preview:** read a chapter before the lesson it points to, to see the shape of what is coming.
 - **As consolidation:** read it after the lesson, to put the lesson in context and to find gaps.
-- **As a map:** read all thirteen in about two hours to see the whole course. Chapter 13 puts them together in three realistic scenarios and a step-by-step way to adopt the practice in a team.
+- **As a map:** read all thirteen in about two hours to see the whole course. Chapter 13 puts them together in four realistic scenarios and a step-by-step way to adopt the practice in a team.
 - **To teach:** the teach-back questions are the ones to ask a colleague; model answers are included.
 
 The chapters do not repeat the lessons. Each is about 800 to 1,200 words, and the detail (worked examples, labs, tool specifics) stays in the lesson it links to. The stories are **illustrative**, not reports of real teams; claims about industry practice are attributed to a source in *Further reading* or phrased as the course's own view.
@@ -25,7 +25,7 @@ The chapters do not repeat the lessons. Each is about 800 to 1,200 words, and th
 | [10. Loops, review and evaluation](10-loops-review-and-evaluation/README.md) | M06-06 to M06-08 |
 | [11. Orchestration and automation](11-orchestration-and-automation/README.md) | M07-01 to M07-07 |
 | [12. Risk](12-risk/README.md) | M08-01 to M08-06 |
-| [13. Putting it together](13-putting-it-together/README.md) | M09 and the capstone |
+| [13. Putting it together](13-putting-it-together/README.md) | M09, M10 and the capstone |
 | [Shared lab: the concept-to-practice map](lab/README.md) | your own project |
 
 Each chapter folder has `README.md`, `exercises.md` (apply the idea, short written answers) and `solutions.md` (what a good answer contains).

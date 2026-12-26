@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Time** | about 6 to 10 hours, spread over several sittings |
-| **Prerequisites** | M03 to M09 |
+| **Prerequisites** | M03 to M09 (M10 helps if you also want to deploy the feature) |
 | **Tools** | Python 3.11+, git, an agent tool, optionally a GitHub repository for a real pull request |
 
 ## Choose your project
@@ -70,4 +70,4 @@ It verifies that the artifacts exist with their required sections and lengths, t
 
 ## Navigation
 
-Previous: [M09-04 Debugging and incidents](../m09-practice/04-debugging-and-incidents/README.md) · Course home: [README](../README.md)
+Previous: [M10-05 Maintenance with agents](../m10-operations/05-maintenance-with-agents/README.md) · Course home: [README](../README.md)

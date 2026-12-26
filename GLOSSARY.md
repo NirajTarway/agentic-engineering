@@ -24,4 +24,14 @@ Short definitions of the terms used across the course, with the lesson that teac
 | **Comprehension debt** | Code that exists and works but that nobody on the team understands | [M08-04](m08-risk/04-understanding-code/README.md) |
 | **Characterisation test** | A test that records what existing code does now, right or wrong, so changes can be seen | [M09-03](m09-practice/03-brownfield-change/README.md) |
 | **Bisect** | Searching history for the commit that introduced a bug, by halving | [M09-04](m09-practice/04-debugging-and-incidents/README.md) |
+| **Release** | One version of the software, installed and never changed afterwards; also the moment users get it | [M10-01](m10-operations/01-deploying-what-an-agent-built/README.md) |
+| **Rollback** | Going back to the version that was live before, by a switch and not by a rebuild | [M10-01](m10-operations/01-deploying-what-an-agent-built/README.md) |
+| **Readiness check** | A question to a starting program: can you serve users now, and which version are you? | [M10-01](m10-operations/01-deploying-what-an-agent-built/README.md) |
+| **Feature flag** | A switch for new behaviour, with an owner and an end date | [M10-02](m10-operations/02-releases-you-can-undo/README.md) |
+| **Expand and contract** | Changing a database in steps so that old and new code both work; the last step cannot be undone | [M10-02](m10-operations/02-releases-you-can-undo/README.md) |
+| **Runbook** | A tested page for one symptom: look first, safe actions, ask first, who is next | [M10-03](m10-operations/03-code-you-can-operate/README.md) |
+| **Operability** | How easily people can see what a running program does, and act on it | [M10-03](m10-operations/03-code-you-can-operate/README.md) |
+| **AIOps** | AI that helps to run systems: explain, propose, and act inside firm limits | [M10-04](m10-operations/04-an-agent-on-call/README.md) |
+| **LLMOps** | Running a product that contains a language model (see the AI Engineering course) | [M10-04](m10-operations/04-an-agent-on-call/README.md) |
+| **Semantic versioning** | `MAJOR.MINOR.PATCH`: a promise about what an update may break | [M10-05](m10-operations/05-maintenance-with-agents/README.md) |
 | **Tally** | The small expense-splitting library and CLI used in most labs | [M03-02](m03-setup/02-the-same-task-twice/README.md) |

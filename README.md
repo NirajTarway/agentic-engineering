@@ -19,6 +19,7 @@ Sister courses: [AI Odyssey](https://github.com/NirajTarway/ai-odyssey) (how the
 | [M07 Orchestration](m07-orchestration/README.md) | done, awaiting review (7 lessons) |
 | [M08 Risk Management](m08-risk/README.md) | done, awaiting review (6 lessons) |
 | [M09 Practice and Case Studies](m09-practice/README.md) | done, awaiting review (4 lessons) |
+| [M10 Deployment and Operations](m10-operations/README.md) (deploy, undo, operate, AIOps, maintain) | done, awaiting review (5 lessons) |
 | [Capstone: ship a feature, agentic-style](capstone/README.md) | done, awaiting review |
 | [Facilitator Guide](facilitator/README.md) (for people who teach the course; **not tried with a real group**) | done, awaiting review |
 
@@ -36,14 +37,14 @@ Commit messages in the history keep the old IDs.
 ## Before you start
 
 - **You need:** Python 3.11 or newer, git, a terminal, and one agentic editor or command-line agent (M03-01 helps you choose; no lab depends on a particular one).
-- **Time:** about 60 to 70 hours in all (M01 Python is about 17 of them; skip it if you already write modern Python). Lessons are roughly 1 to 2 hours each (an estimate, not measured with learners); the capstone is 6 to 10.
-- **Order:** do the modules in order (M01 to M09; M02 is a reference you can read alongside), then the capstone. Within a module, do the lessons in order.
+- **Time:** about 70 to 80 hours in all (M01 Python is about 17 of them; skip it if you already write modern Python). Lessons are roughly 1 to 2 hours each (an estimate, not measured with learners); the capstone is 6 to 10.
+- **Order:** do the modules in order (M01 to M10; M02 is a reference you can read alongside), then the capstone. Within a module, do the lessons in order.
 - **Every lab** is checked by `python check.py` (standard library only) and starts failing on purpose. Run `pip install -r requirements.txt` in the lab first.
 - **Check your setup first:** `python facilitator/readiness.py` (standard library only; installs nothing).
 - **Extras:** [Books and references](REFERENCES.md) · [Coverage and overlap audit](COVERAGE.md) (what overlaps with AI Odyssey, what neither course covers) · [Glossary](GLOSSARY.md) · [Facilitator Guide](facilitator/README.md) (if you will teach it) · [maintainer tools](tools/README.md)
 
 ## Using a lesson
-Read the lesson `README.md` (the key lessons of M04 to M09 have a diagram), do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
+Read the lesson `README.md` (the key lessons of M04 to M10 have a diagram), do the `lab/`, finish with `python check.py`, then try `exercises.md` and compare with `solutions.md`.
 
 Licence: code [MIT](LICENSE), written content [CC BY 4.0](LICENSE-CONTENT.md).
 

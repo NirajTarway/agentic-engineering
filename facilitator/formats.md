@@ -2,11 +2,11 @@
 
 > Not tried with a real group. Every time below is an estimate from the lessons' own time boxes (roughly 1 to 2 hours each), not a measurement. Plan a buffer and adjust after session one.
 
-The course is about **47 lessons, a 13-chapter reference and a capstone**. Learners need roughly **60 to 70 hours** in all if they do every lab (M01 alone is about 17 hours; the capstone is 6 to 10). No format below covers everything in meeting time: the rest is homework or is skipped on purpose. Say that on day one.
+The course is about **52 lessons, a 13-chapter reference and a capstone**. Learners need roughly **70 to 80 hours** in all if they do every lab (M01 alone is about 17 hours; the capstone is 6 to 10). No format below covers everything in meeting time: the rest is homework or is skipped on purpose. Say that on day one.
 
 ## Three formats
 
-### 1. Self-paced study group (about 14 weekly meetings of 60 to 90 minutes)
+### 1. Self-paced study group (about 15 weekly meetings of 60 to 90 minutes)
 
 Learners work through the labs on their own during the week; the meeting is for discussion, demos and getting unstuck. Best for 4 to 8 colleagues.
 
@@ -22,7 +22,8 @@ Learners work through the labs on their own during the week; the meeting is for 
 | 10 | M07 | M07 kit |
 | 11 | M08 | M08 kit |
 | 12 | M09 | M09 kit |
-| 13 to 14 | capstone | capstone kick-off and review |
+| 13 | M10 | M10 kit |
+| 14 to 15 | capstone | capstone kick-off and review |
 
 (Learners who already write modern Python can skip M01 after the skip-test; learners who have never used Git or a terminal need extra time in the first meetings.)
 
@@ -39,7 +40,7 @@ Plan for **5 to 7 hours of homework per week**. The session is the opening probl
 | 4 | M06-05 to M06-08 | CI, loops, review, evaluation |
 | 5 | M07 | orchestration, a dry-run release |
 | 6 | M08 | risk |
-| 7 | M09 | practice; capstone kick-off |
+| 7 | M09; M10-01 and M10-04 | practice, a deployment, an agent on call; capstone kick-off; the rest of M10 is homework after the workshop |
 | 8 | capstone review session | rubric, second reviewer |
 
 Handbook chapters are weekly pre-reading (10 to 15 minutes each); use the chapter group plan in the [M02 kit](kits/m02-handbook.md).

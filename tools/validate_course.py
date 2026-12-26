@@ -35,6 +35,11 @@ EXPECTED = {
  "m08-risk/04-understanding-code": (1, 11), "m08-risk/05-skills-sharp": (2, 12), "m08-risk/06-teams-and-governance": (0, 15),
  "m09-practice/01-case-study-ai-odyssey": (3, 10), "m09-practice/02-greenfield-service": (1, 21),
  "m09-practice/03-brownfield-change": (2, 12), "m09-practice/04-debugging-and-incidents": (1, 16),
+ "m10-operations/01-deploying-what-an-agent-built": (0, 12),
+ "m10-operations/02-releases-you-can-undo": (0, 12),
+ "m10-operations/03-code-you-can-operate": (1, 12),
+ "m10-operations/04-an-agent-on-call": (0, 11),
+ "m10-operations/05-maintenance-with-agents": (0, 10),
 }
 REQUIRED = ["README.md", "exercises.md", "solutions.md", "lab/README.md", "lab/check.py"]
 IGN = shutil.ignore_patterns("__pycache__", ".pytest_cache", "*.egg-info", ".venv", "work")
@@ -43,7 +48,7 @@ bad = []
 def fail(msg): bad.append(msg); print("FAIL", msg)
 
 HANDBOOK = "m02-handbook"
-lessons = sorted(p.parent for p in ROOT.glob("m0*/*/lab/check.py"))
+lessons = sorted(p.parent for p in ROOT.glob("m[01]*/*/lab/check.py"))
 lessons = [p.parent for p in lessons] + [ROOT / HANDBOOK]  # the handbook has one shared lab, at m02-handbook/lab
 if {str(p.relative_to(ROOT)).replace("\\", "/") for p in lessons} != set(EXPECTED):
     fail("lesson list differs from EXPECTED table: update tools/validate_course.py")
