@@ -222,7 +222,7 @@ def build_glossary():
 # ---- the lab as a notebook for the browser
 def lab_notebook(les):
     e10, files = les.id.startswith("E10"), []
-    for f in sorted(f for f in (les.dir / "solution").iterdir() if f.is_file()):
+    for f in sorted((f for f in (les.dir / "solution").iterdir() if f.is_file()), key=lambda f: f.name.lower()):  # the same order on Linux and Windows
         start = les.dir / "lab" / f.name
         if not start.exists():
             start = les.dir / "lab" / f"{f.stem}.template{f.suffix}"

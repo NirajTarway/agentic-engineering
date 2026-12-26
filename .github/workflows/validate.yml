@@ -1,6 +1,7 @@
 name: validate-course
 on:
   push:
+    branches: ["**"]  # not again for the tags of the sheets
   pull_request:
 permissions:
   contents: read
