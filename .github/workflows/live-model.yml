@@ -5,6 +5,7 @@ on:
     - cron: "37 5 * * 1"
   workflow_dispatch:
   push:
+    branches: ["**"]  # not for tags
     paths: [.github/workflows/live-model.yml]
 permissions:
   contents: read
